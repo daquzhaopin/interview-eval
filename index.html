@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大趣面试评估表</title>
+<style>
+/* ========== Reset & Base ========== */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"微软雅黑","Microsoft YaHei","Segoe UI",sans-serif;font-size:14px;color:#333;background:#f0f2f5;line-height:1.6}
+input,select,textarea{font-family:inherit;font-size:14px}
+a{color:#2874A6;text-decoration:none}
+
+/* ========== Layout ========== */
+.container{max-width:1200px;margin:0 auto;padding:20px}
+@media print{.container{max-width:100%;padding:0}}
+
+/* ========== Sticky Summary Bar ========== */
+.summary-bar{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#1a5276,#2874A6);color:#fff;padding:16px 24px;border-radius:10px;box-shadow:0 2px 12px rgba(26,82,118,0.3);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:20px}
+.summary-bar h1{font-size:18px;font-weight:700;flex-shrink:0}
+.summary-stats{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.stat-item{display:flex;flex-direction:column;align-items:center;gap:2px}
+.stat-label{font-size:11px;opacity:0.8}
+.stat-value{font-size:22px;font-weight:700}
+.stat-grade{font-size:16px;font-weight:700;padding:4px 12px;border-radius:6px}
+.grade-A{background:#27AE60;color:#fff}
+.grade-B{background:#2E86C1;color:#fff}
+.grade-C{background:#F39C12;color:#fff}
+.grade-D{background:#E67E22;color:#fff}
+.grade-E{background:#C0392B;color:#fff}
+.btn-save{background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3);padding:8px 16px;border-radius:6px;cursor:pointer;font-size:13px;transition:all .2s}
+.btn-save:hover{background:rgba(255,255,255,0.25)}
+@media print{.summary-bar{position:static;border-radius:0}.btn-save{display:none}}
+
+/* ========== Sections ========== */
+.section{background:#fff;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,0.08);margin-bottom:16px;overflow:hidden}
+.section-header{padding:12px 20px;color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.section-header .icon{font-size:18px}
+.section-body{padding:16px 20px}
+@media print{.section{box-shadow:none;border:1px solid #ddd;border-radius:0;margin-bottom:8px;page-break-inside:avoid}}
+
+/* Section colors */
+.sec-info .section-header{background:#2874A6}
+.sec-score .section-header{background:#2874A6}
+.sec-barraiser .section-header{background:#8E44AD}
+.sec-redline .section-header{background:#C0392B}
+.sec-star .section-header{background:#2874A6}
+.sec-eval .section-header{background:#2874A6}
+.sec-bench .section-header{background:#2874A6}
+.sec-decision .section-header{background:#1a5276}
+.sec-review .section-header{background:#2874A6}
+.sec-rubric .section-header{background:#2C3E50;cursor:pointer;user-select:none}
+.sec-rubric .section-header::after{content:'▼';margin-left:auto;font-size:12px;transition:transform .2s}
+.sec-rubric.collapsed .section-header::after{transform:rotate(-90deg)}
+.sec-rubric.collapsed .section-body{display:none}
+
+/* ========== Info Grid ========== */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.info-item{display:flex;align-items:center;gap:0}
+.info-label{background:#f2f3f4;padding:8px 12px;font-weight:600;font-size:13px;color:#555;white-space:nowrap;border:1px solid #e0e0e0;border-radius:6px 0 0 6px}
+.info-input{flex:1;padding:8px 12px;border:1px solid #e0e0e0;border-left:none;border-radius:0 6px 6px 0;background:#fff;min-width:0}
+.info-input:focus{outline:none;border-color:#3498DB;box-shadow:0 0 0 2px rgba(52,152,219,0.15)}
+.info-item.wide{grid-column:span 1}
+.info-item.full{grid-column:span 3}
+@media print{.info-input{border:1px solid #ccc}}
+@media(max-width:768px){.info-grid{grid-template-columns:1fr}}
+
+/* ========== Scoring Table ========== */
+.score-table{width:100%;border-collapse:collapse;font-size:13px}
+.score-table th{background:#3498DB;color:#fff;padding:10px 8px;font-weight:600;text-align:center;border:1px solid #2E86C1}
+.score-table th:first-child{border-radius:6px 0 0 0}
+.score-table th:last-child{border-radius:0 6px 0 0}
+.score-table td{padding:8px;border:1px solid #e0e0e0;text-align:center;vertical-align:middle}
+.score-table .group-label{font-weight:700;font-size:13px;vertical-align:middle}
+.score-table .dim-name{text-align:left;font-weight:600;padding-left:12px}
+.score-table .dim-name .en{font-size:11px;color:#888;font-weight:400}
+.score-table .weight{font-weight:600;color:#666}
+.score-table select{width:50px;height:30px;text-align:center;font-weight:700;color:#1a5276;border:1px solid #b0b0b0;border-radius:4px;background:#fff;cursor:pointer}
+.score-table select:focus{outline:none;border-color:#3498DB;box-shadow:0 0 0 2px rgba(52,152,219,0.15)}
+.weighted-score{font-weight:700;font-size:15px;color:#1a5276}
+.level-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600}
+.level-excellent{background:#D5F5E3;color:#1D8348}
+.level-good{background:#D6EAF8;color:#1A5276}
+.level-pass{background:#FCF3CF;color:#9A7D0A}
+.level-weak{background:#FDEDEC;color:#CB4335}
+.level-fail{background:#F5B7B1;color:#922B21}
+.signal{font-size:16px}
+.signal-green{color:#27AE60}
+.signal-yellow{color:#F39C12}
+.signal-red{color:#C0392B}
+.score-table .reason-input{width:100%;padding:6px 8px;border:1px solid #e0e0e0;border-radius:4px;font-size:12px;text-align:left}
+.score-table .reason-input:focus{outline:none;border-color:#3498DB}
+@media print{.score-table select{appearance:none;border:1px solid #ccc;background:#fff}}
+
+/* Question cells */
+.q-cell{text-align:left;padding:6px 8px!important;vertical-align:top!important}
+.q-item{margin-bottom:6px;padding:6px 8px;border-radius:4px;background:#f8f9fa;border-left:3px solid #3498DB}
+.q-item:last-child{margin-bottom:0}
+.q-num{display:inline-block;background:#3498DB;color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:3px;margin-right:4px;vertical-align:top;line-height:1.4}
+.q-text{font-size:12px;color:#333;line-height:1.5}
+.q-key{font-size:11px;color:#888;line-height:1.4;margin-top:3px;padding-left:22px}
+@media print{.q-item{background:#fafafa!important}.q-text{font-size:11px}.q-key{font-size:10px}}
+
+/* Group row colors */
+.group-bg-1{background:#EBF5FB}
+.group-bg-2{background:#FEF9E7}
+.group-bg-3{background:#FDEDEC}
+.group-bg-4{background:#E8F8F5}
+
+/* Total row */
+.total-row td{background:#1a5276!important;color:#fff!important;font-weight:700;font-size:15px}
+.total-row .total-score-cell{font-size:22px;color:#fff}
+.total-row .total-grade-cell{font-size:16px}
+
+/* ========== Bar Raiser ========== */
+.barraiser-box{background:#F4ECF7;border:1px solid #D2B4DE;border-radius:8px;padding:16px}
+.barraiser-box .question{font-size:14px;color:#6C3483;font-weight:600;margin-bottom:12px}
+.barraiser-options{display:flex;flex-wrap:wrap;gap:12px}
+.barraiser-option{display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 16px;border:2px solid #D2B4DE;border-radius:8px;background:#fff;transition:all .2s;font-size:13px}
+.barraiser-option:hover{border-color:#8E44AD}
+.barraiser-option input{accent-color:#8E44AD}
+.barraiser-option.selected{background:#F4ECF7;border-color:#8E44AD}
+
+/* ========== Red Line ========== */
+.redline-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:768px){.redline-list{grid-template-columns:1fr}}
+.redline-item{display:flex;align-items:center;gap:10px;padding:12px 16px;border:2px solid #F5B7B1;border-radius:8px;background:#FDEDEC;cursor:pointer;transition:all .2s}
+.redline-item:hover{border-color:#E74C3C}
+.redline-item input{width:18px;height:18px;accent-color:#C0392B;cursor:pointer;flex-shrink:0}
+.redline-item.triggered{background:#F5B7B1;border-color:#C0392B;box-shadow:0 0 0 2px rgba(192,57,43,0.15)}
+.redline-item .rl-label{font-weight:600;color:#922B21;font-size:13px}
+.redline-item .rl-desc{font-size:11px;color:#C0392B;opacity:0.8}
+.redline-warning{margin-top:12px;padding:12px 16px;background:#C0392B;color:#fff;border-radius:8px;font-weight:700;text-align:center;display:none}
+.redline-warning.show{display:block;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.85}}
+
+/* ========== STAR Table ========== */
+.star-table{width:100%;border-collapse:collapse;font-size:12px}
+.star-table th{background:#3498DB;color:#fff;padding:8px 6px;font-weight:600;text-align:center;border:1px solid #2E86C1;font-size:11px}
+.star-table td{padding:6px;border:1px solid #e0e0e0;vertical-align:top;text-align:left}
+.star-table .star-seq{width:32px;text-align:center;font-weight:700;color:#1a5276}
+.star-table textarea{width:100%;border:none;background:transparent;font-size:12px;resize:vertical;min-height:50px;padding:4px}
+.star-table textarea:focus{outline:none;background:#f8f9fa;border-radius:4px}
+.star-table .star-board{width:80px}
+.star-table .star-ability{width:90px}
+@media print{.star-table textarea{border:1px solid #ddd;min-height:40px}}
+
+/* ========== Eval Text Areas ========== */
+.eval-item{margin-bottom:12px}
+.eval-label{font-weight:600;font-size:13px;color:#555;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.eval-label .tag{font-size:11px;padding:1px 6px;border-radius:4px;background:#e8e8e8;color:#666}
+.eval-textarea{width:100%;min-height:80px;padding:10px;border:1px solid #e0e0e0;border-radius:6px;font-size:13px;resize:vertical;line-height:1.5}
+.eval-textarea:focus{outline:none;border-color:#3498DB;box-shadow:0 0 0 2px rgba(52,152,219,0.15)}
+
+/* ========== Benchmark Items ========== */
+.bench-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.bench-item{display:flex;align-items:flex-start;gap:0}
+.bench-label{background:#f2f3f4;padding:8px 12px;font-weight:600;font-size:13px;color:#555;white-space:nowrap;border:1px solid #e0e0e0;border-radius:6px 0 0 6px;min-width:180px}
+.bench-input{flex:1;padding:8px 12px;border:1px solid #e0e0e0;border-left:none;border-radius:0 6px 6px 0;background:#fff;min-width:0}
+.bench-input:focus{outline:none;border-color:#3498DB}
+
+/* ========== Decision ========== */
+.decision-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:768px){.decision-grid{grid-template-columns:1fr}}
+.decision-item{display:flex;align-items:center;gap:0}
+.decision-label{background:#f2f3f4;padding:8px 12px;font-weight:600;font-size:13px;color:#555;white-space:nowrap;border:1px solid #e0e0e0;border-radius:6px 0 0 6px}
+.decision-input{flex:1;padding:8px 12px;border:1px solid #e0e0e0;border-left:none;border-radius:0 6px 6px 0;background:#fff;min-width:0}
+.decision-input:focus{outline:none;border-color:#3498DB}
+.decision-full{grid-column:span 2}
+
+/* ========== Review Items ========== */
+.review-item{margin-bottom:10px}
+.review-label{font-weight:600;font-size:13px;color:#555;margin-bottom:4px;padding:8px 10px;background:#f8f9fa;border-left:3px solid #2874A6;border-radius:0 4px 4px 0}
+.review-textarea{width:100%;min-height:60px;padding:10px;border:1px solid #e0e0e0;border-radius:6px;font-size:13px;resize:vertical}
+
+/* ========== Rubric Reference ========== */
+.rubric-table{width:100%;border-collapse:collapse;font-size:12px}
+.rubric-table th{background:#3498DB;color:#fff;padding:8px;text-align:center;border:1px solid #2E86C1}
+.rubric-table td{padding:8px 10px;border:1px solid #e0e0e0;vertical-align:top;text-align:left}
+.rubric-table .r-dim{font-weight:700;white-space:nowrap}
+.rubric-table .r-weight{text-align:center;font-weight:600;color:#666}
+.rubric-table .r-score{text-align:center;font-weight:700}
+.rubric-table .r-5{color:#27AE60}
+.rubric-table .r-3{color:#1a5276}
+.rubric-section{margin-top:16px}
+.rubric-section h3{font-size:14px;color:#1a5276;border-bottom:2px solid #3498DB;padding-bottom:4px;margin-bottom:8px}
+.rubric-defs{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:12px}
+.rubric-defs dt{font-weight:700;color:#1a5276;text-align:right;padding:2px 8px;background:#D4E6F1;border-radius:4px}
+.rubric-defs dd{padding:2px 0}
+
+/* ========== Footer ========== */
+.footer{text-align:center;padding:20px;color:#888;font-size:12px}
+.footer a{color:#2874A6}
+
+/* ========== Action Buttons ========== */
+.action-bar{position:fixed;bottom:20px;right:20px;display:flex;gap:10px;z-index:90}
+@media print{.action-bar{display:none}}
+.btn{padding:10px 20px;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,0.15);transition:all .2s}
+.btn-print{background:#2874A6;color:#fff}
+.btn-print:hover{background:#1a5276}
+.btn-reset{background:#e74c3c;color:#fff}
+.btn-reset:hover{background:#c0392b}
+.btn-archive{background:#8E44AD;color:#fff}
+.btn-archive:hover{background:#7D3C98}
+.btn-records{background:#27AE60;color:#fff}
+.btn-records:hover{background:#1E8449}
+.btn-export{background:#2874A6;color:#fff}
+.btn-export:hover{background:#1a5276}
+
+/* ========== Modal ========== */
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:flex-start;padding:40px 20px;overflow-y:auto}
+.modal-overlay.show{display:flex}
+.modal-content{background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.2);max-width:1100px;width:100%;overflow:hidden}
+.modal-header{background:linear-gradient(135deg,#1a5276,#2874A6);color:#fff;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+.modal-header h2{font-size:18px;font-weight:700}
+.modal-close{background:rgba(255,255,255,0.15);color:#fff;border:none;width:32px;height:32px;border-radius:6px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:rgba(255,255,255,0.3)}
+.modal-toolbar{padding:12px 20px;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#f8f9fa;border-bottom:1px solid #e0e0e0;flex-wrap:wrap}
+.modal-stats{display:flex;gap:16px;font-size:13px;color:#666}
+.modal-stats b{color:#1a5276}
+.modal-body{padding:0;max-height:60vh;overflow-y:auto}
+.records-table{width:100%;border-collapse:collapse;font-size:13px}
+.records-table th{background:#3498DB;color:#fff;padding:10px 8px;font-weight:600;text-align:center;border:1px solid #2E86C1;position:sticky;top:0;z-index:1}
+.records-table td{padding:8px;border:1px solid #e0e0e0;text-align:center;vertical-align:middle}
+.records-table tr:hover{background:#EBF5FB}
+.records-table .r-name{font-weight:700;color:#1a5276}
+.records-table .r-total{font-size:16px;font-weight:700}
+.records-table .r-grade-cell{font-weight:600}
+.records-table .r-action{display:flex;gap:6px;justify-content:center}
+.btn-view{background:#2874A6;color:#fff;border:none;padding:4px 12px;border-radius:4px;cursor:pointer;font-size:12px}
+.btn-view:hover{background:#1a5276}
+.btn-del{background:#e74c3c;color:#fff;border:none;padding:4px 12px;border-radius:4px;cursor:pointer;font-size:12px}
+.btn-del:hover{background:#c0392b}
+.records-empty{text-align:center;padding:40px 20px;color:#999;font-size:14px}
+.grade-tag{display:inline-block;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:700;color:#fff}
+.g-A{background:#27AE60}
+.g-B{background:#2E86C1}
+.g-C{background:#F39C12}
+.g-D{background:#E67E22}
+.g-E{background:#C0392B}
+.g-none{background:#bbb}
+@media print{.modal-overlay{display:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ========== Sticky Summary ========== -->
+<div class="container">
+<div class="summary-bar" id="summaryBar">
+  <h1>大趣面试评估表</h1>
+  <div class="summary-stats">
+    <div class="stat-item">
+      <span class="stat-label">综合加权总分</span>
+      <span class="stat-value" id="totalScore">—</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">等级</span>
+      <span class="stat-value stat-grade" id="totalGrade">—</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">红线</span>
+      <span class="stat-value" id="redlineStatus" style="font-size:16px">未触发</span>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn-save" onclick="saveData()">保存草稿</button>
+    <button class="btn-save btn-archive" onclick="saveAsRecord()">存入记录</button>
+    <button class="btn-save btn-records" onclick="showRecords()">已评记录</button>
+    <button class="btn-save" style="background:rgba(255,255,255,0.08);border:1px dashed rgba(255,255,255,0.3)" onclick="loadDemoData()">载入演示数据</button>
+  </div>
+</div>
+
+<!-- ========== Section 1: 基本信息 ========== -->
+<div class="section sec-info">
+  <div class="section-header"><span class="icon">📋</span> 一、面试基本信息</div>
+  <div class="section-body">
+    <div class="info-grid">
+      <div class="info-item"><div class="info-label">候选人姓名</div><input class="info-input" id="i_name" placeholder="输入姓名"></div>
+      <div class="info-item"><div class="info-label">应聘岗位</div><input class="info-input" id="i_position" placeholder="输入岗位"></div>
+      <div class="info-item"><div class="info-label">面试官</div><input class="info-input" id="i_interviewer" placeholder="输入面试官"></div>
+      <div class="info-item"><div class="info-label">面试日期</div><input class="info-input" type="date" id="i_date"></div>
+      <div class="info-item"><div class="info-label">面试时长(分钟)</div><input class="info-input" type="number" id="i_duration" placeholder="如60"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Section 2: 12维度评分 ========== -->
+<div class="section sec-score">
+  <div class="section-header"><span class="icon">📊</span> 二、多维度评分（4大板块 · 12维度 · 每项1-5分）</div>
+  <div class="section-body" style="padding:0;overflow-x:auto">
+    <table class="score-table" id="scoreTable">
+      <thead>
+        <tr>
+          <th style="width:65px">板块</th>
+          <th style="width:110px">评估维度</th>
+          <th style="width:290px">面试参考问题</th>
+          <th style="width:40px">权重</th>
+          <th style="width:50px">评分<br>(1-5)</th>
+          <th style="width:60px">加权得分</th>
+          <th style="width:50px">等级</th>
+          <th style="width:40px">信号灯</th>
+          <th>评分依据</th>
+        </tr>
+      </thead>
+      <tbody id="scoreBody"></tbody>
+      <tfoot>
+        <tr class="total-row">
+          <td colspan="3">综合加权总分</td>
+          <td>100%</td>
+          <td class="total-score-cell" id="totalScoreCell">—</td>
+          <td colspan="2" class="total-grade-cell" id="totalGradeCell">—</td>
+          <td colspan="2" style="font-size:12px;font-weight:400;opacity:0.85">满分100分 · 等级自动计算</td>
+        </tr>
+      </tfoot>
+    </table>
+    <div style="padding:8px 20px;font-size:12px;color:#888;background:#FCF3CF;border-radius:0 0 6px 6px">
+      分值速查：5分=显著超出(top10%) | 4分=超出要求有亮点 | 3分=符合要求(合格线) | 2分=部分不达标 | 1分=严重不达标<br>
+      每个维度附带2个参考问题，面试时各板块选1-2个最贴合岗位的提问即可，不用全问
+    </div>
+  </div>
+</div>
+
+<!-- ========== Section 3: 提升水位判断 ========== -->
+<div class="section sec-barraiser">
+  <div class="section-header"><span class="icon">◆</span> 提升水位判断</div>
+  <div class="section-body">
+    <div class="barraiser-box">
+      <div class="question">核心问题：如果录用此人，6个月后团队的平均水平是上升、持平还是下降？</div>
+      <div class="barraiser-options" id="barraiserOptions">
+        <label class="barraiser-option"><input type="radio" name="barraiser" value="5"><span>显著提升团队水位</span></label>
+        <label class="barraiser-option"><input type="radio" name="barraiser" value="4"><span>略有提升</span></label>
+        <label class="barraiser-option"><input type="radio" name="barraiser" value="3"><span>持平</span></label>
+        <label class="barraiser-option"><input type="radio" name="barraiser" value="2"><span>拉低水位</span></label>
+        <label class="barraiser-option"><input type="radio" name="barraiser" value="1"><span>显著拉低</span></label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Section 4: 红线检查 ========== -->
+<div class="section sec-redline">
+  <div class="section-header"><span class="icon">🚫</span> 红线检查（任何一项触发即直接"强烈不推荐"）</div>
+  <div class="section-body">
+    <div class="redline-list">
+      <label class="redline-item" id="rl1">
+        <input type="checkbox" id="redline1">
+        <div><div class="rl-label">诚信红线</div><div class="rl-desc">简历造假、面试撒谎、背调不通过</div></div>
+      </label>
+      <label class="redline-item" id="rl2">
+        <input type="checkbox" id="redline2">
+        <div><div class="rl-label">文化红线</div><div class="rl-desc">歧视言论、严重违反职业操守</div></div>
+      </label>
+      <label class="redline-item" id="rl3">
+        <input type="checkbox" id="redline3">
+        <div><div class="rl-label">能力红线</div><div class="rl-desc">问题拆解力 / 专业功底 ≤ 2分</div></div>
+      </label>
+      <label class="redline-item" id="rl4">
+        <input type="checkbox" id="redline4">
+        <div><div class="rl-label">态度红线</div><div class="rl-desc">傲慢无礼、拒绝回答合理问题</div></div>
+      </label>
+    </div>
+    <div class="redline-warning" id="redlineWarning">
+      ⚠ 红线已触发！无论总分多少，自动降级为"强烈不推荐"
+    </div>
+  </div>
+</div>
+
+<!-- ========== Section 5: 综合评价 ========== -->
+<div class="section sec-eval">
+  <div class="section-header"><span class="icon">💬</span> 三、综合评价</div>
+  <div class="section-body">
+    <div class="eval-item">
+      <div class="eval-label">核心优势 <span class="tag">2-3条</span></div>
+      <textarea class="eval-textarea" id="eval_strengths" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+    </div>
+    <div class="eval-item">
+      <div class="eval-label">主要风险/顾虑 <span class="tag">2-3条，标注严重程度：高/中/低</span></div>
+      <textarea class="eval-textarea" id="eval_risks" placeholder="1.【高】...&#10;2.【中】...&#10;3.【低】..."></textarea>
+    </div>
+    <div class="eval-item">
+      <div class="eval-label">文化基因适配度 <span class="tag">一段话</span></div>
+      <textarea class="eval-textarea" id="eval_culture" style="min-height:60px" placeholder="与公司文化的匹配程度..."></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Section 6: 对标与培养 ========== -->
+<div class="section sec-bench">
+  <div class="section-header"><span class="icon">🎯</span> 四、候选人对标与培养建议</div>
+  <div class="section-body">
+    <div class="bench-grid">
+      <div class="bench-item"><div class="bench-label">内部对标</div><input class="bench-input" id="b_benchmark" placeholder="类似团队中谁的画像？"></div>
+      <div class="bench-item"><div class="bench-label">与内部对标的差异</div><input class="bench-input" id="b_diff" placeholder="与内部对标相比的差异"></div>
+      <div class="bench-item"><div class="bench-label">培养路径建议</div><input class="bench-input" id="b_develop" placeholder="如录用，6-12个月发展计划"></div>
+      <div class="bench-item"><div class="bench-label">建议定级</div><input class="bench-input" id="b_grade" placeholder="如 C · 倾向推荐"></div>
+      <div class="bench-item"><div class="bench-label">建议薪资范围</div><input class="bench-input" id="b_salary" placeholder="如 8-10K"></div>
+      <div class="bench-item"><div class="bench-label">谈判筹码/风险点</div><input class="bench-input" id="b_negotiate" placeholder="筹码和风险..."></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Section 7: 最终决策 ========== -->
+<div class="section sec-decision">
+  <div class="section-header"><span class="icon">✅</span> 五、最终决策</div>
+  <div class="section-body">
+    <div class="decision-grid">
+      <div class="decision-item"><div class="decision-label">面试官决策</div>
+        <select class="decision-input" id="d_decision">
+          <option value="">请选择</option>
+          <option>强烈推荐</option>
+          <option>推荐录用</option>
+          <option>倾向推荐</option>
+          <option>不推荐</option>
+          <option>强烈不推荐</option>
+        </select>
+      </div>
+      <div class="decision-item decision-full"><div class="decision-label" style="align-self:flex-start">面试官总评</div><textarea class="decision-input" id="d_summary" style="min-height:80px;resize:vertical" placeholder="200字以内..."></textarea></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Section 8: 面试官复盘 ========== -->
+<div class="section sec-review">
+  <div class="section-header"><span class="icon">🔍</span> 六、面试官自我复盘</div>
+  <div class="section-body">
+    <div class="review-item">
+      <div class="review-label">1. 面试问题设计是否合理？是否充分考察了目标维度？</div>
+      <textarea class="review-textarea" id="r_q1" placeholder="..."></textarea>
+    </div>
+    <div class="review-item">
+      <div class="review-label">2. 时间分配是否合理？有没有遗漏需要下一轮补充的维度？</div>
+      <textarea class="review-textarea" id="r_q2" placeholder="..."></textarea>
+    </div>
+    <div class="review-item">
+      <div class="review-label">3. 本次面试的亮点和不足（面试技巧层面）</div>
+      <textarea class="review-textarea" id="r_q3" placeholder="..."></textarea>
+    </div>
+    <div class="review-item">
+      <div class="review-label">4. 对招聘流程/标准的改进建议</div>
+      <textarea class="review-textarea" id="r_q4" placeholder="..."></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Section 10: 评分参考标准 ========== -->
+<div class="section sec-rubric collapsed" id="rubricSection">
+  <div class="section-header" onclick="toggleRubric()"><span class="icon">📖</span> 评分参考标准（点击展开/折叠）</div>
+  <div class="section-body">
+    <table class="rubric-table">
+      <thead>
+        <tr><th style="width:30px">#</th><th style="width:150px">评估维度</th><th style="width:45px">权重</th><th style="width:40px">分值</th><th>5分定义（显著超出 · 前10%）</th><th>3分定义（符合要求 · 合格线）</th></tr>
+      </thead>
+      <tbody id="rubricBody"></tbody>
+    </table>
+
+    <div class="rubric-section">
+      <h3>通用分值定义</h3>
+      <dl class="rubric-defs">
+        <dt>5分</dt><dd>显著超出岗位要求，处于候选人群体的前10%，有稀缺亮点，强烈推荐</dd>
+        <dt>4分</dt><dd>超出岗位要求，在部分方面有亮点，推荐录用</dd>
+        <dt>3分</dt><dd>符合岗位要求，可以录用，无明显短板（合格线）</dd>
+        <dt>2分</dt><dd>部分不符合要求，有明显短板需要培养，不建议录用</dd>
+        <dt>1分</dt><dd>严重不符合要求，无法胜任岗位，强烈不建议录用</dd>
+      </dl>
+    </div>
+
+    <div class="rubric-section">
+      <h3>综合加权总分等级（满分100分）</h3>
+      <table class="rubric-table">
+        <thead><tr><th>等级</th><th>分数区间</th><th>结论</th></tr></thead>
+        <tbody>
+          <tr><td class="r-dim" style="color:#27AE60">A · 强烈推荐</td><td class="r-weight">≥85分</td><td>显著提升团队水位，人才稀缺，应加速流程争取</td></tr>
+          <tr><td class="r-dim" style="color:#2E86C1">B · 推荐</td><td class="r-weight">75-84分</td><td>符合要求且有亮点，正常推进录用流程</td></tr>
+          <tr><td class="r-dim" style="color:#F39C12">C · 倾向推荐</td><td class="r-weight">65-74分</td><td>整体可行但有短板，需下一轮验证或讨论后决定</td></tr>
+          <tr><td class="r-dim" style="color:#E67E22">D · 不推荐</td><td class="r-weight">55-64分</td><td>核心维度有明显短板，不建议推进</td></tr>
+          <tr><td class="r-dim" style="color:#C0392B">E · 强烈不推荐</td><td class="r-weight">&lt;55分</td><td>能力严重不足或触发红线，坚决不录用</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rubric-section">
+      <h3>◆ 提升水位判断标准</h3>
+      <div style="font-size:13px;color:#555;line-height:1.8;padding:12px;background:#F4ECF7;border-radius:6px">
+        <b>强烈推荐</b> = 显著提升团队水位，此人是"拉高天花板"的人<br>
+        <b>推荐</b> = 略有提升，此人是"巩固地板"的人<br>
+        <b>倾向推荐</b> = 持平，此人是"替换现有水平"的人<br>
+        <b>不推荐</b> = 拉低水位，此人会让团队平均水平下降
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  评估框架参考：亚马逊领导力准则 / 谷歌招聘评估体系 / 字节范儿 / 腾讯文化基因<br>
+  大趣面试评估表 · 数据自动保存到浏览器本地
+</div>
+</div>
+
+<!-- ========== Records Modal ========== -->
+<div class="modal-overlay" id="recordsModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>已评记录汇总</h2>
+      <button class="modal-close" onclick="closeRecords()">✕</button>
+    </div>
+    <div class="modal-toolbar">
+      <div class="modal-stats" id="modalStats"></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-export" onclick="exportRecords()">导出汇总表</button>
+      </div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ========== Action Buttons ========== -->
+<div class="action-bar">
+  <button class="btn btn-print" onclick="window.print()">打印 / 导出PDF</button>
+  <button class="btn btn-reset" onclick="resetForm()">重置</button>
+</div>
+
+<script>
+// ========== 12维度数据 ==========
+const dimensions = [
+  {group:'问题解决',groupIdx:1,name:'问题拆解力',weight:12,
+    def5:'面对全新复杂问题，能快速建立分析框架，把问题拆成不重不漏的子问题，思路清晰无遗漏。能抓住关键路径，知道先解决什么。',
+    def3:'能对问题进行基本拆解，思路清晰，但可能不够全面或有重叠。能识别主要矛盾。',
+    q1:'假设公司要在3个月内进入一个全新市场，你会怎么拆解这个任务？',
+    q1key:'是否先建框架再动手（调研→竞品→资源→执行），拆解是否不重不漏，是否分清优先级',
+    q2:'你接手过一个混乱的项目，进度严重滞后，你怎么开始的？',
+    q2key:'是否先诊断再行动，能否把"混乱"拆成具体维度（进度/质量/人员/风险），分优先级'},
+  {group:'问题解决',groupIdx:1,name:'数据判断力',weight:10,
+    def5:'所有判断都有数据支撑，能主动提出需要哪些指标。数据不足时知道怎么设计实验或找替代指标。对数据信噪比有敏锐判断，不容易被误导。',
+    def3:'能引用数据支撑观点，理解核心指标含义。但数据不足时倾向于凭经验判断。',
+    q1:'你做过一个重要决策，当时数据不足或不明确，你怎么处理的？',
+    q1key:'是否主动定义"我需要哪些数据"，数据缺失时有没有替代方案，还是直接凭经验拍脑袋',
+    q2:'A方案转化率3%但客单价高，B方案转化率5%但客单价低，你怎么选？',
+    q2key:'是否追问更多维度（成本/复购/利润率），还是只看单指标就下结论，能否意识到"只比一个指标"是陷阱'},
+  {group:'问题解决',groupIdx:1,name:'本质思考力',weight:8,
+    def5:'不依赖类比和经验主义，能从基本原理出发推导结论。能挑战行业惯例和"一直这么做"的思维。思考直达问题本质，提出的方案常让人耳目一新。',
+    def3:'能理解问题本质，不浮于表面。但思考时较多依赖已有经验和类比。',
+    q1:'你工作中遇到过什么"大家一直这么做但你觉得有问题"的事？你怎么处理的？',
+    q1key:'是否敢于质疑行业惯例，是从根本出发还是简单类比，有没有"为什么这样做"的追问习惯',
+    q2:'如果让你从零设计一个XX流程（如新品上架/库存管理），你会从什么基本问题开始想？',
+    q2key:'是直接照搬已有模式，还是先问"这个流程要解决什么根本问题"，从需求本质倒推'},
+  {group:'专业纵深',groupIdx:2,name:'专业功底',weight:12,
+    def5:'在专业领域有极深造诣，能讲清底层原理和设计哲学。踩过坑并形成方法论。对行业趋势有前瞻判断，能指导他人。',
+    def3:'掌握岗位所需核心专业知识，能回答大部分专业问题。有实际项目经验，但深度有限。',
+    q1:'你在这个领域做过最复杂的一个项目是什么？遇到最大的专业难题是什么？怎么解决的？',
+    q1key:'能否讲清底层逻辑和原理而不只是"我做了什么"，有没有踩坑并形成方法论的经验',
+    q2:'你觉得这个岗位/行业未来2-3年最大的变化会是什么？你准备好了吗？',
+    q2key:'是否有前瞻判断力，对趋势的理解深度，是泛泛而谈还是有具体洞察'},
+  {group:'专业纵深',groupIdx:2,name:'全局设计力',weight:10,
+    def5:'能从全局视角设计方案，兼顾扩展性、可维护性、容错、成本等多方面取舍。能在"够用就好"和"过度设计"之间精准平衡。',
+    def3:'能完成模块级设计，考虑基本功能实现。但对系统级取舍考虑不足。',
+    q1:'你设计过一个完整的方案/流程/系统吗？你怎么考虑后续扩展和迭代的？',
+    q1key:'是否只管当下能用还是有演进路径，能否在"够用就好"和"过度设计"之间平衡',
+    q2:'如果你设计的方案被要求砍掉一半预算和时间，你怎么取舍？保留什么、砍掉什么？',
+    q2key:'取舍判断力，能否分清核心和边缘，是全部妥协还是有理有据地坚持关键部分'},
+  {group:'专业纵深',groupIdx:2,name:'交付标准',weight:8,
+    def5:'对交付质量有极高标准，主动追求超越预期。会关注别人不注意的细节。有"这是我的作品"而非"这是我的任务"的心态。',
+    def3:'能按标准完成交付，质量达标。但不会主动追求更高标准。',
+    q1:'你交付过最满意的一个成果是什么？为什么满意？和普通标准差在哪？',
+    q1key:'是否有"作品"心态而非"任务"心态，会不会关注别人不注意的细节',
+    q2:'你有没有主动返工或主动加码的经历？当时怎么想的？',
+    q2key:'是任务完成就交还是会主动打磨，返工/加码的动机是自我要求还是外部压力'},
+  {group:'影响力与协作',groupIdx:3,name:'跨部门推动',weight:10,
+    def5:'能推动超出自己职责范围的事情落地。善于识别依赖关系，主动协调资源。面对推诿能找到破局点。有"这件事我来兜底"的担当。',
+    def3:'能在职责范围内推动事情。但跨团队协作时依赖上级协调。',
+    q1:'讲一个你推动过的、不完全是你的职责范围、但你觉得必须做的事。',
+    q1key:'有没有"这件事我来兜底"的担当，是等着别人处理还是主动出击',
+    q2:'你跟其他部门合作时遇到过对方不配合的情况吗？你怎么处理的？',
+    q2key:'是直接找领导出面（偏弱）还是自己先想办法破局（强），有没有理解对方不配合的深层原因'},
+  {group:'影响力与协作',groupIdx:3,name:'非职权影响',weight:8,
+    def5:'即使没有正式权力，也能通过专业说服、数据论证、关系经营等方式影响他人。能向上管理，敢对上级说不并给出更好方案。',
+    def3:'能在团队内通过正常沟通达成共识。但对上级或跨团队影响力有限。',
+    q1:'你有没有在不是你负责的事情上，成功说服别人改变做法的经历？怎么做到的？',
+    q1key:'影响方式——靠专业说服、数据论证、还是关系经营，能否向上管理',
+    q2:'你有没有对领导/上级的方案提出过反对意见？结果怎样？',
+    q2key:'敢不敢说不，反对时是纯吐槽还是有建设性替代方案，事后是否尊重决策'},
+  {group:'影响力与协作',groupIdx:3,name:'坦诚与冲突',weight:7,
+    def5:'能给出具体、可执行、不针对人的反馈。面对冲突不回避，能将冲突转化为建设性讨论。能接受他人对自己工作的批评并快速调整。',
+    def3:'能正常表达不同意见。但面对冲突倾向于回避或妥协。',
+    q1:'你给同事或下属提过最直接的一次反馈是什么？对方什么反应？',
+    q1key:'反馈是否具体可执行还是泛泛而谈，是否人身攻击，事后关系是更好还是变差',
+    q2:'你有没有在会议上公开反对过多数人意见？后来怎样？',
+    q2key:'敢不敢在多数人面前表达不同意见，表达方式是情绪对抗还是有理有据，能否接受他人对自己的批评'},
+  {group:'成长与文化',groupIdx:4,name:'学习力',weight:6,
+    def5:'面对全新领域能快速建立认知框架，学习速度显著快于同侪。善于从失败中提取可迁移的教训。有系统的学习方法论。',
+    def3:'能正常吸收新知识并应用。但学习速度一般，跨领域迁移能力有限。',
+    q1:'你最近学了什么新东西？怎么学的？花了多长时间达到什么程度？',
+    q1key:'学习速度是否快于同辈，是否有系统的学习方法论而不是被动接收',
+    q2:'你从最近一次失败中学到了什么？这个教训后来在其他地方用上了吗？',
+    q2key:'是否善于从失败中提取可迁移的教训，还是只说"以后注意"这种空话，能否举出具体迁移案例'},
+  {group:'成长与文化',groupIdx:4,name:'应对模糊',weight:5,
+    def5:'在方向不清晰、信息不完整时仍能做出合理判断并推进。不追求"等所有信息齐全再动手"。能在模糊中找到确定性，给团队方向感。',
+    def3:'需要一定程度的清晰指令才能高效工作。面对模糊会等待更多信息。',
+    q1:'你有没有在目标不清晰、信息不全的时候被要求推进一件事？你怎么做的？',
+    q1key:'是等所有信息齐全才动手（偏弱）还是先推进再调整（强），能否给团队方向感',
+    q2:'如果老板说"你去搞定这个事"但没给具体要求和资源，你怎么开始？',
+    q2key:'是否主动定义问题边界、主动要资源、主动对齐预期，还是反复追问"到底要什么"陷入等待'},
+  {group:'成长与文化',groupIdx:4,name:'文化契合度',weight:4,
+    def5:'天然展现公司倡导的行为模式，不需要"适应期"。与团队气场相投，能增强凝聚力。入职后能快速成为文化践行者甚至传播者。',
+    def3:'价值观基本一致，无明显冲突。但需要一定适应期。',
+    q1:'你理想中的团队是什么样的？你上一份工作最受不了的一点是什么？',
+    q1key:'价值观是否和公司一致，受不了的点是否与公司文化冲突',
+    q2:'你觉得什么样的工作方式是你无法接受的？为什么？',
+    q2key:'是否有明显冲突的行为模式，比如公司是单休快节奏结果导向，候选人却说受不了加班和压力——红线信号'},
+];
+
+// ========== 渲染评分表 ==========
+function renderScoreTable(){
+  const tbody = document.getElementById('scoreBody');
+  let html = '';
+  let prevGroup = '';
+  let groupRowSpans = {};
+  
+  // 计算每个板块的行数
+  dimensions.forEach(d => {
+    groupRowSpans[d.group] = (groupRowSpans[d.group] || 0) + 1;
+  });
+  
+  let groupStart = true;
+  let renderedGroups = new Set();
+  
+  dimensions.forEach((d, i) => {
+    const groupCell = renderedGroups.has(d.group) ? '' : `<td class="group-label group-bg-${d.groupIdx}" rowspan="${groupRowSpans[d.group]}">${d.group}</td>`;
+    renderedGroups.add(d.group);
+    
+    html += `<tr class="group-bg-${d.groupIdx}" data-idx="${i}">
+      ${groupCell}
+      <td class="dim-name">${d.name}</td>
+      <td class="q-cell">
+        <div class="q-item"><span class="q-num">Q1</span><span class="q-text">${d.q1}</span><div class="q-key">考察要点：${d.q1key}</div></div>
+        <div class="q-item"><span class="q-num">Q2</span><span class="q-text">${d.q2}</span><div class="q-key">考察要点：${d.q2key}</div></div>
+      </td>
+      <td class="weight">${d.weight}%</td>
+      <td><select id="score_${i}" onchange="updateScore(${i})">
+        <option value="">-</option>
+        <option value="5">5</option>
+        <option value="4">4</option>
+        <option value="3">3</option>
+        <option value="2">2</option>
+        <option value="1">1</option>
+      </select></td>
+      <td><span class="weighted-score" id="weighted_${i}">—</span></td>
+      <td><span class="level-badge" id="level_${i}" style="background:#e8e8e8;color:#999;display:none">—</span></td>
+      <td><span class="signal" id="signal_${i}">—</span></td>
+      <td><input class="reason-input" id="reason_${i}" placeholder="简要说明" oninput="saveInput(this)"></td>
+    </tr>`;
+  });
+  
+  tbody.innerHTML = html;
+}
+
+// ========== 渲染评分参考标准 ==========
+function renderRubric(){
+  const tbody = document.getElementById('rubricBody');
+  let html = '';
+  dimensions.forEach((d, i) => {
+    html += `<tr>
+      <td style="text-align:center">${i+1}</td>
+      <td class="r-dim">${d.name}</td>
+      <td class="r-weight">${d.weight}%</td>
+      <td class="r-score"><span class="r-5">5分</span></td>
+      <td>${d.def5}</td>
+      <td>${d.def3}</td>
+    </tr>`;
+    // 参考问题子行
+    html += `<tr style="background:#f8f9fa">
+      <td></td>
+      <td colspan="2" style="font-weight:600;color:#3498DB;font-size:12px">参考问题</td>
+      <td colspan="3" style="font-size:12px;padding:8px 10px">
+        <div style="margin-bottom:8px"><span class="q-num">Q1</span> <span class="q-text">${d.q1}</span><div class="q-key">考察要点：${d.q1key}</div></div>
+        <div><span class="q-num">Q2</span> <span class="q-text">${d.q2}</span><div class="q-key">考察要点：${d.q2key}</div></div>
+      </td>
+    </tr>`;
+  });
+  tbody.innerHTML = html;
+}
+
+// ========== 更新评分 ==========
+function updateScore(idx){
+  const sel = document.getElementById(`score_${idx}`);
+  const score = parseFloat(sel.value);
+  const d = dimensions[idx];
+  
+  // 加权得分
+  const weighted = score ? (score * d.weight / 100 * 20) : 0;
+  document.getElementById(`weighted_${idx}`).textContent = score ? weighted.toFixed(1) : '—';
+  
+  // 等级
+  const levelEl = document.getElementById(`level_${idx}`);
+  if(score){
+    levelEl.style.display = 'inline-block';
+    if(score >= 5){levelEl.textContent='优秀';levelEl.className='level-badge level-excellent'}
+    else if(score >= 4){levelEl.textContent='良好';levelEl.className='level-badge level-good'}
+    else if(score >= 3){levelEl.textContent='合格';levelEl.className='level-badge level-pass'}
+    else if(score >= 2){levelEl.textContent='偏弱';levelEl.className='level-badge level-weak'}
+    else{levelEl.textContent='不合格';levelEl.className='level-badge level-fail'}
+  } else {
+    levelEl.style.display = 'none';
+  }
+  
+  // 信号灯
+  const signalEl = document.getElementById(`signal_${idx}`);
+  if(score){
+    if(score >= 4){signalEl.textContent='● 绿';signalEl.className='signal signal-green'}
+    else if(score >= 3){signalEl.textContent='● 黄';signalEl.className='signal signal-yellow'}
+    else{signalEl.textContent='● 红';signalEl.className='signal signal-red'}
+  } else {
+    signalEl.textContent = '—';
+    signalEl.className = 'signal';
+  }
+  
+  updateTotal();
+  saveInput(sel);
+}
+
+// ========== 更新总分 ==========
+function updateTotal(){
+  let total = 0;
+  let allScored = true;
+  let coreLow = false; // 能力红线
+  
+  dimensions.forEach((d, i) => {
+    const sel = document.getElementById(`score_${i}`);
+    const score = parseFloat(sel.value);
+    if(score){
+      total += score * d.weight / 100 * 20;
+    } else {
+      allScored = false;
+    }
+    
+    // 能力红线：问题拆解力(0)或专业功底(3)评分<=2
+    if((i === 0 || i === 3) && score && score <= 2){
+      coreLow = true;
+    }
+  });
+  
+  total = Math.round(total * 10) / 10;
+  
+  // 更新总分显示
+  document.getElementById('totalScore').textContent = allScored ? total.toFixed(1) : (total > 0 ? total.toFixed(1) + '*' : '—');
+  document.getElementById('totalScoreCell').textContent = allScored ? total.toFixed(1) : (total > 0 ? total.toFixed(1) : '—');
+  
+  // 检查红线
+  const redline1 = document.getElementById('redline1').checked;
+  const redline2 = document.getElementById('redline2').checked;
+  const redline3 = document.getElementById('redline3').checked || coreLow;
+  const redline4 = document.getElementById('redline4').checked;
+  const anyRedline = redline1 || redline2 || redline3 || redline4;
+  
+  // 如果核心维度<=2，自动勾选能力红线
+  if(coreLow && !document.getElementById('redline3').checked){
+    document.getElementById('redline3').checked = true;
+    document.getElementById('rl3').classList.add('triggered');
+  } else if(!coreLow && document.getElementById('redline3').checked && !document.getElementById('redline3').dataset.manual){
+    // 不自动取消手动勾选
+  }
+  
+  // 等级判定
+  let grade, gradeClass;
+  if(anyRedline){
+    grade = 'E · 强烈不推荐';
+    gradeClass = 'grade-E';
+  } else if(!allScored && total === 0){
+    grade = '—';
+    gradeClass = 'grade-C';
+  } else if(total >= 85){grade='A · 强烈推荐';gradeClass='grade-A'}
+  else if(total >= 75){grade='B · 推荐';gradeClass='grade-B'}
+  else if(total >= 65){grade='C · 倾向推荐';gradeClass='grade-C'}
+  else if(total >= 55){grade='D · 不推荐';gradeClass='grade-D'}
+  else{grade='E · 强烈不推荐';gradeClass='grade-E'}
+  
+  const gradeEl = document.getElementById('totalGrade');
+  gradeEl.textContent = grade;
+  gradeEl.className = 'stat-value stat-grade ' + gradeClass;
+  
+  document.getElementById('totalGradeCell').textContent = grade;
+  document.getElementById('totalGradeCell').className = 'total-grade-cell';
+  
+  // 红线状态
+  const rlStatus = document.getElementById('redlineStatus');
+  if(anyRedline){
+    rlStatus.textContent = '⚠ 已触发';
+    rlStatus.style.color = '#F5B7B1';
+    document.getElementById('redlineWarning').classList.add('show');
+  } else {
+    rlStatus.textContent = '未触发';
+    rlStatus.style.color = '#ABEBC6';
+    document.getElementById('redlineWarning').classList.remove('show');
+  }
+  
+  // 更新红线item样式
+  ['rl1','rl2','rl3','rl4'].forEach((id, i) => {
+    const checked = [redline1,redline2,redline3,redline4][i];
+    document.getElementById(id).classList.toggle('triggered', checked);
+  });
+}
+
+// ========== 红线checkbox事件 ==========
+function setupRedlines(){
+  for(let i = 1; i <= 4; i++){
+    document.getElementById(`redline${i}`).addEventListener('change', function(){
+      if(i === 3) this.dataset.manual = 'true';
+      updateTotal();
+      saveInput(this);
+    });
+  }
+}
+
+// ========== Bar Raiser事件 ==========
+function setupBarRaiser(){
+  document.querySelectorAll('input[name="barraiser"]').forEach(r => {
+    r.addEventListener('change', function(){
+      document.querySelectorAll('.barraiser-option').forEach(o => o.classList.remove('selected'));
+      this.closest('.barraiser-option').classList.add('selected');
+      saveInput(this);
+    });
+  });
+}
+
+// ========== 折叠评分标准 ==========
+function toggleRubric(){
+  document.getElementById('rubricSection').classList.toggle('collapsed');
+}
+
+// ========== 保存到localStorage ==========
+function saveInput(el){
+  // 自动保存（防抖）
+  clearTimeout(window.saveTimer);
+  window.saveTimer = setTimeout(saveData, 500);
+}
+
+function saveData(){
+  const data = {};
+  // 基本信息
+  ['i_name','i_position','i_interviewer','i_date','i_duration'].forEach(id => {
+    data[id] = document.getElementById(id).value;
+  });
+  // 评分
+  dimensions.forEach((d, i) => {
+    data[`score_${i}`] = document.getElementById(`score_${i}`).value;
+    data[`reason_${i}`] = document.getElementById(`reason_${i}`).value;
+  });
+  // Bar Raiser
+  const br = document.querySelector('input[name="barraiser"]:checked');
+  data.barraiser = br ? br.value : '';
+  // 红线
+  for(let i = 1; i <= 4; i++){
+    data[`redline${i}`] = document.getElementById(`redline${i}`).checked;
+  }
+  // 综合评价
+  ['eval_strengths','eval_risks','eval_culture'].forEach(id => {
+    data[id] = document.getElementById(id).value;
+  });
+  // 对标
+  ['b_benchmark','b_diff','b_develop','b_grade','b_salary','b_negotiate'].forEach(id => {
+    data[id] = document.getElementById(id).value;
+  });
+  // 决策
+  ['d_decision','d_summary'].forEach(id => {
+    data[id] = document.getElementById(id).value;
+  });
+  // 复盘
+  ['r_q1','r_q2','r_q3','r_q4'].forEach(id => {
+    data[id] = document.getElementById(id).value;
+  });
+  
+  localStorage.setItem('interview_eval_data', JSON.stringify(data));
+}
+
+// ========== 加载数据 ==========
+function loadData(){
+  const saved = localStorage.getItem('interview_eval_data');
+  if(!saved) return;
+  
+  try{
+    const data = JSON.parse(saved);
+    
+    // 基本信息
+    ['i_name','i_position','i_interviewer','i_date','i_duration'].forEach(id => {
+      if(data[id] !== undefined) document.getElementById(id).value = data[id];
+    });
+    
+    // 评分
+    dimensions.forEach((d, i) => {
+      if(data[`score_${i}`] !== undefined){
+        document.getElementById(`score_${i}`).value = data[`score_${i}`];
+        updateScore(i);
+      }
+      if(data[`reason_${i}`] !== undefined){
+        document.getElementById(`reason_${i}`).value = data[`reason_${i}`];
+      }
+    });
+    
+    // Bar Raiser
+    if(data.barraiser){
+      const radio = document.querySelector(`input[name="barraiser"][value="${data.barraiser}"]`);
+      if(radio){
+        radio.checked = true;
+        radio.closest('.barraiser-option').classList.add('selected');
+      }
+    }
+    
+    // 红线
+    for(let i = 1; i <= 4; i++){
+      if(data[`redline${i}`]){
+        document.getElementById(`redline${i}`).checked = true;
+        if(i === 3) document.getElementById('redline3').dataset.manual = 'true';
+      }
+    }
+    
+    // 综合评价
+    ['eval_strengths','eval_risks','eval_culture'].forEach(id => {
+      if(data[id] !== undefined) document.getElementById(id).value = data[id];
+    });
+    
+    // 对标
+    ['b_benchmark','b_diff','b_develop','b_grade','b_salary','b_negotiate'].forEach(id => {
+      if(data[id] !== undefined) document.getElementById(id).value = data[id];
+    });
+    
+    // 决策
+    ['d_decision','d_summary'].forEach(id => {
+      if(data[id] !== undefined) document.getElementById(id).value = data[id];
+    });
+    
+    // 复盘
+    ['r_q1','r_q2','r_q3','r_q4'].forEach(id => {
+      if(data[id] !== undefined) document.getElementById(id).value = data[id];
+    });
+    
+    updateTotal();
+  }catch(e){
+    console.error('加载失败:', e);
+  }
+}
+
+// ========== 重置 ==========
+function resetForm(){
+  if(!confirm('确定要清空所有数据吗？此操作不可撤销。')) return;
+  localStorage.removeItem('interview_eval_data');
+  location.reload();
+}
+
+// ========== 初始化 ==========
+renderScoreTable();
+renderRubric();
+setupRedlines();
+setupBarRaiser();
+loadData();
+
+// 设置今日日期
+const today = new Date();
+const todayStr = today.toISOString().split('T')[0];
+if(!document.getElementById('i_date').value) document.getElementById('i_date').value = todayStr;
+
+// ========== 记录管理 ==========
+const RECORDS_KEY = 'interview_eval_records';
+
+function getRecords(){
+  try{
+    return JSON.parse(localStorage.getItem(RECORDS_KEY) || '[]');
+  }catch(e){ return []; }
+}
+
+function saveRecords(records){
+  localStorage.setItem(RECORDS_KEY, JSON.stringify(records));
+}
+
+// 计算当前表单的总分和等级
+function calcCurrentTotal(){
+  let total = 0, allScored = true, coreLow = false;
+  dimensions.forEach((d, i) => {
+    const sel = document.getElementById(`score_${i}`);
+    const score = parseFloat(sel.value);
+    if(score){ total += score * d.weight / 100 * 20; }
+    else { allScored = false; }
+    if((i === 0 || i === 3) && score && score <= 2) coreLow = true;
+  });
+  total = Math.round(total * 10) / 10;
+  
+  const redlines = [];
+  for(let i = 1; i <= 4; i++) redlines.push(document.getElementById(`redline${i}`).checked);
+  const anyRedline = redlines.some(r => r) || coreLow;
+  
+  let grade, gradeClass;
+  if(anyRedline){ grade = 'E · 强烈不推荐'; gradeClass = 'g-E'; }
+  else if(!allScored && total === 0){ grade = '—'; gradeClass = 'g-none'; }
+  else if(total >= 85){ grade = 'A · 强烈推荐'; gradeClass = 'g-A'; }
+  else if(total >= 75){ grade = 'B · 推荐'; gradeClass = 'g-B'; }
+  else if(total >= 65){ grade = 'C · 倾向推荐'; gradeClass = 'g-C'; }
+  else if(total >= 55){ grade = 'D · 不推荐'; gradeClass = 'g-D'; }
+  else { grade = 'E · 强烈不推荐'; gradeClass = 'g-E'; }
+  
+  return { total: allScored ? total : (total > 0 ? total : 0), grade, gradeClass, allScored, anyRedline };
+}
+
+// 存入记录
+function saveAsRecord(){
+  const name = document.getElementById('i_name').value.trim();
+  if(!name){
+    alert('请先填写候选人姓名再存入记录');
+    return;
+  }
+  
+  const calc = calcCurrentTotal();
+  
+  // 收集当前表单数据
+  const record = {
+    id: Date.now().toString(),
+    name: name,
+    position: document.getElementById('i_position').value,
+    interviewer: document.getElementById('i_interviewer').value,
+    date: document.getElementById('i_date').value,
+    duration: document.getElementById('i_duration').value,
+    scores: dimensions.map((d, i) => document.getElementById(`score_${i}`).value),
+    reasons: dimensions.map((d, i) => document.getElementById(`reason_${i}`).value),
+    barraiser: (() => { const r = document.querySelector('input[name="barraiser"]:checked'); return r ? r.value : ''; })(),
+    redlines: [1,2,3,4].map(i => document.getElementById(`redline${i}`).checked),
+    evals: {
+      strengths: document.getElementById('eval_strengths').value,
+      risks: document.getElementById('eval_risks').value,
+      culture: document.getElementById('eval_culture').value
+    },
+    benchmarks: {
+      benchmark: document.getElementById('b_benchmark').value,
+      diff: document.getElementById('b_diff').value,
+      develop: document.getElementById('b_develop').value,
+      grade: document.getElementById('b_grade').value,
+      salary: document.getElementById('b_salary').value,
+      negotiate: document.getElementById('b_negotiate').value
+    },
+    decision: document.getElementById('d_decision').value,
+    summary: document.getElementById('d_summary').value,
+    reviews: ['r_q1','r_q2','r_q3','r_q4'].map(id => document.getElementById(id).value),
+    totalScore: calc.total,
+    grade: calc.grade,
+    gradeClass: calc.gradeClass,
+    savedAt: new Date().toISOString()
+  };
+  
+  const records = getRecords();
+  
+  // 如果已有同名同日期的记录，询问是覆盖还是新建
+  const existingIdx = records.findIndex(r => r.name === record.name && r.date === record.date);
+  if(existingIdx >= 0){
+    if(confirm(`已存在「${name}」在 ${record.date} 的记录，是否覆盖？\n点击"确定"覆盖旧记录，点击"取消"则新建一条`)){
+      record.id = records[existingIdx].id;
+      records[existingIdx] = record;
+    } else {
+      records.push(record);
+    }
+  } else {
+    records.push(record);
+  }
+  
+  saveRecords(records);
+  alert(`「${name}」的评估已存入记录（共${records.length}条）`);
+}
+
+// 显示记录看板
+function showRecords(){
+  const records = getRecords();
+  const modal = document.getElementById('recordsModal');
+  const body = document.getElementById('modalBody');
+  const stats = document.getElementById('modalStats');
+  
+  if(records.length === 0){
+    body.innerHTML = '<div class="records-empty">暂无已评记录<br><span style="font-size:12px;color:#aaa">完成评估后点"存入记录"即可在此查看</span></div>';
+    stats.innerHTML = '';
+    modal.classList.add('show');
+    return;
+  }
+  
+  // 按总分排序（降序）
+  records.sort((a, b) => (b.totalScore || 0) - (a.totalScore || 0));
+  
+  // 统计
+  const hireCount = records.filter(r => r.grade && (r.grade.startsWith('A') || r.grade.startsWith('B'))).length;
+  const noHireCount = records.filter(r => r.grade && (r.grade.startsWith('D') || r.grade.startsWith('E'))).length;
+  const avgScore = (records.reduce((s, r) => s + (r.totalScore || 0), 0) / records.length).toFixed(1);
+  
+  stats.innerHTML = `共 <b>${records.length}</b> 人 · 平均分 <b>${avgScore}</b> · 推荐 <b style="color:#27AE60">${hireCount}</b> · 不推荐 <b style="color:#C0392B">${noHireCount}</b>`;
+  
+  let html = `<table class="records-table">
+    <thead>
+      <tr>
+        <th style="width:40px">排名</th>
+        <th>候选人</th>
+        <th>应聘岗位</th>
+        <th>面试官</th>
+        <th>面试日期</th>
+        <th>总分</th>
+        <th>等级</th>
+        <th>决策</th>
+        <th>建议薪资</th>
+        <th style="width:120px">操作</th>
+      </tr>
+    </thead>
+    <tbody>`;
+  
+  records.forEach((r, i) => {
+    const gc = r.gradeClass || 'g-none';
+    const totalDisplay = r.totalScore ? r.totalScore.toFixed(1) : '—';
+    const gradeDisplay = r.grade || '—';
+    const decisionDisplay = r.decision || '未填';
+    const salaryDisplay = (r.benchmarks && r.benchmarks.salary) || '—';
+    
+    html += `<tr>
+      <td style="font-weight:700;color:#888">${i+1}</td>
+      <td class="r-name">${escapeHtml(r.name)}</td>
+      <td>${escapeHtml(r.position || '—')}</td>
+      <td>${escapeHtml(r.interviewer || '—')}</td>
+      <td>${r.date || '—'}</td>
+      <td class="r-total">${totalDisplay}</td>
+      <td class="r-grade-cell"><span class="grade-tag ${gc}">${escapeHtml(gradeDisplay)}</span></td>
+      <td>${escapeHtml(decisionDisplay)}</td>
+      <td>${escapeHtml(salaryDisplay)}</td>
+      <td class="r-action">
+        <button class="btn-view" onclick="loadRecord('${r.id}')">查看</button>
+        <button class="btn-del" onclick="deleteRecord('${r.id}')">删除</button>
+      </td>
+    </tr>`;
+  });
+  
+  html += `</tbody></table>`;
+  body.innerHTML = html;
+  modal.classList.add('show');
+}
+
+function closeRecords(){
+  document.getElementById('recordsModal').classList.remove('show');
+}
+
+// 加载某条记录到表单
+function loadRecord(id){
+  const records = getRecords();
+  const record = records.find(r => r.id === id);
+  if(!record) return;
+  
+  // 基本信息
+  ['i_name','i_position','i_interviewer','i_date','i_duration'].forEach(id => {
+    const map = {i_name:'name', i_position:'position', i_interviewer:'interviewer', i_date:'date', i_duration:'duration'};
+    document.getElementById(id).value = record[map[id]] || '';
+  });
+  
+  // 评分
+  dimensions.forEach((d, i) => {
+    if(record.scores && record.scores[i] !== undefined){
+      document.getElementById(`score_${i}`).value = record.scores[i];
+      updateScore(i);
+    }
+    if(record.reasons && record.reasons[i] !== undefined){
+      document.getElementById(`reason_${i}`).value = record.reasons[i];
+    }
+  });
+  
+  // Bar Raiser
+  if(record.barraiser){
+    const radio = document.querySelector(`input[name="barraiser"][value="${record.barraiser}"]`);
+    if(radio){
+      radio.checked = true;
+      radio.closest('.barraiser-option').classList.add('selected');
+    }
+  }
+  
+  // 红线
+  for(let i = 1; i <= 4; i++){
+    document.getElementById(`redline${i}`).checked = record.redlines ? record.redlines[i-1] : false;
+    if(i === 3 && record.redlines && record.redlines[2]) document.getElementById('redline3').dataset.manual = 'true';
+  }
+  
+  // 综合评价
+  if(record.evals){
+    document.getElementById('eval_strengths').value = record.evals.strengths || '';
+    document.getElementById('eval_risks').value = record.evals.risks || '';
+    document.getElementById('eval_culture').value = record.evals.culture || '';
+  }
+  
+  // 对标
+  if(record.benchmarks){
+    document.getElementById('b_benchmark').value = record.benchmarks.benchmark || '';
+    document.getElementById('b_diff').value = record.benchmarks.diff || '';
+    document.getElementById('b_develop').value = record.benchmarks.develop || '';
+    document.getElementById('b_grade').value = record.benchmarks.grade || '';
+    document.getElementById('b_salary').value = record.benchmarks.salary || '';
+    document.getElementById('b_negotiate').value = record.benchmarks.negotiate || '';
+  }
+  
+  // 决策
+  document.getElementById('d_decision').value = record.decision || '';
+  document.getElementById('d_summary').value = record.summary || '';
+  
+  // 复盘
+  ['r_q1','r_q2','r_q3','r_q4'].forEach((id, i) => {
+    document.getElementById(id).value = (record.reviews && record.reviews[i]) || '';
+  });
+  
+  updateTotal();
+  closeRecords();
+  
+  // 滚动到顶部
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// 删除记录
+function deleteRecord(id){
+  const records = getRecords();
+  const record = records.find(r => r.id === id);
+  if(!record) return;
+  
+  if(!confirm(`确定删除「${record.name}」的评估记录吗？`)) return;
+  
+  const filtered = records.filter(r => r.id !== id);
+  saveRecords(filtered);
+  showRecords(); // 刷新列表
+}
+
+// 导出汇总表CSV
+function exportRecords(){
+  const records = getRecords();
+  if(records.length === 0){
+    alert('暂无记录可导出');
+    return;
+  }
+  
+  // 按总分排序
+  records.sort((a, b) => (b.totalScore || 0) - (a.totalScore || 0));
+  
+  // CSV表头
+  const headers = ['排名','姓名','岗位','面试官','面试日期','面试时长','总分','等级','决策','建议薪资','内部对标','培养建议','核心优势','主要风险','面试官总评'];
+  // 对应字段
+  let csv = '\uFEFF' + headers.join(',') + '\n';
+  
+  records.forEach((r, i) => {
+    const row = [
+      i + 1,
+      csvEscape(r.name),
+      csvEscape(r.position),
+      csvEscape(r.interviewer),
+      r.date || '',
+      r.duration || '',
+      r.totalScore ? r.totalScore.toFixed(1) : '',
+      csvEscape(r.grade),
+      csvEscape(r.decision),
+      csvEscape(r.benchmarks ? r.benchmarks.salary : ''),
+      csvEscape(r.benchmarks ? r.benchmarks.benchmark : ''),
+      csvEscape(r.benchmarks ? r.benchmarks.develop : ''),
+      csvEscape(r.evals ? r.evals.strengths : ''),
+      csvEscape(r.evals ? r.evals.risks : ''),
+      csvEscape(r.summary)
+    ];
+    csv += row.join(',') + '\n';
+  });
+  
+  // 下载
+  const blob = new Blob([csv], {type: 'text/csv;charset=utf-8;'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `面试评估汇总表_${new Date().toISOString().split('T')[0]}.csv`;
+  link.click();
+}
+
+function csvEscape(str){
+  if(!str) return '';
+  str = String(str);
+  if(str.includes(',') || str.includes('"') || str.includes('\n')){
+    return '"' + str.replace(/"/g, '""') + '"';
+  }
+  return str;
+}
+
+function escapeHtml(str){
+  if(!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ========== 载入演示数据 ==========
+function loadDemoData(){
+  if(getRecords().length > 0){
+    if(!confirm('已有记录，载入演示数据将追加到现有记录中。是否继续？')) return;
+  }
+  
+  const demos = [
+    {
+      name:'王建国', position:'Java后端开发（深圳）', interviewer:'云深', date:'2026-07-15', duration:'75',
+      scores:['5','4','4','5','4','5','4','4','4','5','4','5'],
+      reasons:['全新项目能快速建立框架，拆解清晰无遗漏','主动提出需要哪些指标，数据意识强','能从底层原理推导，不依赖经验','5年Java深耕，能讲清JVM调优原理','设计时考虑了扩展性和后续迭代','交付质量极高，主动返工打磨','推动跨部门数据对接落地','用数据说服产品改需求','反馈具体可执行，不回避冲突','自学了Go并运用到项目中','方向不明时能先推进再调整','天然适合快节奏结果导向'],
+      barraiser:'raise', redlines:[false,false,false,false],
+      evals:{strengths:'1. 专业功底深厚，5年Java深耕，JVM调优经验丰富\n2. 结构化拆解能力强，复杂问题能快速建立框架\n3. 学习力突出，自学Go并落地',risks:'1. 全局设计力稍弱，系统级取舍考虑不足\n2. 跨部门推动依赖个人努力，缺乏机制化手段',culture:'价值观契合，结果导向，适应快节奏'},
+      benchmarks:{benchmark:'高于现有团队P6水平',diff:'专业深度+10%，系统设计-5%',develop:'补充分布式系统设计经验，建议参与架构评审',grade:'A',salary:'15-18K',negotiate:'可谈15K起步，看期权'},
+      decision:'强烈推荐', summary:'专业功底扎实，学习力强，强烈推荐录用，适合核心业务线。',
+    },
+    {
+      name:'赵敏', position:'AI短剧商务制片（深圳）', interviewer:'云深', date:'2026-07-18', duration:'60',
+      scores:['4','5','4','4','4','4','5','4','4','4','4','5'],
+      reasons:['能拆解新品上市全流程，路径清晰','所有判断都有数据支撑，能设计替代指标','能从用户需求本质出发设计方案','有3年AIGC制片经验，懂全链路','方案考虑了后续内容矩阵扩展','交付质量高，会主动打磨细节','推动外部供应商和内部对齐','用专业说服商务团队调整排期','反馈直接但不伤人，冲突能转化','快速学习新工具，Midjourney到落地2周','资源不齐时能先推进','天然适合创业节奏'],
+      barraiser:'raise', redlines:[false,false,false,false],
+      evals:{strengths:'1. 跨部门推动力极强，能协调外部供应商+内部多个部门\n2. 数据判断力好，所有决策有数据支撑\n3. 文化契合度高，天然适合创业节奏',risks:'1. 专业纵深还有提升空间\n2. 全局设计力中等，需要更多系统级思维',culture:'创业心态，拥抱变化，结果导向'},
+      benchmarks:{benchmark:'相当于团队核心成员水平',diff:'推动力+15%，专业深度持平',develop:'补充内容系统化运营方法论',grade:'B',salary:'12-15K',negotiate:'12K起步，有绩效空间'},
+      decision:'推荐录用', summary:'跨部门推动力突出，数据意识强，推荐录用，适合AI短剧新业务线。',
+    },
+    {
+      name:'吴婷', position:'财务主管（淄博）', interviewer:'云深', date:'2026-07-20', duration:'70',
+      scores:['4','4','4','4','4','4','3','4','4','4','3','4'],
+      reasons:['能拆解复杂财务问题，思路清晰','用财务数据驱动决策，不靠拍脑袋','能从业务本质出发做财务判断','8年财务经验，全盘账务精通','财务系统设计考虑了扩展性','交付标准高，报表零差错','能在职责范围内推动，跨部门偏弱','用专业说服业务部门规范流程','反馈直接可执行，能接受批评','主动学习新财税政策','需要明确指令，模糊时等待','价值观一致，责任心强'],
+      barraiser:'hold', redlines:[false,false,false,false],
+      evals:{strengths:'1. 专业功底扎实，8年全盘经验\n2. 数据判断力好，用数据驱动决策\n3. 交付标准高，零差错意识',risks:'1. 跨部门推动偏弱，依赖上级协调\n2. 应对模糊性一般，需要明确指令',culture:'责任心强，适合稳定岗位'},
+      benchmarks:{benchmark:'高于现有财务岗水平',diff:'专业深度+15%，推动力持平',develop:'提升跨部门沟通和影响力',grade:'B',salary:'10-12K',negotiate:'10K起步，看年终奖'},
+      decision:'推荐录用', summary:'专业扎实，交付可靠，推荐录用，适合财务管理岗。',
+    },
+    {
+      name:'李婉清', position:'电商售前客服（淄博）', interviewer:'云深', date:'2026-07-16', duration:'45',
+      scores:['4','3','4','4','3','4','4','3','4','3','3','4'],
+      reasons:['能拆解客户问题，分类处理','基本能引用数据，但深度不够','能从客户需求本质出发思考','电商客服2年，熟悉全流程','方案设计偏模块级','交付质量达标，会主动检查','能推动小组内事务','团队内影响力一般','反馈温和但有效，不回避冲突','正常学习新产品知识','需要一定清晰指令','服务意识强，价值观一致'],
+      barraiser:'hold', redlines:[false,false,false,false],
+      evals:{strengths:'1. 沟通表达好，客户满意度高\n2. 交付质量稳定，有自查习惯\n3. 服务意识强，价值观契合',risks:'1. 数据判断力一般，较少用数据支撑\n2. 非职权影响力有限\n3. 应对模糊性需提升',culture:'服务意识强，适合客服岗位'},
+      benchmarks:{benchmark:'持平现有团队水平',diff:'沟通+10%，数据判断-5%',develop:'提升数据分析意识',grade:'C',salary:'6-8K',negotiate:'6K起步'},
+      decision:'倾向推荐', summary:'沟通和服务意识好，但数据判断偏弱，倾向推荐，需验证学习能力。',
+    },
+    {
+      name:'周伟', position:'Java后端开发（深圳）', interviewer:'云深', date:'2026-07-17', duration:'65',
+      scores:['4','4','3','4','4','3','3','3','3','4','3','3'],
+      reasons:['拆解思路清晰，偶有遗漏','能引用数据支撑观点','理解问题本质但不深','4年Java，核心知识扎实','设计考虑了扩展性','交付质量达标不超标','跨部门偏被动','团队内能沟通达成共识','表达意见但遇冲突偏妥协','学习速度正常','需要明确指令','价值观基本一致'],
+      barraiser:'hold', redlines:[false,false,false,false],
+      evals:{strengths:'1. 基本功扎实，核心Java知识达标\n2. 数据判断力尚可\n3. 学习力正常',risks:'1. 本质思考不深，较多依赖经验\n2. 跨部门推动偏被动\n3. 应对模糊性不足，需要明确指令',culture:'基本一致，需要适应期'},
+      benchmarks:{benchmark:'持平团队P5水平',diff:'专业持平，推动力-10%',develop:'补充系统设计能力和跨部门推动',grade:'C',salary:'12-15K',negotiate:'12K起步'},
+      decision:'倾向推荐', summary:'基本功达标但亮点不足，倾向推荐，复面需验证系统设计能力。',
+    },
+    {
+      name:'孙莉', position:'品牌代运营（星曜·上海）', interviewer:'云深', date:'2026-07-19', duration:'55',
+      scores:['3','3','4','3','3','3','4','3','4','3','3','3'],
+      reasons:['基本能拆解，偶有遗漏','数据意识一般','能从品牌本质出发思考','代运营3年，经验中等','方案设计偏模块级','交付质量达标','跨部门推动力不错','团队内能沟通','反馈直接有效，能转化冲突','正常学习','需要明确指令','价值观基本一致'],
+      barraiser:'hold', redlines:[false,false,false,false],
+      evals:{strengths:'1. 跨部门推动力不错\n2. 坦诚反馈能力强\n3. 本质思考力尚可',risks:'1. 专业功底中等，深度有限\n2. 数据判断力不足\n3. 全局设计和应对模糊偏弱',culture:'基本一致'},
+      benchmarks:{benchmark:'略低于团队水平',diff:'推动力+10%，专业-10%',develop:'补充品牌系统化运营方法论',grade:'C',salary:'10-12K',negotiate:'10K起步'},
+      decision:'倾向推荐', summary:'推动力和坦诚度不错，但专业深度和数据判断偏弱，倾向推荐，需重点验证专业能力。',
+    },
+    {
+      name:'陈志远', position:'项目管理（上海）', interviewer:'云深', date:'2026-07-14', duration:'50',
+      scores:['3','3','3','4','3','3','2','3','3','3','3','4'],
+      reasons:['拆解思路基本清晰','数据引用较少','理解本质但不深','项目管理3年，专业达标','方案设计偏常规','交付质量达标','跨部门说"一般找领导出面"','团队内能沟通','遇冲突倾向回避','学习速度一般','需要明确指令','价值观一致'],
+      barraiser:'lower', redlines:[false,false,false,false],
+      evals:{strengths:'1. 项目管理专业知识达标\n2. 文化契合度尚可\n3. 交付质量稳定',risks:'1. 跨部门推动力严重不足，依赖上级\n2. 坦诚与冲突处理偏弱，回避冲突\n3. 数据判断力不足',culture:'基本一致，但偏被动'},
+      benchmarks:{benchmark:'低于团队水平',diff:'专业持平，推动力-20%',develop:'需要大幅提升跨部门推动和冲突处理',grade:'D',salary:'8-10K',negotiate:'8K起步'},
+      decision:'不推荐', summary:'跨部门推动力严重不足，核心短板明显，不推荐推进。',
+    },
+    {
+      name:'刘洋', position:'Python程序员（淄博）', interviewer:'云深', date:'2026-07-13', duration:'40',
+      scores:['2','2','3','2','2','2','2','2','3','2','2','3'],
+      reasons:['拆解混乱，思路不清','几乎没有数据支撑','理解表面，依赖类比','Python基础薄弱，踩坑少','设计只管当下能用','交付质量勉强达标','跨部门完全不推动','团队内也偏被动','遇冲突直接回避','学习速度偏慢','完全等指令','价值观基本一致'],
+      barraiser:'lower', redlines:[false,false,true,false],
+      evals:{strengths:'1. 态度尚可，不抗拒\n2. 价值观无明显冲突',risks:'1. 核心维度严重不足：结构化拆解2分、专业功底2分\n2. 数据判断力缺失\n3. 跨部门推动力为零\n4. 触发能力红线',culture:'基本一致但能力不达标'},
+      benchmarks:{benchmark:'远低于团队水平',diff:'全面低于要求',develop:'不建议培养，基础差距过大',grade:'D',salary:'—',negotiate:'不进入谈判'},
+      decision:'强烈不推荐', summary:'能力红线触发（核心维度≤2分），坚决不录用。',
+    },
+  ];
+  
+  // 计算每条记录的总分和等级
+  const records = demos.map(d => {
+    let total = 0, allScored = true, coreLow = false;
+    dimensions.forEach((dim, i) => {
+      const s = parseFloat(d.scores[i]);
+      if(s){ total += s * dim.weight / 100 * 20; }
+      else { allScored = false; }
+      if((i === 0 || i === 3) && s && s <= 2) coreLow = true;
+    });
+    total = Math.round(total * 10) / 10;
+    
+    const anyRedline = d.redlines.some(r => r) || coreLow;
+    let grade, gradeClass;
+    if(anyRedline){ grade = 'E · 强烈不推荐'; gradeClass = 'g-E'; }
+    else if(total >= 85){ grade = 'A · 强烈推荐'; gradeClass = 'g-A'; }
+    else if(total >= 75){ grade = 'B · 推荐'; gradeClass = 'g-B'; }
+    else if(total >= 65){ grade = 'C · 倾向推荐'; gradeClass = 'g-C'; }
+    else if(total >= 55){ grade = 'D · 不推荐'; gradeClass = 'g-D'; }
+    else { grade = 'E · 强烈不推荐'; gradeClass = 'g-E'; }
+    
+    return {
+      id: 'demo_' + Date.now() + '_' + Math.random().toString(36).substr(2,9),
+      name: d.name,
+      position: d.position,
+      interviewer: d.interviewer,
+      date: d.date,
+      duration: d.duration,
+      scores: d.scores,
+      reasons: d.reasons,
+      barraiser: d.barraiser,
+      redlines: d.redlines,
+      evals: d.evals,
+      benchmarks: d.benchmarks,
+      decision: d.decision,
+      summary: d.summary,
+      reviews: ['','','',''],
+      totalScore: total,
+      grade: grade,
+      gradeClass: gradeClass,
+      savedAt: new Date().toISOString()
+    };
+  });
+  
+  const existing = getRecords();
+  const combined = existing.concat(records);
+  saveRecords(combined);
+  
+  alert(`已载入${records.length}条演示数据，共${combined.length}条记录`);
+  showRecords();
+}
+
+// 点击遮罩关闭
+document.getElementById('recordsModal').addEventListener('click', function(e){
+  if(e.target === this) closeRecords();
+});
+</script>
+
+</body>
+</html>

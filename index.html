@@ -23,11 +23,9 @@ a{color:#2874A6;text-decoration:none}
 .stat-label{font-size:11px;opacity:0.8}
 .stat-value{font-size:22px;font-weight:700}
 .stat-grade{font-size:16px;font-weight:700;padding:4px 12px;border-radius:6px}
-.grade-A{background:#27AE60;color:#fff}
-.grade-B{background:#2E86C1;color:#fff}
-.grade-C{background:#F39C12;color:#fff}
-.grade-D{background:#E67E22;color:#fff}
-.grade-E{background:#C0392B;color:#fff}
+.grade-pass{background:#27AE60;color:#fff}
+.grade-pending{background:#F39C12;color:#fff}
+.grade-fail{background:#C0392B;color:#fff}
 .btn-save{background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3);padding:8px 16px;border-radius:6px;cursor:pointer;font-size:13px;transition:all .2s}
 .btn-save:hover{background:rgba(255,255,255,0.25)}
 @media print{.summary-bar{position:static;border-radius:0}.btn-save{display:none}}
@@ -233,11 +231,9 @@ a{color:#2874A6;text-decoration:none}
 .btn-del:hover{background:#c0392b}
 .records-empty{text-align:center;padding:40px 20px;color:#999;font-size:14px}
 .grade-tag{display:inline-block;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:700;color:#fff}
-.g-A{background:#27AE60}
-.g-B{background:#2E86C1}
-.g-C{background:#F39C12}
-.g-D{background:#E67E22}
-.g-E{background:#C0392B}
+.g-pass{background:#27AE60}
+.g-pending{background:#F39C12}
+.g-fail{background:#C0392B}
 .g-none{background:#bbb}
 @media print{.modal-overlay{display:none!important}}
 </style>
@@ -339,7 +335,7 @@ a{color:#2874A6;text-decoration:none}
 
 <!-- ========== Section 4: 红线检查 ========== -->
 <div class="section sec-redline">
-  <div class="section-header"><span class="icon">🚫</span> 红线检查（任何一项触发即直接"强烈不推荐"）</div>
+  <div class="section-header"><span class="icon">🚫</span> 红线检查（任何一项触发即直接"不通过"）</div>
   <div class="section-body">
     <div class="redline-list">
       <label class="redline-item" id="rl1">
@@ -360,7 +356,7 @@ a{color:#2874A6;text-decoration:none}
       </label>
     </div>
     <div class="redline-warning" id="redlineWarning">
-      ⚠ 红线已触发！无论总分多少，自动降级为"强烈不推荐"
+      ⚠ 红线已触发！无论总分多少，自动降级为"不通过"
     </div>
   </div>
 </div>
@@ -392,7 +388,7 @@ a{color:#2874A6;text-decoration:none}
       <div class="bench-item"><div class="bench-label">内部对标</div><input class="bench-input" id="b_benchmark" placeholder="类似团队中谁的画像？"></div>
       <div class="bench-item"><div class="bench-label">与内部对标的差异</div><input class="bench-input" id="b_diff" placeholder="与内部对标相比的差异"></div>
       <div class="bench-item"><div class="bench-label">培养路径建议</div><input class="bench-input" id="b_develop" placeholder="如录用，6-12个月发展计划"></div>
-      <div class="bench-item"><div class="bench-label">建议定级</div><input class="bench-input" id="b_grade" placeholder="如 C · 倾向推荐"></div>
+      <div class="bench-item"><div class="bench-label">建议定级</div><input class="bench-input" id="b_grade" placeholder="如 待定"></div>
       <div class="bench-item"><div class="bench-label">建议薪资范围</div><input class="bench-input" id="b_salary" placeholder="如 8-10K"></div>
       <div class="bench-item"><div class="bench-label">谈判筹码/风险点</div><input class="bench-input" id="b_negotiate" placeholder="筹码和风险..."></div>
     </div>
@@ -407,11 +403,9 @@ a{color:#2874A6;text-decoration:none}
       <div class="decision-item"><div class="decision-label">面试官决策</div>
         <select class="decision-input" id="d_decision">
           <option value="">请选择</option>
-          <option>强烈推荐</option>
-          <option>推荐录用</option>
-          <option>倾向推荐</option>
-          <option>不推荐</option>
-          <option>强烈不推荐</option>
+          <option>通过</option>
+          <option>待定</option>
+          <option>不通过</option>
         </select>
       </div>
       <div class="decision-item decision-full"><div class="decision-label" style="align-self:flex-start">面试官总评</div><textarea class="decision-input" id="d_summary" style="min-height:80px;resize:vertical" placeholder="200字以内..."></textarea></div>
@@ -456,8 +450,8 @@ a{color:#2874A6;text-decoration:none}
     <div class="rubric-section">
       <h3>通用分值定义</h3>
       <dl class="rubric-defs">
-        <dt>5分</dt><dd>显著超出岗位要求，处于候选人群体的前10%，有稀缺亮点，强烈推荐</dd>
-        <dt>4分</dt><dd>超出岗位要求，在部分方面有亮点，推荐录用</dd>
+        <dt>5分</dt><dd>显著超出岗位要求，处于候选人群体的前10%，有稀缺亮点，建议通过</dd>
+        <dt>4分</dt><dd>超出岗位要求，在部分方面有亮点，建议通过</dd>
         <dt>3分</dt><dd>符合岗位要求，可以录用，无明显短板（合格线）</dd>
         <dt>2分</dt><dd>部分不符合要求，有明显短板需要培养，不建议录用</dd>
         <dt>1分</dt><dd>严重不符合要求，无法胜任岗位，强烈不建议录用</dd>
@@ -469,11 +463,9 @@ a{color:#2874A6;text-decoration:none}
       <table class="rubric-table">
         <thead><tr><th>等级</th><th>分数区间</th><th>结论</th></tr></thead>
         <tbody>
-          <tr><td class="r-dim" style="color:#27AE60">A · 强烈推荐</td><td class="r-weight">≥85分</td><td>显著提升团队水位，人才稀缺，应加速流程争取</td></tr>
-          <tr><td class="r-dim" style="color:#2E86C1">B · 推荐</td><td class="r-weight">75-84分</td><td>符合要求且有亮点，正常推进录用流程</td></tr>
-          <tr><td class="r-dim" style="color:#F39C12">C · 倾向推荐</td><td class="r-weight">65-74分</td><td>整体可行但有短板，需下一轮验证或讨论后决定</td></tr>
-          <tr><td class="r-dim" style="color:#E67E22">D · 不推荐</td><td class="r-weight">55-64分</td><td>核心维度有明显短板，不建议推进</td></tr>
-          <tr><td class="r-dim" style="color:#C0392B">E · 强烈不推荐</td><td class="r-weight">&lt;55分</td><td>能力严重不足或触发红线，坚决不录用</td></tr>
+          <tr><td class="r-dim" style="color:#27AE60">通过</td><td class="r-weight">≥75分</td><td>符合要求且有亮点，建议录用</td></tr>
+          <tr><td class="r-dim" style="color:#F39C12">待定</td><td class="r-weight">55-74分</td><td>整体可行但有短板，需讨论后决定</td></tr>
+          <tr><td class="r-dim" style="color:#C0392B">不通过</td><td class="r-weight">&lt;55分</td><td>核心维度有明显短板或触发红线，不录用</td></tr>
         </tbody>
       </table>
     </div>
@@ -481,10 +473,9 @@ a{color:#2874A6;text-decoration:none}
     <div class="rubric-section">
       <h3>◆ 提升水位判断标准</h3>
       <div style="font-size:13px;color:#555;line-height:1.8;padding:12px;background:#F4ECF7;border-radius:6px">
-        <b>强烈推荐</b> = 显著提升团队水位，此人是"拉高天花板"的人<br>
-        <b>推荐</b> = 略有提升，此人是"巩固地板"的人<br>
-        <b>倾向推荐</b> = 持平，此人是"替换现有水平"的人<br>
-        <b>不推荐</b> = 拉低水位，此人会让团队平均水平下降
+        <b>通过</b> = 略有提升或持平，此人可以录用<br>
+        <b>待定</b> = 有短板需验证，需讨论后决定<br>
+        <b>不通过</b> = 核心维度短板明显或触发红线，不予录用
       </div>
     </div>
 
@@ -763,16 +754,14 @@ function updateTotal(){
   // 等级判定
   let grade, gradeClass;
   if(anyRedline){
-    grade = 'E · 强烈不推荐';
-    gradeClass = 'grade-E';
+    grade = '不通过';
+    gradeClass = 'grade-fail';
   } else if(!allScored && total === 0){
     grade = '—';
-    gradeClass = 'grade-C';
-  } else if(total >= 85){grade='A · 强烈推荐';gradeClass='grade-A'}
-  else if(total >= 75){grade='B · 推荐';gradeClass='grade-B'}
-  else if(total >= 65){grade='C · 倾向推荐';gradeClass='grade-C'}
-  else if(total >= 55){grade='D · 不推荐';gradeClass='grade-D'}
-  else{grade='E · 强烈不推荐';gradeClass='grade-E'}
+    gradeClass = 'grade-pending';
+  } else if(total >= 75){grade='通过';gradeClass='grade-pass'}
+  else if(total >= 55){grade='待定';gradeClass='grade-pending'}
+  else{grade='不通过';gradeClass='grade-fail'}
   
   const gradeEl = document.getElementById('totalGrade');
   gradeEl.textContent = grade;
@@ -988,13 +977,11 @@ function calcCurrentTotal(){
   const anyRedline = redlines.some(r => r) || coreLow;
   
   let grade, gradeClass;
-  if(anyRedline){ grade = 'E · 强烈不推荐'; gradeClass = 'g-E'; }
+  if(anyRedline){ grade = '不通过'; gradeClass = 'g-fail'; }
   else if(!allScored && total === 0){ grade = '—'; gradeClass = 'g-none'; }
-  else if(total >= 85){ grade = 'A · 强烈推荐'; gradeClass = 'g-A'; }
-  else if(total >= 75){ grade = 'B · 推荐'; gradeClass = 'g-B'; }
-  else if(total >= 65){ grade = 'C · 倾向推荐'; gradeClass = 'g-C'; }
-  else if(total >= 55){ grade = 'D · 不推荐'; gradeClass = 'g-D'; }
-  else { grade = 'E · 强烈不推荐'; gradeClass = 'g-E'; }
+  else if(total >= 75){ grade = '通过'; gradeClass = 'g-pass'; }
+  else if(total >= 55){ grade = '待定'; gradeClass = 'g-pending'; }
+  else { grade = '不通过'; gradeClass = 'g-fail'; }
   
   return { total: allScored ? total : (total > 0 ? total : 0), grade, gradeClass, allScored, anyRedline };
 }
@@ -1080,11 +1067,11 @@ function showRecords(){
   records.sort((a, b) => (b.totalScore || 0) - (a.totalScore || 0));
   
   // 统计
-  const hireCount = records.filter(r => r.grade && (r.grade.startsWith('A') || r.grade.startsWith('B'))).length;
-  const noHireCount = records.filter(r => r.grade && (r.grade.startsWith('D') || r.grade.startsWith('E'))).length;
+  const hireCount = records.filter(r => r.grade && r.grade === '通过').length;
+  const noHireCount = records.filter(r => r.grade && r.grade === '不通过').length;
   const avgScore = (records.reduce((s, r) => s + (r.totalScore || 0), 0) / records.length).toFixed(1);
-  
-  stats.innerHTML = `共 <b>${records.length}</b> 人 · 平均分 <b>${avgScore}</b> · 推荐 <b style="color:#27AE60">${hireCount}</b> · 不推荐 <b style="color:#C0392B">${noHireCount}</b>`;
+
+  stats.innerHTML = `共 <b>${records.length}</b> 人 · 平均分 <b>${avgScore}</b> · 通过 <b style="color:#27AE60">${hireCount}</b> · 不通过 <b style="color:#C0392B">${noHireCount}</b>`;
   
   let html = `<table class="records-table">
     <thead>
@@ -1292,8 +1279,8 @@ function loadDemoData(){
       reasons:['全新项目能快速建立框架，拆解清晰无遗漏','主动提出需要哪些指标，数据意识强','能从底层原理推导，不依赖经验','5年Java深耕，能讲清JVM调优原理','设计时考虑了扩展性和后续迭代','交付质量极高，主动返工打磨','推动跨部门数据对接落地','用数据说服产品改需求','反馈具体可执行，不回避冲突','自学了Go并运用到项目中','方向不明时能先推进再调整','天然适合快节奏结果导向'],
       barraiser:'raise', redlines:[false,false,false,false],
       evals:{strengths:'1. 专业功底深厚，5年Java深耕，JVM调优经验丰富\n2. 结构化拆解能力强，复杂问题能快速建立框架\n3. 学习力突出，自学Go并落地',risks:'1. 全局设计力稍弱，系统级取舍考虑不足\n2. 跨部门推动依赖个人努力，缺乏机制化手段',culture:'价值观契合，结果导向，适应快节奏'},
-      benchmarks:{benchmark:'高于现有团队P6水平',diff:'专业深度+10%，系统设计-5%',develop:'补充分布式系统设计经验，建议参与架构评审',grade:'A',salary:'15-18K',negotiate:'可谈15K起步，看期权'},
-      decision:'强烈推荐', summary:'专业功底扎实，学习力强，强烈推荐录用，适合核心业务线。',
+      benchmarks:{benchmark:'高于现有团队P6水平',diff:'专业深度+10%，系统设计-5%',develop:'补充分布式系统设计经验，建议参与架构评审',grade:'通过',salary:'15-18K',negotiate:'可谈15K起步，看期权'},
+      decision:'通过', summary:'专业功底扎实，学习力强，建议通过，适合核心业务线。',
     },
     {
       name:'赵敏', position:'AI短剧商务制片（深圳）', interviewer:'云深', date:'2026-07-18', duration:'60',
@@ -1301,8 +1288,8 @@ function loadDemoData(){
       reasons:['能拆解新品上市全流程，路径清晰','所有判断都有数据支撑，能设计替代指标','能从用户需求本质出发设计方案','有3年AIGC制片经验，懂全链路','方案考虑了后续内容矩阵扩展','交付质量高，会主动打磨细节','推动外部供应商和内部对齐','用专业说服商务团队调整排期','反馈直接但不伤人，冲突能转化','快速学习新工具，Midjourney到落地2周','资源不齐时能先推进','天然适合创业节奏'],
       barraiser:'raise', redlines:[false,false,false,false],
       evals:{strengths:'1. 跨部门推动力极强，能协调外部供应商+内部多个部门\n2. 数据判断力好，所有决策有数据支撑\n3. 文化契合度高，天然适合创业节奏',risks:'1. 专业纵深还有提升空间\n2. 全局设计力中等，需要更多系统级思维',culture:'创业心态，拥抱变化，结果导向'},
-      benchmarks:{benchmark:'相当于团队核心成员水平',diff:'推动力+15%，专业深度持平',develop:'补充内容系统化运营方法论',grade:'B',salary:'12-15K',negotiate:'12K起步，有绩效空间'},
-      decision:'推荐录用', summary:'跨部门推动力突出，数据意识强，推荐录用，适合AI短剧新业务线。',
+      benchmarks:{benchmark:'相当于团队核心成员水平',diff:'推动力+15%，专业深度持平',develop:'补充内容系统化运营方法论',grade:'通过',salary:'12-15K',negotiate:'12K起步，有绩效空间'},
+      decision:'通过', summary:'跨部门推动力突出，数据意识强，建议通过，适合AI短剧新业务线。',
     },
     {
       name:'吴婷', position:'财务主管（淄博）', interviewer:'云深', date:'2026-07-20', duration:'70',
@@ -1310,8 +1297,8 @@ function loadDemoData(){
       reasons:['能拆解复杂财务问题，思路清晰','用财务数据驱动决策，不靠拍脑袋','能从业务本质出发做财务判断','8年财务经验，全盘账务精通','财务系统设计考虑了扩展性','交付标准高，报表零差错','能在职责范围内推动，跨部门偏弱','用专业说服业务部门规范流程','反馈直接可执行，能接受批评','主动学习新财税政策','需要明确指令，模糊时等待','价值观一致，责任心强'],
       barraiser:'hold', redlines:[false,false,false,false],
       evals:{strengths:'1. 专业功底扎实，8年全盘经验\n2. 数据判断力好，用数据驱动决策\n3. 交付标准高，零差错意识',risks:'1. 跨部门推动偏弱，依赖上级协调\n2. 应对模糊性一般，需要明确指令',culture:'责任心强，适合稳定岗位'},
-      benchmarks:{benchmark:'高于现有财务岗水平',diff:'专业深度+15%，推动力持平',develop:'提升跨部门沟通和影响力',grade:'B',salary:'10-12K',negotiate:'10K起步，看年终奖'},
-      decision:'推荐录用', summary:'专业扎实，交付可靠，推荐录用，适合财务管理岗。',
+      benchmarks:{benchmark:'高于现有财务岗水平',diff:'专业深度+15%，推动力持平',develop:'提升跨部门沟通和影响力',grade:'通过',salary:'10-12K',negotiate:'10K起步，看年终奖'},
+      decision:'通过', summary:'专业扎实，交付可靠，建议通过，适合财务管理岗。',
     },
     {
       name:'李婉清', position:'电商售前客服（淄博）', interviewer:'云深', date:'2026-07-16', duration:'45',
@@ -1319,8 +1306,8 @@ function loadDemoData(){
       reasons:['能拆解客户问题，分类处理','基本能引用数据，但深度不够','能从客户需求本质出发思考','电商客服2年，熟悉全流程','方案设计偏模块级','交付质量达标，会主动检查','能推动小组内事务','团队内影响力一般','反馈温和但有效，不回避冲突','正常学习新产品知识','需要一定清晰指令','服务意识强，价值观一致'],
       barraiser:'hold', redlines:[false,false,false,false],
       evals:{strengths:'1. 沟通表达好，客户满意度高\n2. 交付质量稳定，有自查习惯\n3. 服务意识强，价值观契合',risks:'1. 数据判断力一般，较少用数据支撑\n2. 非职权影响力有限\n3. 应对模糊性需提升',culture:'服务意识强，适合客服岗位'},
-      benchmarks:{benchmark:'持平现有团队水平',diff:'沟通+10%，数据判断-5%',develop:'提升数据分析意识',grade:'C',salary:'6-8K',negotiate:'6K起步'},
-      decision:'倾向推荐', summary:'沟通和服务意识好，但数据判断偏弱，倾向推荐，需验证学习能力。',
+      benchmarks:{benchmark:'持平现有团队水平',diff:'沟通+10%，数据判断-5%',develop:'提升数据分析意识',grade:'待定',salary:'6-8K',negotiate:'6K起步'},
+      decision:'待定', summary:'沟通和服务意识好，但数据判断偏弱，待定，需验证学习能力。',
     },
     {
       name:'周伟', position:'Java后端开发（深圳）', interviewer:'云深', date:'2026-07-17', duration:'65',
@@ -1328,8 +1315,8 @@ function loadDemoData(){
       reasons:['拆解思路清晰，偶有遗漏','能引用数据支撑观点','理解问题本质但不深','4年Java，核心知识扎实','设计考虑了扩展性','交付质量达标不超标','跨部门偏被动','团队内能沟通达成共识','表达意见但遇冲突偏妥协','学习速度正常','需要明确指令','价值观基本一致'],
       barraiser:'hold', redlines:[false,false,false,false],
       evals:{strengths:'1. 基本功扎实，核心Java知识达标\n2. 数据判断力尚可\n3. 学习力正常',risks:'1. 本质思考不深，较多依赖经验\n2. 跨部门推动偏被动\n3. 应对模糊性不足，需要明确指令',culture:'基本一致，需要适应期'},
-      benchmarks:{benchmark:'持平团队P5水平',diff:'专业持平，推动力-10%',develop:'补充系统设计能力和跨部门推动',grade:'C',salary:'12-15K',negotiate:'12K起步'},
-      decision:'倾向推荐', summary:'基本功达标但亮点不足，倾向推荐，复面需验证系统设计能力。',
+      benchmarks:{benchmark:'持平团队P5水平',diff:'专业持平，推动力-10%',develop:'补充系统设计能力和跨部门推动',grade:'待定',salary:'12-15K',negotiate:'12K起步'},
+      decision:'待定', summary:'基本功达标但亮点不足，待定，复面需验证系统设计能力。',
     },
     {
       name:'孙莉', position:'品牌代运营（星曜·上海）', interviewer:'云深', date:'2026-07-19', duration:'55',
@@ -1337,8 +1324,8 @@ function loadDemoData(){
       reasons:['基本能拆解，偶有遗漏','数据意识一般','能从品牌本质出发思考','代运营3年，经验中等','方案设计偏模块级','交付质量达标','跨部门推动力不错','团队内能沟通','反馈直接有效，能转化冲突','正常学习','需要明确指令','价值观基本一致'],
       barraiser:'hold', redlines:[false,false,false,false],
       evals:{strengths:'1. 跨部门推动力不错\n2. 坦诚反馈能力强\n3. 本质思考力尚可',risks:'1. 专业功底中等，深度有限\n2. 数据判断力不足\n3. 全局设计和应对模糊偏弱',culture:'基本一致'},
-      benchmarks:{benchmark:'略低于团队水平',diff:'推动力+10%，专业-10%',develop:'补充品牌系统化运营方法论',grade:'C',salary:'10-12K',negotiate:'10K起步'},
-      decision:'倾向推荐', summary:'推动力和坦诚度不错，但专业深度和数据判断偏弱，倾向推荐，需重点验证专业能力。',
+      benchmarks:{benchmark:'略低于团队水平',diff:'推动力+10%，专业-10%',develop:'补充品牌系统化运营方法论',grade:'待定',salary:'10-12K',negotiate:'10K起步'},
+      decision:'待定', summary:'推动力和坦诚度不错，但专业深度和数据判断偏弱，待定，需重点验证专业能力。',
     },
     {
       name:'陈志远', position:'项目管理（上海）', interviewer:'云深', date:'2026-07-14', duration:'50',
@@ -1346,8 +1333,8 @@ function loadDemoData(){
       reasons:['拆解思路基本清晰','数据引用较少','理解本质但不深','项目管理3年，专业达标','方案设计偏常规','交付质量达标','跨部门说"一般找领导出面"','团队内能沟通','遇冲突倾向回避','学习速度一般','需要明确指令','价值观一致'],
       barraiser:'lower', redlines:[false,false,false,false],
       evals:{strengths:'1. 项目管理专业知识达标\n2. 文化契合度尚可\n3. 交付质量稳定',risks:'1. 跨部门推动力严重不足，依赖上级\n2. 坦诚与冲突处理偏弱，回避冲突\n3. 数据判断力不足',culture:'基本一致，但偏被动'},
-      benchmarks:{benchmark:'低于团队水平',diff:'专业持平，推动力-20%',develop:'需要大幅提升跨部门推动和冲突处理',grade:'D',salary:'8-10K',negotiate:'8K起步'},
-      decision:'不推荐', summary:'跨部门推动力严重不足，核心短板明显，不推荐推进。',
+      benchmarks:{benchmark:'低于团队水平',diff:'专业持平，推动力-20%',develop:'需要大幅提升跨部门推动和冲突处理',grade:'不通过',salary:'8-10K',negotiate:'8K起步'},
+      decision:'不通过', summary:'跨部门推动力严重不足，核心短板明显，不通过。',
     },
     {
       name:'刘洋', position:'Python程序员（淄博）', interviewer:'云深', date:'2026-07-13', duration:'40',
@@ -1355,8 +1342,8 @@ function loadDemoData(){
       reasons:['拆解混乱，思路不清','几乎没有数据支撑','理解表面，依赖类比','Python基础薄弱，踩坑少','设计只管当下能用','交付质量勉强达标','跨部门完全不推动','团队内也偏被动','遇冲突直接回避','学习速度偏慢','完全等指令','价值观基本一致'],
       barraiser:'lower', redlines:[false,false,true,false],
       evals:{strengths:'1. 态度尚可，不抗拒\n2. 价值观无明显冲突',risks:'1. 核心维度严重不足：结构化拆解2分、专业功底2分\n2. 数据判断力缺失\n3. 跨部门推动力为零\n4. 触发能力红线',culture:'基本一致但能力不达标'},
-      benchmarks:{benchmark:'远低于团队水平',diff:'全面低于要求',develop:'不建议培养，基础差距过大',grade:'D',salary:'—',negotiate:'不进入谈判'},
-      decision:'强烈不推荐', summary:'能力红线触发（核心维度≤2分），坚决不录用。',
+      benchmarks:{benchmark:'远低于团队水平',diff:'全面低于要求',develop:'不建议培养，基础差距过大',grade:'不通过',salary:'—',negotiate:'不进入谈判'},
+      decision:'不通过', summary:'能力红线触发（核心维度≤2分），不通过。',
     },
   ];
   
@@ -1373,12 +1360,10 @@ function loadDemoData(){
     
     const anyRedline = d.redlines.some(r => r) || coreLow;
     let grade, gradeClass;
-    if(anyRedline){ grade = 'E · 强烈不推荐'; gradeClass = 'g-E'; }
-    else if(total >= 85){ grade = 'A · 强烈推荐'; gradeClass = 'g-A'; }
-    else if(total >= 75){ grade = 'B · 推荐'; gradeClass = 'g-B'; }
-    else if(total >= 65){ grade = 'C · 倾向推荐'; gradeClass = 'g-C'; }
-    else if(total >= 55){ grade = 'D · 不推荐'; gradeClass = 'g-D'; }
-    else { grade = 'E · 强烈不推荐'; gradeClass = 'g-E'; }
+    if(anyRedline){ grade = '不通过'; gradeClass = 'g-fail'; }
+    else if(total >= 75){ grade = '通过'; gradeClass = 'g-pass'; }
+    else if(total >= 55){ grade = '待定'; gradeClass = 'g-pending'; }
+    else { grade = '不通过'; gradeClass = 'g-fail'; }
     
     return {
       id: 'demo_' + Date.now() + '_' + Math.random().toString(36).substr(2,9),

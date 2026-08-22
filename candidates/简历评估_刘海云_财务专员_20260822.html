@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>简历评估看板 - 刘海云 · 财务专员</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif; background:#f0f2f5; color:#2b2f36; font-size:15px; line-height:1.65; padding:16px; }
+.board { max-width:1400px; margin:0 auto; }
+/* 决策横幅 */
+.banner { border-radius:12px; padding:18px 26px; margin-bottom:12px; display:flex; align-items:center; gap:18px; }
+.banner.green { background:#e8f5e9; border:1px solid #a5d6a7; border-left:6px solid #4caf50; }
+.banner-title { font-size:20px; font-weight:700; color:#2e7d32; white-space:nowrap; }
+.banner-reasons { font-size:14px; color:#33691e; }
+.banner-reasons span { display:inline-block; margin-right:14px; }
+/* Header */
+.header { background:#fff; border:1px solid #dde1e7; border-radius:12px; padding:20px 26px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; }
+.h-left .name { font-size:24px; font-weight:700; }
+.h-left .meta { font-size:14px; color:#5f6672; margin-top:6px; }
+.h-left .oneline { font-size:14px; color:#1565c0; margin-top:8px; background:#eef4fb; display:inline-block; padding:4px 12px; border-radius:6px; }
+.h-right { display:flex; align-items:center; gap:16px; }
+.score-ring { position:relative; width:88px; height:88px; }
+.score-ring svg { transform:rotate(-90deg); }
+.score-ring .val { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.score-ring .num { font-size:26px; font-weight:700; line-height:1.1; }
+.score-ring .lab { font-size:11px; color:#8a919c; }
+.pill { padding:8px 18px; border-radius:20px; font-size:15px; font-weight:700; }
+.pill.green { background:#4caf50; color:#fff; }
+/* 布局 */
+.grid { display:grid; grid-template-columns:1fr 1.35fr 1fr; gap:12px; }
+.col { display:flex; flex-direction:column; gap:12px; }
+.card { background:#fff; border:1px solid #dde1e7; border-radius:12px; padding:18px 22px; }
+.card-title { font-size:16px; font-weight:700; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+.rk-dot { width:10px; height:10px; border-radius:3px; display:inline-block; }
+.rk-dot.blue { background:#1565c0; } .rk-dot.green { background:#4caf50; } .rk-dot.red { background:#f44336; } .rk-dot.amber { background:#ff9800; } .rk-dot.purple { background:#534AB7; } .rk-dot.gray { background:#8a919c; }
+/* 基本信息 */
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { background:#f4f6f9; border:1px solid #e3e7ec; border-radius:6px; padding:4px 10px; font-size:13px; }
+.chip b { color:#1565c0; font-weight:600; }
+.tag-src { background:#e3f0fd; color:#1565c0; border-radius:6px; padding:4px 10px; font-size:12px; font-weight:600; display:inline-block; margin-top:10px; }
+/* 工作经历 timeline */
+.tl-item { position:relative; padding-left:22px; padding-bottom:18px; border-left:2px solid #dde1e7; margin-left:6px; }
+.tl-item:last-child { padding-bottom:0; border-left-color:transparent; }
+.tl-dot { position:absolute; left:-6px; top:4px; width:10px; height:10px; border-radius:50%; background:#1565c0; }
+.tl-co { font-size:15px; font-weight:700; }
+.tl-role { font-size:13px; color:#5f6672; margin:2px 0; }
+.tl-time { font-size:12.5px; color:#8a919c; }
+.tl-bar { height:18px; background:#eef2f8; border-radius:9px; margin:8px 0; position:relative; overflow:hidden; }
+.tl-bar-fill { height:100%; border-radius:9px; display:flex; align-items:center; justify-content:flex-end; padding-right:8px; font-size:11px; color:#fff; font-weight:600; }
+.tl-bar-fill.c1 { background:linear-gradient(90deg,#7fa8d9,#1565c0); }
+.tl-bar-fill.c2 { background:linear-gradient(90deg,#93c493,#4caf50); }
+.resume-quote { background:#f7f9fc; border-left:3px solid #c3cdd9; border-radius:0 8px 8px 0; padding:10px 14px; font-size:13.5px; color:#454c56; margin-top:8px; }
+.resume-quote p { margin:4px 0; }
+.sum-box { background:#eef4fb; border-radius:8px; padding:12px 16px; margin-top:10px; font-size:14px; }
+.sum-nums { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+.num-tag { background:#fff; border:1px solid #bcd4f0; color:#1565c0; border-radius:6px; padding:3px 10px; font-size:13px; font-weight:600; }
+/* 教育徽章 */
+.edu-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+.badge-tier { background:#534AB7; color:#fff; font-size:12px; border-radius:5px; padding:2px 8px; font-weight:600; }
+.skill-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.skill-tag { background:#e3f0fd; color:#1565c0; border-radius:6px; padding:3px 10px; font-size:13px; }
+.cert-tag { background:#fff3e0; color:#b26a00; border-radius:6px; padding:3px 10px; font-size:13px; }
+/* 求职意向 */
+.intent-row { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px dashed #eceff3; font-size:14px; }
+.intent-row:last-child { border-bottom:none; }
+.intent-row .k { color:#5f6672; }
+.intent-row .v { font-weight:600; }
+/* 评分总览 */
+.ov-wrap { display:flex; gap:20px; align-items:center; }
+.ov-minis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; flex:1; }
+.mini { text-align:center; }
+.mini-ring { position:relative; width:56px; height:56px; margin:0 auto; }
+.mini-ring svg { transform:rotate(-90deg); }
+.mini-ring .v { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:700; }
+.mini-name { font-size:11px; color:#5f6672; margin-top:4px; }
+/* 评分明细表 */
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th { background:#f4f6f9; text-align:left; padding:8px 10px; font-size:13px; color:#5f6672; border-bottom:1px solid #e3e7ec; }
+td { padding:8px 10px; border-bottom:1px solid #eceff3; }
+.bar-mini { width:60px; height:8px; background:#eef2f8; border-radius:4px; overflow:hidden; }
+.bar-mini-fill { height:100%; border-radius:4px; }
+.lv { font-size:12px; border-radius:4px; padding:2px 8px; font-weight:600; display:inline-block; }
+.lv.g { background:#e8f5e9; color:#2e7d32; } .lv.a { background:#fff3e0; color:#b26a00; } .lv.r { background:#ffebee; color:#c62828; }
+.total-row td { background:#f4f6f9; font-weight:700; border-top:2px solid #dde1e7; }
+/* 匹配对照表 */
+.judge { font-size:14px; font-weight:700; }
+.judge.ok { color:#4caf50; } .judge.part { color:#ff9800; } .judge.no { color:#f44336; }
+.fit-summary { background:#f4f6f9; border-radius:8px; padding:8px 14px; font-size:13.5px; margin-top:10px; }
+/* 教育背景实力 */
+.edu3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+.edu3 .blk { background:#fafbfc; border:1px solid #eceff3; border-radius:8px; padding:12px 14px; }
+.edu3 .blk h4 { font-size:13px; color:#534AB7; margin-bottom:8px; }
+.edu3 .blk p { font-size:12.5px; color:#454c56; }
+.edu3 .score-line { font-size:13px; color:#5f6672; margin-top:2px; }
+.edu-sum { background:#f3f0fa; border-radius:8px; padding:10px 14px; margin-top:10px; font-size:13.5px; }
+/* 稳定性信号 */
+.sig-row { display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px dashed #eceff3; font-size:14px; }
+.sig-row:last-child { border-bottom:none; }
+.sig-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+.sig-dot.g { background:#4caf50; } .sig-dot.a { background:#ff9800; } .sig-dot.r { background:#f44336; }
+.sig-status { margin-left:auto; font-size:12px; border-radius:4px; padding:2px 8px; font-weight:600; }
+.sig-status.g { background:#e8f5e9; color:#2e7d32; } .sig-status.a { background:#fff3e0; color:#b26a00; } .sig-status.r { background:#ffebee; color:#c62828; }
+/* 意向动机 */
+.int-row { display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px dashed #eceff3; font-size:14px; }
+.int-row:last-child { border-bottom:none; }
+.int-ico { width:20px; height:20px; border-radius:5px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; font-weight:700; flex-shrink:0; }
+.int-ico.g { background:#4caf50; } .int-ico.a { background:#ff9800; } .int-ico.r { background:#f44336; }
+/* 潜力 grid */
+.pot-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.pot-card { border-left:4px solid #4caf50; background:#f8fbf8; border-radius:0 8px 8px 0; padding:10px 14px; }
+.pot-card.neg { border-left-color:#f44336; background:#fdf8f8; }
+.pot-card b { font-size:13.5px; display:block; margin-bottom:3px; }
+.pot-card p { font-size:12.5px; color:#5f6672; }
+/* 沟通表达条 */
+.comm-row { display:flex; align-items:center; gap:12px; padding:6px 0; font-size:14px; }
+.comm-lab { width:100px; color:#5f6672; flex-shrink:0; }
+.comm-bar { flex:1; height:10px; background:#eef2f8; border-radius:5px; overflow:hidden; }
+.comm-fill { height:100%; border-radius:5px; }
+.comm-val { width:34px; text-align:right; font-weight:700; font-size:14px; }
+/* 右栏卡片 */
+.adv-card { border-left:4px solid #4caf50; background:#f8fbf8; border-radius:0 8px 8px 0; padding:10px 14px; margin-bottom:10px; display:flex; gap:10px; }
+.adv-num { width:22px; height:22px; border-radius:50%; background:#4caf50; color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+.adv-card b { font-size:14px; display:block; }
+.adv-card p { font-size:13px; color:#5f6672; }
+.risk-card { border-left:4px solid #f44336; background:#fdf8f8; border-radius:0 8px 8px 0; padding:10px 14px; margin-bottom:10px; display:flex; gap:10px; }
+.risk-num { width:22px; height:22px; border-radius:50%; background:#f44336; color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+.risk-card b { font-size:14px; display:block; }
+.risk-card p { font-size:13px; color:#5f6672; }
+.risk-lv { font-size:11px; border-radius:4px; padding:1px 6px; margin-left:6px; font-weight:600; vertical-align:middle; }
+.risk-lv.h { background:#ffebee; color:#c62828; } .risk-lv.m { background:#fff3e0; color:#b26a00; } .risk-lv.l { background:#e8f5e9; color:#2e7d32; }
+/* 问题分析 */
+.issue-card { border-left:3px solid; border-radius:0 8px 8px 0; padding:9px 14px; margin-bottom:9px; background:#fafbfc; }
+.issue-card.red { border-color:#f44336; } .issue-card.amber { border-color:#ff9800; } .issue-card.blue { border-color:#1565c0; }
+.issue-card b { font-size:13.5px; }
+.issue-card p { font-size:12.5px; color:#5f6672; }
+/* 必问问题 */
+.q-card { border:1px solid #eceff3; border-radius:8px; padding:10px 14px; margin-bottom:10px; }
+.q-card.must { border-color:#f5c6c2; background:#fffafa; }
+.q-card.sug { border-color:#f5e0b8; background:#fffdf7; }
+.q-head { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+.q-num { width:20px; height:20px; border-radius:50%; color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.q-card.must .q-num { background:#f44336; } .q-card.sug .q-num { background:#ff9800; }
+.q-tag { font-size:11px; background:#ffebee; color:#c62828; border-radius:4px; padding:1px 7px; margin-left:auto; font-weight:600; }
+.q-card.sug .q-tag { background:#fff3e0; color:#b26a00; }
+.q-txt { font-size:13.5px; }
+/* 薪资分析 */
+.sal-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+.sal-cell { background:#fafbfc; border:1px solid #eceff3; border-radius:8px; padding:10px 14px; }
+.sal-cell .k { font-size:12px; color:#8a919c; }
+.sal-cell .v { font-size:16px; font-weight:700; color:#1565c0; margin-top:2px; }
+.sal-range { height:26px; border-radius:13px; background:#eef2f8; position:relative; margin:6px 0 12px; }
+.sal-budget { position:absolute; left:0; width:100%; height:100%; border-radius:13px; background:linear-gradient(90deg,#bcd4f0,#8fb8e8); }
+.sal-exp { position:absolute; top:-4px; height:34px; border-radius:8px; background:rgba(76,175,80,.35); border:2px solid #4caf50; }
+.sal-strategy { background:#eef4fb; border-radius:8px; padding:10px 14px; font-size:13px; }
+/* 面试策略 */
+.strat-card { display:flex; gap:10px; margin-bottom:10px; }
+.strat-ico { width:32px; height:32px; border-radius:8px; background:#f3f0fa; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
+.strat-card b { font-size:13.5px; display:block; color:#453a9e; }
+.strat-card p { font-size:12.5px; color:#5f6672; }
+/* 邀约话术 */
+.script-card { border-radius:8px; padding:12px 16px; margin-bottom:10px; }
+.script-card.g { background:#f6faf6; border:1px solid #c8e6c9; }
+.script-card .sc { font-size:11px; color:#2e7d32; background:#e8f5e9; border-radius:4px; padding:1px 8px; font-weight:600; display:inline-block; margin-bottom:6px; }
+.script-card p { font-size:13px; color:#33383f; }
+.script-note { font-size:12px; color:#8a919c; text-align:center; }
+footer { text-align:center; font-size:12px; color:#8a919c; padding:16px 0 6px; }
+@media print { body { background:#fff; padding:0; } .card,.banner,.header { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="board">
+
+<!-- 决策横幅 -->
+<div class="banner green">
+  <div class="banner-title">✅ 建议邀约面试</div>
+  <div class="banner-reasons">
+    <span>报税深度三人最强</span><span>现职8年稳定性最强</span><span>期望4-5K远低于预算</span>
+  </div>
+</div>
+
+<!-- Header -->
+<div class="header">
+  <div class="h-left">
+    <div class="name">刘海云 <span style="font-size:15px;color:#8a919c;font-weight:400">· 财务专员（淄博）</span></div>
+    <div class="meta">女 · 28岁 · 8-9年工作经验（主管会计） · 期望薪资 4-5K · 期望城市 淄博 · 在职</div>
+    <div class="oneline">现职主管会计干满8年3个月，全税种申报+汇算清缴+税务稽查应对+税收优惠申请，报税深度三位候选人中最强；期望4-5K比预算下限还低——但简历写得极简、软件技能零描述，需面试验证真实深度</div>
+  </div>
+  <div class="h-right">
+    <div class="score-ring">
+      <svg width="88" height="88"><circle cx="44" cy="44" r="38" stroke="#e6e9ee" stroke-width="8" fill="none"/><circle cx="44" cy="44" r="38" stroke="#4caf50" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="238.76 238.76" stroke-dashoffset="66.85"/></svg>
+      <div class="val"><span class="num" style="color:#2e7d32">72</span><span class="lab">综合得分</span></div>
+    </div>
+    <div class="pill green">推荐面试</div>
+  </div>
+</div>
+
+<div class="grid">
+<!-- ============ 左栏：简历 ============ -->
+<div class="col">
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot blue"></span>基本信息</div>
+    <div class="chips">
+      <span class="chip">姓名：<b>刘海云（简历署名「刘女士」）</b></span>
+      <span class="chip">性别：<b>女</b></span>
+      <span class="chip">年龄：<b>28岁</b></span>
+      <span class="chip">最高学历：<b>本科（会计学，青岛理工大学 2018-2021）</b></span>
+      <span class="chip">统招学历：<b>大专（会计学，淄博职业学院 2015-2018）</b></span>
+      <span class="chip">经验：<b>8-9年（会计一条线）</b></span>
+      <span class="chip">现居/期望：<b>淄博</b></span>
+      <span class="chip">联系方式：<b style="color:#c62828">简历未提取到电话，需BOSS站内联系</b></span>
+    </div>
+    <span class="tag-src">简历来源：BOSS直聘 / PDF投递（标注9年经验）</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot blue"></span>工作经历（简历原文完整保留）</div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-co">山东昭信企业管理咨询有限公司</div>
+      <div class="tl-role">主管会计</div>
+      <div class="tl-time">2018.05 - 至今</div>
+      <div class="tl-bar"><div class="tl-bar-fill c1" style="width:91%">8年3个月</div></div>
+      <div class="resume-quote">
+        <p>岗位职责：①账务核算：根据原始凭证完成日常收入、支出、成本费用等业务的记账凭证制作与审核；</p>
+        <p>②账簿管理：规范登记总账与明细账，确保账账相符并定期进行对账及结账；</p>
+        <p>③档案管理：对会计凭证、报表等资料进行系统化分类归档，执行保密制度。</p>
+        <p>④税务申报与管理：</p>
+        <p>常规申报：按月/季完成增值税、企业所得税等税种的准确计算与申报；</p>
+        <p>专项处理：汇算清缴、税务稽查应对及税收优惠申请；</p>
+        <p>发票管理：领购、开具、核销发票</p>
+        <p>⑤报表编制与分析：编制资产负债表、利润表、现金流量表等法定报表。</p>
+      </div>
+      <div class="sum-box">
+        <div class="sum-nums"><span class="num-tag">在职 8年3个月</span><span class="num-tag">5大职责模块</span><span class="num-tag">全税种+稽查应对</span><span class="num-tag">咨询公司</span></div>
+        账务核算-账簿-档案-税务-报表五模块全覆盖，税务板块深度突出（汇算清缴+稽查应对+税收优惠申请）；但无预算、无分析具体内容、无软件描述。
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-co">山东新星集团有限公司</div>
+      <div class="tl-role">会计</div>
+      <div class="tl-time">2017.10 - 2018.04（7个月）</div>
+      <div class="tl-bar"><div class="tl-bar-fill c2" style="width:12%">7个月</div></div>
+      <div class="resume-quote"><p>负责超市账务处理，认证发票等</p></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-co">山东奕信代理记账有限责任公司</div>
+      <div class="tl-role">代理会计</div>
+      <div class="tl-time">2017.07 - 2017.09（3个月）</div>
+      <div class="tl-bar"><div class="tl-bar-fill c2" style="width:8%">3个月</div></div>
+      <div class="resume-quote"><p>①粘贴单据、认证发票、记账报税；②税务大厅处理金税盘</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot purple"></span>教育与技能</div>
+    <div class="edu-row">
+      <span style="font-size:14px"><b>青岛理工大学</b> · 本科 · 会计学 · 2018-2021</span>
+      <span class="badge-tier" style="background:#ff9800">与在职时间重叠·疑为非全日制</span>
+    </div>
+    <div class="edu-row">
+      <span style="font-size:14px"><b>淄博职业学院</b> · 大专 · 会计学 · 2015-2018</span>
+      <span class="badge-tier">公办高职·统招大专</span>
+    </div>
+    <div class="skill-tags">
+      <span class="skill-tag">全盘账务处理</span>
+      <span class="skill-tag">全税种纳税申报</span>
+      <span class="skill-tag">汇算清缴</span>
+      <span class="skill-tag">税务稽查应对</span>
+      <span class="skill-tag">税收优惠申请</span>
+      <span class="skill-tag">发票管理（领购/开具/核销）</span>
+      <span class="skill-tag">三大报表编制</span>
+      <span class="skill-tag">金税盘操作</span>
+    </div>
+    <p style="font-size:12.5px;color:#c62828;margin-top:10px">⚠ 简历中无任何财务软件（用友/金蝶/SAP等）、办公软件、证书信息——JD明确要求「熟练运用财务软件和办公自动化软件」，此项无证据</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot gray"></span>求职意向（原始信息）</div>
+    <div class="intent-row"><span class="k">求职意向</span><span class="v">会计</span></div>
+    <div class="intent-row"><span class="k">期望薪资</span><span class="v" style="color:#2e7d32">4-5K（低于预算下限4K）</span></div>
+    <div class="intent-row"><span class="k">期望城市</span><span class="v">淄博</span></div>
+    <div class="intent-row"><span class="k">当前状态</span><span class="v">在职（昭信，2018.05至今）</span></div>
+    <div class="intent-row"><span class="k">到岗时间</span><span class="v" style="color:#b26a00">需交接期，需确认</span></div>
+    <div class="intent-row"><span class="k">个人优势（原文）</span><span class="v" style="color:#b26a00;font-weight:400">「乐观积极向上」——仅此一句</span></div>
+  </div>
+
+</div>
+
+<!-- ============ 中栏：评估看板 ============ -->
+<div class="col">
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot green"></span>评分总览（七维加权）</div>
+    <div class="ov-wrap">
+      <div class="score-ring" style="width:90px;height:90px">
+        <svg width="90" height="90"><circle cx="45" cy="45" r="39" stroke="#e6e9ee" stroke-width="9" fill="none"/><circle cx="45" cy="45" r="39" stroke="#4caf50" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="244.98 244.98" stroke-dashoffset="68.59"/></svg>
+        <div class="val"><span class="num" style="font-size:24px;color:#2e7d32">72</span><span class="lab">总分</span></div>
+      </div>
+      <div class="ov-minis">
+        <div class="mini"><div class="mini-ring"><svg width="56" height="56"><circle cx="28" cy="28" r="23" stroke="#e6e9ee" stroke-width="6" fill="none"/><circle cx="28" cy="28" r="23" stroke="#4caf50" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="144.5 144.5" stroke-dashoffset="31.79"/></svg><div class="v">78</div></div><div class="mini-name">岗位匹配</div></div>
+        <div class="mini"><div class="mini-ring"><svg width="56" height="56"><circle cx="28" cy="28" r="23" stroke="#e6e9ee" stroke-width="6" fill="none"/><circle cx="28" cy="28" r="23" stroke="#4caf50" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="144.5 144.5" stroke-dashoffset="21.68"/></svg><div class="v">85</div></div><div class="mini-name">稳定性</div></div>
+        <div class="mini"><div class="mini-ring"><svg width="56" height="56"><circle cx="28" cy="28" r="23" stroke="#e6e9ee" stroke-width="6" fill="none"/><circle cx="28" cy="28" r="23" stroke="#534AB7" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="144.5 144.5" stroke-dashoffset="54.91"/></svg><div class="v">62</div></div><div class="mini-name">教育背景</div></div>
+        <div class="mini"><div class="mini-ring"><svg width="56" height="56"><circle cx="28" cy="28" r="23" stroke="#e6e9ee" stroke-width="6" fill="none"/><circle cx="28" cy="28" r="23" stroke="#4caf50" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="144.5 144.5" stroke-dashoffset="34.68"/></svg><div class="v">76</div></div><div class="mini-name">意向动机</div></div>
+        <div class="mini"><div class="mini-ring"><svg width="56" height="56"><circle cx="28" cy="28" r="23" stroke="#e6e9ee" stroke-width="6" fill="none"/><circle cx="28" cy="28" r="23" stroke="#ff9800" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="144.5 144.5" stroke-dashoffset="65.03"/></svg><div class="v">55</div></div><div class="mini-name">简历质量</div></div>
+        <div class="mini"><div class="mini-ring"><svg width="56" height="56"><circle cx="28" cy="28" r="23" stroke="#e6e9ee" stroke-width="6" fill="none"/><circle cx="28" cy="28" r="23" stroke="#ff9800" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="144.5 144.5" stroke-dashoffset="54.91"/></svg><div class="v">62</div></div><div class="mini-name">发展潜力</div></div>
+        <div class="mini"><div class="mini-ring"><svg width="56" height="56"><circle cx="28" cy="28" r="23" stroke="#e6e9ee" stroke-width="6" fill="none"/><circle cx="28" cy="28" r="23" stroke="#ff9800" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="144.5 144.5" stroke-dashoffset="60.69"/></svg><div class="v">58</div></div><div class="mini-name">沟通表达</div></div>
+        <div class="mini" style="display:flex;align-items:center;justify-content:center"><span style="font-size:11px;color:#8a919c">无红线触发</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot green"></span>评分明细表</div>
+    <table>
+      <tr><th>维度</th><th>权重</th><th>得分</th><th>加权分</th><th></th><th>等级</th></tr>
+      <tr><td>岗位匹配度</td><td>25%</td><td><b>78</b></td><td>19.50</td><td><div class="bar-mini"><div class="bar-mini-fill" style="width:78%;background:#4caf50"></div></div></td><td><span class="lv g">良好</span></td></tr>
+      <tr><td>稳定性</td><td>20%</td><td><b>85</b></td><td>17.00</td><td><div class="bar-mini"><div class="bar-mini-fill" style="width:85%;background:#4caf50"></div></div></td><td><span class="lv g">优秀</span></td></tr>
+      <tr><td>教育背景实力</td><td>15%</td><td><b>62</b></td><td>9.30</td><td><div class="bar-mini"><div class="bar-mini-fill" style="width:62%;background:#534AB7"></div></div></td><td><span class="lv a">中等</span></td></tr>
+      <tr><td>意向与动机</td><td>15%</td><td><b>76</b></td><td>11.40</td><td><div class="bar-mini"><div class="bar-mini-fill" style="width:76%;background:#4caf50"></div></div></td><td><span class="lv g">良好</span></td></tr>
+      <tr><td>简历质量</td><td>10%</td><td><b>55</b></td><td>5.50</td><td><div class="bar-mini"><div class="bar-mini-fill" style="width:55%;background:#ff9800"></div></div></td><td><span class="lv a">中等</span></td></tr>
+      <tr><td>发展潜力</td><td>8%</td><td><b>62</b></td><td>4.96</td><td><div class="bar-mini"><div class="bar-mini-fill" style="width:62%;background:#ff9800"></div></div></td><td><span class="lv a">中等</span></td></tr>
+      <tr><td>沟通与表达</td><td>7%</td><td><b>58</b></td><td>4.06</td><td><div class="bar-mini"><div class="bar-mini-fill" style="width:58%;background:#ff9800"></div></div></td><td><span class="lv a">中等</span></td></tr>
+      <tr class="total-row"><td>综合得分</td><td>100%</td><td colspan="2">71.72 ≈ 72</td><td colspan="2"><span class="lv g">推荐面试</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot blue"></span>岗位匹配对照表（逐项核对）</div>
+    <table>
+      <tr><th>类别</th><th>岗位要求</th><th>候选人情况（证据）</th><th>判定</th></tr>
+      <tr><td>硬性经验</td><td>有会计经验</td><td>主管会计8年3个月（2018.05-至今），凭证制作审核-总账明细账-对账结账-归档全流程（现职职责①②③）</td><td class="judge ok">✓</td></tr>
+      <tr><td>硬性经验</td><td>有报税经验</td><td>按月/季增值税、企业所得税申报+汇算清缴+<b>税务稽查应对</b>+<b>税收优惠申请</b>+发票全生命周期管理（现职职责④）——三位候选人中报税板块最完整</td><td class="judge ok">✓</td></tr>
+      <tr><td>职责</td><td>财务数据收集、整理和分析</td><td>账务核算、账簿登记满足「收集、整理」；「分析」仅出现在职责标题中，无具体分析工作内容展开</td><td class="judge part">△</td></tr>
+      <tr><td>职责</td><td>参与财务报表编制和财务预算制定</td><td>三大法定报表编制有明确证据（职责⑤）；<b>预算制定全文未提及</b>——此为明确缺口</td><td class="judge part">△</td></tr>
+      <tr><td>职责</td><td>协助财务文件审核和财务事务处理</td><td>记账凭证审核、档案系统化归档、执行保密制度（职责①③）</td><td class="judge ok">✓</td></tr>
+      <tr><td>软性</td><td>沟通能力和团队合作</td><td>简历无任何沟通协作场景描述（无跨部门、无客户对接、无团队字样），纯单兵作业画像</td><td class="judge part">△</td></tr>
+      <tr><td>软性</td><td>熟练运用财务软件和办公软件</td><td><b>简历零提及</b>——无用友/金蝶/SAP/Excel任何软件字样，仅有税务大厅金税盘操作（2017年经历）。JD明确要求，此项无证据</td><td class="judge no">✗</td></tr>
+      <tr><td>软性</td><td>分析问题解决问题能力</td><td>税务稽查应对、税收优惠申请属于中高阶问题解决场景，有间接证据但无案例细节</td><td class="judge part">△</td></tr>
+      <tr><td>参考</td><td>电商行业经验（JD未要求）</td><td>管理咨询/超市/代账背景，无电商经验；咨询公司账务场景与企业内部财务有差异</td><td class="judge no">✗</td></tr>
+    </table>
+    <div class="fit-summary">小结：<b style="color:#2e7d32">3项满足</b> · <b style="color:#b26a00">4项部分满足</b> · <b style="color:#c62828">2项不满足</b> — 两条硬性经验（会计、报税）双✓且报税为强项；但「财务软件」「预算」两个明确要求无证据，需面试验证</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot purple"></span>教育背景实力</div>
+    <div class="edu3">
+      <div class="blk">
+        <h4>学校层次（25/40）</h4>
+        <p><b>青岛理工大学</b>（本科）+ <b>淄博职业学院</b>（大专）</p>
+        <p>青岛理工为省属公办本科，但本科段2018-2021与全职工作完全重叠，几乎可断定为非全日制（函授/自考）；统招学历为公办高职大专</p>
+        <div class="score-line">得分：25 / 40</div>
+      </div>
+      <div class="blk">
+        <h4>专业与学科实力（19/40）</h4>
+        <p><b>会计学</b>（大专+本科同专业）</p>
+        <p>会计学完全科班，大专-本科专业连续；但学校均非财经强校，无学科优势信号；无任何证书佐证（初级会计都未列出）</p>
+        <div class="score-line">得分：19 / 40</div>
+      </div>
+      <div class="blk">
+        <h4>与岗位相关度（18/20）</h4>
+        <p><span class="sig-dot g" style="display:inline-block;vertical-align:middle"></span> <b>强相关</b></p>
+        <p>会计学专业 → 会计岗9年 → 财务专员，专业与职业路径完全对口</p>
+        <div class="score-line">得分：18 / 20</div>
+      </div>
+    </div>
+    <div class="edu-sum"><b>教育背景实力：62分</b> — 会计学科班出身+专业完全对口，但统招学历为大专、本科疑为在职形式，且9年经验无一张证书列出——学习进取信号偏弱，入职后按大专学历定薪定档更稳妥</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot green"></span>稳定性分析</div>
+    <div class="sig-row"><span class="sig-dot g"></span>现职在职 <b>8年3个月</b>（2018.05至今），远超12个月预警线，三位候选人中最长<span class="sig-status g">优秀</span></div>
+    <div class="sig-row"><span class="sig-dot a"></span>早期两段短工：奕信3个月、新星7个月（2017年毕业首年试错，属正常范围）<span class="sig-status a">轻微</span></div>
+    <div class="sig-row"><span class="sig-dot g"></span>在职时长趋势：<b>3个月 → 7个月 → 8年+</b>，越干越稳，无近期频繁跳槽信号<span class="sig-status g">良好</span></div>
+    <div class="sig-row"><span class="sig-dot g"></span>空窗期：无（连续工作9年）<span class="sig-status g">优秀</span></div>
+    <div class="sig-row"><span class="sig-dot g"></span>方向一致性：会计专业→代账会计→会计→主管会计，一条线9年，求职意向仍为会计<span class="sig-status g">优秀</span></div>
+    <div class="sig-row"><span class="sig-dot a"></span>反向信号：在一家公司干了8年却要离开，<b>离职动机需核实</b>（是公司问题还是个人问题）<span class="sig-status a">需解释</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot amber"></span>意向与动机</div>
+    <div class="int-row"><span class="int-ico g">向</span>方向契合：求职意向「会计」与财务专员岗一致，主管会计→专员属小幅平移（咨询公司主管含金量≈企业主办会计），无张婷婷式的明显降级感</div>
+    <div class="int-row"><span class="int-ico g">薪</span>薪资期望：4-5K，低于预算下限（4-7K）——零薪资风险，谈判主动权完全在公司</div>
+    <div class="int-row"><span class="int-ico g">地</span>地点：期望淄博，本地求职无异地风险</div>
+    <div class="int-row"><span class="int-ico a">薪</span>反向思考：8年经验只要4-5K，低于淄博同资历市场价（6-8K）——是对自身能力不自信，还是急于离开现职？面试时留意</div>
+    <div class="int-row"><span class="int-ico a">到</span>到岗时间：在职状态，需确认交接期（通常2-4周），不如已离职的齐玉坤敏捷</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot green"></span>发展潜力</div>
+    <div class="pot-grid">
+      <div class="pot-card"><b>税务深度可深挖</b><p>税务稽查应对、税收优惠申请是主管级技能，若面试验证为真，公司税务合规有依托</p></div>
+      <div class="pot-card"><b>职业路径稳定</b><p>9年会计一条线、现职8年，入职后大概率长期稳定，招聘沉没成本低</p></div>
+      <div class="pot-card neg"><b>无证书、无学习信号</b><p>9年经验简历中一张证书都没有（连初级都没有列出），学历进修也疑为在职形式——进取心存疑</p></div>
+      <div class="pot-card neg"><b>单一环境8年</b><p>咨询公司一个环境待了8年，接触的业务复杂度可能固化，电商多平台场景适应力未知</p></div>
+      <div class="pot-card neg"><b>简历投入度极低</b><p>个人优势只写「乐观积极向上」五个字——找工作的诚意和自我经营意识弱，可能是被动求职</p></div>
+      <div class="pot-card neg"><b>无管理/进阶证据</b><p>头衔是主管会计，但简历无带人、无团队、无管理职责描述，「主管」含金量需面试验证</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot amber"></span>沟通与表达</div>
+    <div class="comm-row"><span class="comm-lab">条理结构</span><div class="comm-bar"><div class="comm-fill" style="width:68%;background:#4caf50"></div></div><span class="comm-val">68</span></div>
+    <div class="comm-row"><span class="comm-lab">语言精炼</span><div class="comm-bar"><div class="comm-fill" style="width:65%;background:#4caf50"></div></div><span class="comm-val">65</span></div>
+    <div class="comm-row"><span class="comm-lab">自我呈现</span><div class="comm-bar"><div class="comm-fill" style="width:35%;background:#f44336"></div></div><span class="comm-val">35</span></div>
+    <p style="font-size:13px;color:#5f6672;margin-top:8px">现职职责用①-⑤分模块、每模块内再分层（常规申报/专项处理/发票管理），条理性不错；但「个人优势」只有五个字、无自我评价段落、无证书技能展示——自我呈现意识在三位候选人中垫底。注意：这不一定代表沟通能力差，可能是「没认真写简历」，面试时用口头表达来校验。</p>
+  </div>
+
+</div>
+
+<!-- ============ 右栏：问题与建议 ============ -->
+<div class="col">
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot green"></span>核心优势</div>
+    <div class="adv-card"><span class="adv-num">1</span><div><b>报税深度三人中最强</b><p>张婷婷（总账+主管）、齐玉坤（总账+报税）都止步于申报层面，刘海云有汇算清缴+税务稽查应对+税收优惠申请——后两项是税务实战里含金量最高的场景，若为真，电商公司的税务合规直接有着落</p></div></div>
+    <div class="adv-card"><span class="adv-num">2</span><div><b>稳定性天花板级</b><p>现职8年3个月+9年职业空窗为零+会计一条线不换赛道，入职后大概率是「来了就不走」型员工，对比频繁跳槽候选人招聘风险最低</p></div></div>
+    <div class="adv-card"><span class="adv-num">3</span><div><b>薪资完全在预算内</b><p>期望4-5K比预算下限（4K）只高一点、比上限低2K——8年经验拿专员岗入门价，人力成本角度性价比最高，且转正调薪空间充裕</p></div></div>
+    <div class="adv-card"><span class="adv-num">4</span><div><b>账税一体化即插即用</b><p>凭证-账簿-报表-报税-档案五模块全流程独立完成，无培养成本，入职即可接手基础账税工作</p></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot red"></span>核心风险</div>
+    <div class="risk-card"><span class="risk-num">1</span><div><b>「主管会计」含金量存疑<span class="risk-lv h">高</span></b><p>山东昭信是企业管理咨询公司——这类公司的「主管会计」常见形态是一人管多家小客户的账（类代账升级版），和实体企业内部主管完全不是一回事。管理多少家？什么体量的客户？必须面试问清，否则经验深度严重失真</p></div></div>
+    <div class="risk-card"><span class="risk-num">2</span><div><b>JD明确要求的项目无证据<span class="risk-lv m">中</span></b><p>「熟练运用财务软件和办公自动化软件」简历零提及（9年会计不会没用过软件，但用什么、到什么深度完全未知）；「财务预算制定」全文未出现——这两项是JD白纸黑字的要求</p></div></div>
+    <div class="risk-card"><span class="risk-num">3</span><div><b>低价期望的反向解读<span class="risk-lv m">中</span></b><p>8年经验只要4-5K，明显低于淄博同资历市场价。好的一面是成本可控；坏的一面是——可能她清楚自己只会做账报税、无软件无分析能力，自我定价诚实。面试重点验证能力上限</p></div></div>
+    <div class="risk-card"><span class="risk-num">4</span><div><b>8年老东家离职动机不明<span class="risk-lv m">中</span></b><p>干了8年突然要走，是公司经营问题、薪酬问题还是人际问题？在职状态求职说明不是冲动，需要问清——这直接决定她入职后的稳定性预期</p></div></div>
+    <div class="risk-card"><span class="risk-num">5</span><div><b>无联系方式<span class="risk-lv l">低</span></b><p>简历PDF未提取到电话号码（可能被排版省略或被水印遮挡），邀约需走BOSS直聘站内信</p></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot amber"></span>简历问题分析</div>
+    <div class="issue-card red"><b>「主管会计」头衔与公司形态错配</b><p>企业管理咨询公司+主管会计+职责无带人无管理——头衔与职责不匹配，实际角色大概率是「资深做账会计」，需面试校准</p></div>
+    <div class="issue-card red"><b>软件技能零描述</b><p>JD明确要求熟练财务软件，但简历一个软件名都没有——写简历的严谨度问题或真实技能问题，两者都需验证</p></div>
+    <div class="issue-card amber"><b>个人优势仅五个字</b><p>「乐观积极向上」——简历核心位置的信息量趋近于零，自我经营意识弱，也侧面反映求职积极性可能一般</p></div>
+    <div class="issue-card amber"><b>经验年限口径不一</b><p>BOSS标注9年、简历自述8年——按2017.07起算实为9年1个月，差异小可接受</p></div>
+    <div class="issue-card blue"><b>本科与工作时间重叠</b><p>本科2018-2021与昭信全职期（2018.05起）完全重叠，几乎确定非全日制学历——入职按统招大专核定学历档，需核验毕业证形式</p></div>
+    <div class="issue-card blue"><b>「分析」仅是标题</b><p>职责⑤标题写「报表编制与分析」，正文只有报表编制内容，无任何分析动作——JD第1条「数据分析」要求实际无证据支撑</p></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot red"></span>必问问题（挂钩疑点）</div>
+    <div class="q-card must"><div class="q-head"><span class="q-num">1</span><b>昭信的实际工作模式</b><span class="q-tag">针对：主管含金量</span></div><div class="q-txt">「您在昭信是负责一家公司的全盘账，还是同时管好几家客户的账？大概服务多少家、什么行业的客户？团队里几个人？」——这一题直接决定她经验的含金量，答案落差可能极大</div></div>
+    <div class="q-card must"><div class="q-head"><span class="q-num">2</span><b>8年老东家的离职原因</b><span class="q-tag">针对：离职动机</span></div><div class="q-txt">「在昭信干了八年多，挺不容易的，是什么让您决定离开？」——听是公司问题（欠薪/经营不善）还是个人诉求（薪资到顶/无发展），判断入职后的稳定预期</div></div>
+    <div class="q-card must"><div class="q-head"><span class="q-num">3</span><b>税务稽查应对实战</b><span class="q-tag">针对：核心卖点验证</span></div><div class="q-txt">「简历里写税务稽查应对和税收优惠申请，能讲一个具体案例吗？稽查是因为什么触发的、您具体做了什么、最后结果怎样？」——这是她简历里含金量最高的一句话，必须用细节验证真伪</div></div>
+    <div class="q-card must"><div class="q-head"><span class="q-num">4</span><b>财务软件实操水平</b><span class="q-tag">针对：JD硬要求</span></div><div class="q-txt">「平时做账用什么软件？用友还是金蝶？Excel用得多吗，会函数和数据透视表吗？」——JD白纸黑字的要求，简历没写，必须当面测出真实水平</div></div>
+    <div class="q-card sug"><div class="q-head"><span class="q-num">5</span><b>薪资定价逻辑</b><span class="q-tag">针对：低价疑点</span></div><div class="q-txt">「您8年经验期望4-5K，是有什么特别考虑吗？」——温和地问，听她对自己能力的定位；如果她答「主要想做熟账税、薪资不是第一位」，配合度信号良好</div></div>
+    <div class="q-card sug"><div class="q-head"><span class="q-num">6</span><b>预算与电商场景适应</b><span class="q-tag">针对：能力缺口</span></div><div class="q-txt">「您做过预算吗？我们电商大促期间费用核销和多平台对账比较复杂，从咨询公司过来您觉得最大的挑战会是什么？」——同时探预算缺口和行业适应意愿</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot amber"></span>薪资分析</div>
+    <div class="sal-grid">
+      <div class="sal-cell"><div class="k">岗位预算</div><div class="v">¥4-7K</div></div>
+      <div class="sal-cell"><div class="k">候选人期望</div><div class="v" style="color:#2e7d32">¥4-5K</div></div>
+      <div class="sal-cell"><div class="k">建议起谈</div><div class="v">¥4.5-5K</div></div>
+      <div class="sal-cell"><div class="k">谈判空间</div><div class="v" style="color:#2e7d32">极大（预算内下沿）</div></div>
+    </div>
+    <div class="sal-range"><div class="sal-budget"></div><div class="sal-exp" style="left:2%;width:20%"></div></div>
+    <div style="font-size:12px;color:#8a919c;margin-bottom:10px">预算区间 ¥4-7K ｜ 候选人期望 ¥4-5K（图中绿框，贴预算下沿）</div>
+    <div class="sal-strategy"><b>谈薪策略：</b>她的期望贴着预算下沿，主动权完全在公司。起谈4.5-5K即可成交；若「税务稽查应对+税收优惠申请」面试验证为真，可直接给5-5.5K并明确「转正后按表现调」，用小幅溢价锁定一个账税全包的老会计——人力成本比张婷婷（6-7K）低、比齐玉坤（4.5-5.5K）经验多一倍。<b>注意别砍太狠：</b>4K成交看似省了钱，但入职即不满意的员工留不住，给她期望区间中位数是最稳的。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot purple"></span>面试策略</div>
+    <div class="strat-card"><div class="strat-ico">🏢</div><div><b>先问昭信业务模式（定标尺）</b><p>第一题就问服务客户的数量和形态——如果答案是「管30家小公司」，后面所有问题按代账会计标准问；如果是「1家中型公司全盘」，按企业会计标准问。标尺不同，评分完全不同</p></div></div>
+    <div class="strat-card"><div class="strat-ico">🧾</div><div><b>税务案例深挖</b><p>稽查应对和税收优惠申请必须追问到案例细节（触发原因/她的动作/结果），这是她简历唯一的高含金量卖点，验真了值5.5K，验假了只值4K</p></div></div>
+    <div class="strat-card"><div class="strat-ico">💻</div><div><b>软件实操现场测</b><p>口头问软件+Excel函数，条件允许直接上机10分钟——她简历零软件描述，这是最大验证盲区；电商公司账务跑在系统里，不会软件无法上岗</p></div></div>
+    <div class="strat-card"><div class="strat-ico">⚖️</div><div><b>三人横向对比面</b><p>与张婷婷（73分/主管降级/6-7K）、齐玉坤（73分/3年/4.5-5.5K）同期面试时，用同一套账税场景题考三人：刘海云赢在税务深度和稳定性，输在软件和分析——对比着面最容易看清谁最适合</p></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="rk-dot green"></span>邀约话术（可直接复制）</div>
+    <div class="script-card g"><span class="sc">场景：BOSS直聘站内信（简历无电话，先站内约）</span><p>刘会计您好，看了您的简历——8年多主管会计经验，增值税、企业所得税申报到汇算清缴、税务稽查应对全都自己做，跟我们淄博的财务专员岗非常匹配。我们是做电商业务的，24天工作制（比本地大部分单休企业每月多休2-4天），薪资4-7K按能力定。冒昧问下，是什么机会让您考虑离开干了8年的老东家？方便的话本周约个时间当面聊聊？</p></div>
+    <div class="script-card g"><span class="sc">场景：加微信/拿到电话后正式邀约</span><p>刘会计您好，我是大趣信息科技的招聘负责人。看过您的经历我们内部都觉得很对口，账税一体化的经验正是我们需要的。面试大概40分钟，会聊到税务实操和软件使用，您放轻松就当交流。您看周三下午或者周四上午，哪个时间方便来公司？我们地址在XX路XX号。</p></div>
+    <div class="script-note">话术已融入24天工作制优势 + 第一句主动提及「8年老东家」试探离职动机；简历未提取到电话，邀约全程走BOSS站内信，注意引导加微信留联系方式</div>
+  </div>
+
+</div>
+</div>
+
+<footer>生成时间：2026-08-22 15:50 · 岗位：财务专员（电商）· 淄博 · 预算 ¥4-7K · 评估依据：财务专员岗位画像（简历评估系统）</footer>
+</div>
+</body>
+</html>

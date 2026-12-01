@@ -1,0 +1,2384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大趣面试评估系统</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f0f2f5;color:#333;line-height:1.6}
+/* Tab Navigation */
+.nav-bar{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.08);position:sticky;top:0;z-index:100}
+.nav-container{max-width:1000px;margin:0 auto;display:flex;align-items:center;padding:0 20px;height:60px}
+.nav-logo{font-size:18px;font-weight:700;color:#1a1a2e;white-space:nowrap;margin-right:32px}
+.nav-logo span{color:#4a6cf7}
+.nav-tabs{display:flex;gap:4px;flex:1;overflow-x:auto}
+.nav-tab{padding:8px 18px;border-radius:8px;font-size:14px;font-weight:500;color:#666;cursor:pointer;white-space:nowrap;transition:all 0.2s;border:none;background:none}
+.nav-tab:hover{background:#f0f4ff;color:#4a6cf7}
+.nav-tab.active{background:#4a6cf7;color:#fff}
+/* Container */
+.main{max-width:1000px;margin:0 auto;padding:24px 20px}
+.page{display:none}
+.page.active{display:block}
+/* Card */
+.card{background:#fff;border-radius:12px;padding:28px;margin-bottom:20px;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.card-title{font-size:18px;font-weight:600;margin-bottom:16px;color:#1a1a2e;display:flex;align-items:center;gap:8px}
+.card-title .icon{width:28px;height:28px;background:#4a6cf7;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:bold;flex-shrink:0}
+/* Home */
+.hero{text-align:center;padding:48px 20px 36px}
+.hero h1{font-size:32px;color:#1a1a2e;margin-bottom:12px}
+.hero p{font-size:15px;color:#666;max-width:560px;margin:0 auto 28px}
+.stats{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.stat-card{background:#fff;border-radius:12px;padding:20px 28px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,0.06);min-width:140px}
+.stat-num{font-size:28px;font-weight:700;color:#4a6cf7}
+.stat-label{font-size:13px;color:#999;margin-top:4px}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.feature-item{background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.feature-item h3{font-size:16px;color:#1a1a2e;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.feature-item p{font-size:13px;color:#666;line-height:1.7}
+.feature-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+/* Framework Tables */
+.section-header{font-size:15px;font-weight:600;color:#4a6cf7;margin:24px 0 12px;padding:8px 0;border-bottom:2px solid #eef2ff}
+.dim-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px}
+.dim-table th{background:#f8f9fa;padding:10px 12px;text-align:left;font-weight:600;color:#555;border-bottom:2px solid #e0e0e0;white-space:nowrap}
+.dim-table td{padding:10px 12px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+.dim-table tr:hover{background:#f8f9ff}
+.dim-name{font-weight:600;color:#1a1a2e}
+.dim-weight{font-weight:600;color:#4a6cf7}
+.signal{display:inline-block;width:20px;height:20px;border-radius:50%;text-align:center;line-height:20px;font-size:10px;color:#fff}
+.signal.green{background:#27ae60}
+.signal.yellow{background:#f39c12}
+.signal.red{background:#e74c3c}
+/* Red Lines */
+.redline-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.redline-item{background:#fff5f5;border:1px solid #ffcccc;border-radius:8px;padding:14px 16px}
+.redline-item h4{font-size:14px;color:#c0392b;margin-bottom:4px}
+.redline-item p{font-size:12px;color:#888}
+/* Form */
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:14px;font-weight:500;color:#555;margin-bottom:6px}
+.form-group label .required{color:#e74c3c;margin-left:2px}
+.form-group input,.form-group select{width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff;transition:border-color 0.2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#4a6cf7;box-shadow:0 0 0 3px rgba(74,108,247,0.1)}
+.form-row{display:flex;gap:16px}
+.form-row .form-group{flex:1}
+textarea{width:100%;min-height:280px;padding:14px;border:1px solid #ddd;border-radius:8px;font-size:14px;line-height:1.8;resize:vertical;font-family:inherit;background:#fafafa;transition:border-color 0.2s}
+.hint{font-size:12px;color:#999;margin-top:4px}
+.btn-submit{width:100%;padding:14px;background:#4a6cf7;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer;transition:background 0.2s}
+.btn-submit:hover{background:#3a5ce5}
+.btn-submit:active{transform:scale(0.99)}
+.result-area{display:none;background:#fff;border-radius:12px;padding:28px;margin-top:20px;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.result-area.show{display:block}
+.result-area h3{font-size:18px;margin-bottom:12px;color:#1a1a2e}
+.result-box{background:#f8f9fa;border:1px solid #e0e0e0;border-radius:8px;padding:16px;font-size:13px;line-height:1.8;max-height:300px;overflow-y:auto;white-space:pre-wrap;word-break:break-all;color:#555}
+.btn-copy{width:100%;padding:12px;background:#27ae60;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;margin-top:12px;transition:background 0.2s}
+.btn-copy:hover{background:#229954}
+.steps{background:#eef2ff;border-radius:8px;padding:16px 20px;margin-top:16px;font-size:13px;color:#555}
+.steps ol{padding-left:20px}
+.steps li{margin-bottom:6px}
+.steps li strong{color:#4a6cf7}
+.char-count{text-align:right;font-size:12px;color:#999;margin-top:4px}
+.char-count.warn{color:#e67e22}
+.char-count.error{color:#e74c3c}
+/* Reports */
+.report-list{display:flex;flex-direction:column;gap:16px}
+.report-card{background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.06);cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;border:2px solid transparent}
+.report-card:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,0.1);border-color:#4a6cf7}
+.report-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.report-name{font-size:18px;font-weight:600;color:#1a1a2e}
+.report-position{font-size:13px;color:#4a6cf7;font-weight:500;margin-top:2px}
+.report-badge{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge-pass{background:#e8f5e9;color:#27ae60}
+.badge-pending{background:#fff3e0;color:#f39c12}
+.badge-fail{background:#fbe9e7;color:#e74c3c}
+.report-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#999;margin-bottom:12px}
+.report-meta span{display:flex;align-items:center;gap:4px}
+.report-score{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.score-num{font-size:28px;font-weight:700;color:#1a1a2e}
+.score-max{font-size:14px;color:#999}
+.score-bar{flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden;max-width:200px}
+.score-fill{height:100%;border-radius:4px;transition:width 0.6s}
+.score-fill.pass{background:#27ae60}
+.score-fill.pending{background:#f39c12}
+.score-fill.fail{background:#e74c3c}
+.report-summary{font-size:15px;color:#666;line-height:1.7;margin-top:8px}
+.report-risks{margin-top:12px}
+.risk-tag{display:inline-block;padding:3px 10px;border-radius:4px;font-size:13px;margin-right:6px;margin-bottom:4px}
+.risk-high{background:#fbe9e7;color:#c0392b}
+.risk-mid{background:#fff3e0;color:#e67e22}
+.risk-low{background:#e8f5e9;color:#27ae60}
+/* Detail Report */
+.report-detail{display:none}
+.report-detail.show{display:block}
+.back-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:#fff;border:1px solid #ddd;border-radius:8px;font-size:14px;color:#666;cursor:pointer;transition:all 0.2s;margin-bottom:16px}
+.back-btn:hover{border-color:#4a6cf7;color:#4a6cf7}
+.detail-header{background:#fff;border-radius:12px;padding:32px;margin-bottom:20px;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.detail-header h2{font-size:26px;color:#1a1a2e;margin-bottom:8px}
+.detail-info{display:flex;gap:20px;flex-wrap:wrap;font-size:15px;color:#999;margin-top:12px}
+.detail-section{margin-bottom:20px}
+.detail-section h3{font-size:18px;font-weight:600;color:#1a1a2e;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #eef2ff}
+.dim-row{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #f5f5f5;align-items:flex-start}
+.dim-row:last-child{border-bottom:none}
+.dim-row-left{flex-shrink:0;width:200px}
+.dim-row-name{font-weight:600;font-size:16px;color:#1a1a2e}
+.dim-row-weight{font-size:14px;color:#999;margin-top:2px}
+.dim-row-score{flex-shrink:0;width:80px;text-align:center}
+.dim-score-num{font-size:22px;font-weight:700}
+.dim-score-grade{font-size:13px;color:#999;margin-top:2px}
+.dim-row-body{flex:1;font-size:15px;color:#555;line-height:1.7}
+.dim-row-body .label{font-weight:600;color:#333}
+/* Interview Quality Self-Check — Screenshot Template */
+.iq-section{margin-bottom:20px}
+.iq-section-title{font-size:17px;font-weight:700;color:#1a1a2e;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.iq-section-title .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:#4a6cf7;color:#fff;border-radius:50%;font-size:13px}
+.iq-header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.iq-grade-circle{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#fff;flex-shrink:0;background:#f39c12}
+.iq-grade-text{font-size:20px;font-weight:700;color:#1a1a2e}
+.iq-grade-sub{font-size:13px;color:#999;margin-top:2px}
+.iq-coverage-item{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.iq-coverage-item:last-child{border-bottom:none}
+.iq-coverage-name{font-size:15px;color:#333}
+.iq-coverage-tag{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:20px}
+.iq-coverage-tag.full{background:#e8f5e9;color:#27ae60}
+.iq-coverage-tag.partial{background:#fff3e0;color:#f39c12}
+.iq-coverage-tag.none{background:#fbe9e7;color:#e74c3c}
+.iq-ol{padding-left:18px;margin:0}
+.iq-ol li{margin-bottom:10px;font-size:15px;color:#444;line-height:1.7}
+.iq-weakness-card{background:#fff7f7;border-left:4px solid #e74c3c;border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.iq-weakness-title{font-size:15px;font-weight:700;color:#c0392b;margin-bottom:6px}
+.iq-weakness-detail{font-size:14px;color:#555;line-height:1.6}
+.iq-weakness-effect{margin-top:8px;font-size:13px;color:#c0392b;background:#ffeaea;display:inline-block;padding:3px 10px;border-radius:4px}
+.iq-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:8px}
+.iq-card{background:#f8f9ff;border-radius:10px;padding:16px;text-align:center}
+.iq-card-label{font-size:13px;color:#888;margin-bottom:6px}
+.iq-card-value{font-size:18px;font-weight:700;color:#1a1a2e;line-height:1.4}
+.iq-card-value.warn{color:#e74c3c}
+.iq-card-value.ok{color:#27ae60}
+.iq-card-desc{font-size:12px;color:#888;margin-top:6px;line-height:1.4}
+.iq-rhythm-item{margin-bottom:10px;font-size:15px;color:#444;line-height:1.7}
+.iq-rhythm-label{font-weight:700;color:#1a1a2e}
+.total-score-bar{background:#fff;border-radius:12px;padding:28px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,0.06);margin-bottom:20px}
+.total-score-num{font-size:44px;font-weight:700;color:#1a1a2e}
+.total-score-max{font-size:18px;color:#999}
+.total-score-grade{margin-top:8px}
+/* Toast */
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 28px;border-radius:8px;font-size:14px;opacity:0;transition:opacity 0.3s;z-index:9999;pointer-events:none}
+.toast.show{opacity:1}
+/* Responsive */
+@media(max-width:600px){
+  .form-row{flex-direction:column}
+  .nav-logo{font-size:16px;margin-right:16px}
+  .nav-tab{padding:8px 12px;font-size:13px}
+  .dim-row{flex-direction:column;gap:8px}
+  .dim-row-left{width:auto}
+  .dim-row-score{width:auto;text-align:left;display:flex;align-items:center;gap:8px}
+  .iq-cards{grid-template-columns:1fr}
+  .iq-coverage-item{flex-direction:column;align-items:flex-start;gap:6px}
+  .iq-coverage-name{width:100%}
+}
+</style>
+<script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
+<script>
+(function(){
+  try{
+    var beacon=new BeaconAction({
+      appkey:'0WEB06U85YBSLJNL',
+      versionCode:'1.0.0',
+      channelID:'share',
+      delay:1000,
+      sessionDuration:30*60*1000,
+      isOversea:false,
+      needReportRqdEvent:false
+    });
+    beacon.onDirectUserAction('preview_page_view',{
+      'url':location.href,
+      'referrer':document.referrer,
+      'title':document.title,
+      'sandbox_id':'38d395b6f86a4a748d4fabaa1f275917'
+    });
+  }catch(e){}
+})();
+</script></head>
+<body>
+
+<!-- Navigation -->
+<div class="nav-bar">
+  <div class="nav-container">
+    <div class="nav-logo">大趣<span>面试评估</span></div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchTab('home')">首页</button>
+      <button class="nav-tab" onclick="switchTab('upload')">上传评估</button>
+      <button class="nav-tab" onclick="switchTab('reports')">评估报告</button>
+      <button class="nav-tab" onclick="switchTab('framework')">评估体系</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ============ HOME ============ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <h1>大趣面试评估系统</h1>
+    <p>按岗位画像精准评估 · AI自动评分 · 红线机制<br>选择应聘岗位后，AI 根据该岗位的岗位画像逐条评估打分</p>
+  </div>
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-num" id="jobCount">25</div>
+      <div class="stat-label">岗位画像</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">部门覆盖</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">4</div>
+      <div class="stat-label">红线项</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="reportCount">15</div>
+      <div class="stat-label">已评估</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <div class="card-title"><span class="icon">→</span> 使用流程</div>
+    <div class="steps">
+      <ol>
+        <li>用 <strong>AI听记 / 通义听悟 / 讯飞听见</strong> 把面试录音转成文字</li>
+        <li>点击上方 <strong>「上传评估」</strong> 标签</li>
+        <li>填写候选人信息，粘贴转写文字</li>
+        <li>点击 <strong>「生成评估请求」</strong> → <strong>一键复制</strong></li>
+        <li>粘贴到 <strong>WorkBuddy</strong> 对话发送</li>
+        <li>AI 按该岗位画像逐条打分，生成完整评估报告</li>
+        <li>评估完成后，报告会归档到 <strong>「评估报告」</strong> 中</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="feature-grid" style="margin-top:20px">
+    <div class="feature-item">
+      <h3><span class="feature-icon" style="background:#eef2ff">🎯</span> 岗位画像精准评估</h3>
+      <p>基于各部门提报的真实岗位画像，每个岗位有专属的评估标准。学历、经验、技能、特质逐一匹配，谁更符合岗位一目了然。</p>
+    </div>
+    <div class="feature-item">
+      <h3><span class="feature-icon" style="background:#fff5f5">🚫</span> 红线机制</h3>
+      <p>诚信、文化、能力、态度4条红线，任何一项触发即直接判定不通过，不受总分影响。</p>
+    </div>
+    <div class="feature-item">
+      <h3><span class="feature-icon" style="background:#f0fff4">🤖</span> AI自动评估</h3>
+      <p>选择岗位后自动加载该岗位画像，AI逐条对照面试内容打分，每项1-5分，匹配度一目了然。</p>
+    </div>
+    <div class="feature-item">
+      <h3><span class="feature-icon" style="background:#fffbeb">📈</span> 报告归档</h3>
+      <p>所有评估报告自动归档，支持随时查看历史记录，便于对比候选人。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ UPLOAD ============ -->
+<div class="page" id="page-upload">
+  <div class="card">
+    <div class="card-title"><span class="icon">1</span> 面试基本信息</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>候选人姓名 <span class="required">*</span></label>
+        <input type="text" id="candidateName" placeholder="如：张三">
+      </div>
+      <div class="form-group">
+        <label>应聘岗位 <span class="required">*</span></label>
+        <select id="position" onchange="onPositionChange()">
+<option value="">请选择岗位</option>
+          <optgroup label="AI创新中心">
+            <option value="AIGC编剧">AIGC编剧</option>
+          </optgroup>
+          <optgroup label="二手电商中心">
+            <option value="淘宝运营">淘宝运营</option>
+            <option value="运营助理">运营助理</option>
+            <option value="管培生">管培生</option>
+          </optgroup>
+          <optgroup label="品牌代运营部">
+            <option value="渠道/批发专员">渠道/批发专员</option>
+            <option value="项目管理岗">项目管理岗</option>
+            <option value="新媒体运营-国内">新媒体运营-国内</option>
+            <option value="国内推广">国内推广</option>
+            <option value="主播岗位">主播岗位</option>
+          </optgroup>
+          <optgroup label="租赁电商中心">
+            <option value="直播搭建（技术）">直播搭建（技术）</option>
+            <option value="直播搭建（化妆师）">直播搭建（化妆师）</option>
+            <option value="新媒体引流运营">新媒体引流运营</option>
+          </optgroup>
+          <optgroup label="跨境电商中心">
+            <option value="管理支持-CPBP供应链优化官-选品开发">管理支持-CPBP供应链优化官-选品开发</option>
+            <option value="张东旭部-俄罗斯组">张东旭部-俄罗斯组</option>
+            <option value="张东旭部-北美组开发岗">张东旭部-北美组开发岗</option>
+            <option value="张东旭部-欧洲组">张东旭部-欧洲组</option>
+            <option value="独立站部-运营组-代理商城组">独立站部-运营组-代理商城组</option>
+            <option value="独立站部-运营组-独立站精品运营">独立站部-运营组-独立站精品运营</option>
+            <option value="独立站部-支持组-shopify前端">独立站部-支持组-shopify前端</option>
+            <option value="独立站部-支持组-社媒运营组-私域运营">独立站部-支持组-社媒运营组-私域运营</option>
+            <option value="亚马逊部-品牌组">亚马逊部-品牌组</option>
+          </optgroup>
+          <optgroup label="本地化生活赋能服务">
+            <option value="Python程序员">Python程序员</option>
+          </optgroup>
+          <optgroup label="全新电商中心">
+            <option value="运营-淘系（有经验）">运营-淘系（有经验）</option>
+            <option value="运营-淘系（新人）">运营-淘系（新人）</option>
+            <option value="学校兼职">学校兼职</option>
+          </optgroup>
+          <optgroup label="财务部门">
+            <option value="财务主管">财务主管</option>
+            <option value="财务专员">财务专员</option>
+          </optgroup>
+          <optgroup label="全域流量赋能中心">
+            <option value="GEO应用师">GEO应用师</option>
+          </optgroup>
+          <optgroup label="组织管理中心">
+            <option value="HRBP">HRBP</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>面试官</label>
+        <input type="text" id="interviewer" placeholder="面试官姓名（选填）">
+      </div>
+      <div class="form-group">
+        <label>面试日期</label>
+        <input type="date" id="interviewDate">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>面试时长（分钟）</label>
+      <input type="number" id="interviewDuration" placeholder="如：60" min="1" max="300">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">2</span> 面试录音转写文字</div>
+    <div class="form-group">
+      <label>粘贴面试录音转写内容 <span class="required">*</span></label>
+      <textarea id="transcript" placeholder="把面试录音转写的文字直接粘贴到这里...&#10;&#10;支持任意格式，对话记录、总结文字都可以。&#10;内容越完整，评估越准确。"></textarea>
+      <div class="char-count" id="charCount">0 字</div>
+      <div class="hint">建议至少包含 500 字以上的面试内容，评估结果更准确</div>
+    </div>
+  </div>
+
+  <button class="btn-submit" id="btnSubmit" onclick="generatePrompt()">生成评估请求</button>
+
+  <div class="result-area" id="resultArea">
+    <h3>✅ 评估内容已生成</h3>
+    <div class="result-box" id="resultBox"></div>
+    <button class="btn-copy" id="btnCopy" onclick="copyToClipboard()">📋 一键复制，粘贴到 WorkBuddy 对话发送</button>
+    <div class="steps">
+      <strong>操作步骤：</strong>
+      <ol>
+        <li>点击上方 <strong>「一键复制」</strong> 按钮</li>
+        <li>打开 <strong>WorkBuddy</strong> 对话窗口</li>
+        <li>粘贴（Ctrl+V）并发送</li>
+        <li>AI 会按照该岗位画像逐条评估打分，生成完整评估报告</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+  <div id="profilePreview"></div>
+
+<!-- ============ REPORTS ============ -->
+<div class="page" id="page-reports">
+  <!-- Report List -->
+  <div id="reportList">
+    <div class="card" style="text-align:center;padding:40px">
+      <p style="font-size:16px;color:#999">暂无评估报告</p>
+      <p style="font-size:13px;color:#bbb;margin-top:8px">完成评估后，报告会自动归档到这里</p>
+    </div>
+  </div>
+  <!-- Report Detail -->
+  <div class="report-detail" id="reportDetail"></div>
+</div>
+
+<!-- ============ FRAMEWORK ============ -->
+<div class="page" id="page-framework">
+  <div class="card">
+    <div class="card-title"><span class="icon">🎯</span> 岗位画像评估体系</div>
+    <p style="font-size:14px;color:#666;margin-bottom:20px">每个岗位都有专属的岗位画像（由各部门负责人提报），面试评估时AI按画像条款逐条打分（1-5分），加权计算总分（满分100分）。</p>
+    <div class="form-group" style="margin-bottom:16px">
+      <input type="text" id="frameworkSearch" placeholder="🔍 搜索岗位名称..." oninput="filterFramework()" style="width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px">
+    </div>
+    <div id="frameworkList"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📈</span> 总分等级标准</div>
+    <table class="dim-table">
+      <thead><tr><th>等级</th><th>分数区间</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td><span style="color:#27ae60;font-weight:600">通过</span></td><td>≥75分</td><td>符合岗位画像要求且有亮点，建议录用</td></tr>
+        <tr><td><span style="color:#f39c12;font-weight:600">待定</span></td><td>55-74分</td><td>整体可行但有关键缺口，需讨论后决定</td></tr>
+        <tr><td><span style="color:#e74c3c;font-weight:600">不通过</span></td><td>&lt;55分</td><td>核心画像条款不达标或触发红线，不录用</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon" style="background:#e74c3c">🚫</span> 红线检查（任何一项触发即直接"不通过"）</div>
+    <div class="redline-grid">
+      <div class="redline-item"><h4>诚信红线</h4><p>简历造假、面试撒谎、背调不通过</p></div>
+      <div class="redline-item"><h4>文化红线</h4><p>歧视言论、严重违反职业操守</p></div>
+      <div class="redline-item"><h4>能力红线</h4><p>岗位画像核心条款 ≤ 2分</p></div>
+      <div class="redline-item"><h4>态度红线</h4><p>傲慢无礼、拒绝回答合理问题</p></div>
+    </div>
+    <div style="background:#fff5f5;border:1px solid #ffcccc;border-radius:8px;padding:12px 16px;margin-top:12px;font-size:13px;color:#c0392b;font-weight:500">⚠ 红线已触发！无论总分多少，自动降级为"不通过"</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon" style="background:#f39c12">◆</span> 提升水位判断</div>
+    <p style="font-size:14px;color:#666;margin-bottom:12px">核心问题：如果录用此人，6个月后团队的平均水平是上升、持平还是下降？</p>
+    <table class="dim-table">
+      <thead><tr><th>判断</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><span style="color:#27ae60;font-weight:600">显著提升</span></td><td>候选人能力显著高于团队平均水平</td></tr>
+        <tr><td><span style="color:#2ecc71;font-weight:600">略有提升</span></td><td>候选人略高于平均水平，有一定带动作用</td></tr>
+        <tr><td><span style="color:#f39c12;font-weight:600">持平</span></td><td>与平均水平相当，不增不减</td></tr>
+        <tr><td><span style="color:#e67e22;font-weight:600">拉低水位</span></td><td>低于平均水平，可能拖累团队</td></tr>
+        <tr><td><span style="color:#e74c3c;font-weight:600">显著拉低</span></td><td>显著低于平均水平，严重影响团队</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div><!-- end main -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Tab Switching ===== */
+function switchTab(tab){
+  document.querySelectorAll('.nav-tab').forEach(function(t){t.classList.remove('active')});
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+  var btn=document.querySelector('.nav-tab[onclick*="'+tab+'"]');
+  if(btn)btn.classList.add('active');
+  var pg=document.getElementById('page-'+tab);
+  if(pg)pg.classList.add('active');
+  if(tab==='reports'){renderReportList();}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ===== Upload: Generate Prompt ===== */
+function findJobProfile(positionName){
+  for(var dept in jobProfiles){
+    for(var i=0;i<jobProfiles[dept].length;i++){
+      if(jobProfiles[dept][i].job===positionName){return jobProfiles[dept][i];}
+    }
+  }
+  return null;
+}
+
+function onPositionChange(){
+  var pos=document.getElementById('position').value;
+  var profile=findJobProfile(pos);
+  var preview=document.getElementById('profilePreview');
+  if(profile){
+    var items=profile.items.length>0?profile.items:profile.profile.split('\n').filter(function(l){return l.trim();});
+    var html='<div class="card" style="margin-top:16px;border-left:4px solid #4a6cf7"><div class="card-title"><span class="icon">📋</span> 岗位画像预览</div>';
+    html+='<div style="font-size:14px;color:#555;line-height:2">';
+    html+='<p style="color:#4a6cf7;font-weight:600;margin-bottom:8px">评估维度（共'+items.length+'项，每项1-5分）</p><ol style="padding-left:20px">';
+    items.forEach(function(item){html+='<li>'+item+'</li>';});
+    html+='</ol></div></div>';
+    preview.innerHTML=html;
+  }else{preview.innerHTML='';}
+}
+
+function generatePrompt(){
+  var name=document.getElementById('candidateName').value.trim();
+  var position=document.getElementById('position').value;
+  var interviewer=document.getElementById('interviewer').value.trim();
+  var date=document.getElementById('interviewDate').value;
+  var transcript=document.getElementById('transcript').value.trim();
+  if(!name){showToast('请填写候选人姓名');return;}
+  if(!position){showToast('请选择应聘岗位');return;}
+  if(!transcript){showToast('请粘贴面试录音转写文字');return;}
+  if(transcript.length<100){showToast('转写文字太少（'+transcript.length+'字），建议至少500字');return;}
+  var profile=findJobProfile(position);
+  if(!profile){showToast('未找到该岗位的岗位画像');return;}
+  var items=profile.items.length>0?profile.items:profile.profile.split('\n').filter(function(l){return l.trim();});
+  var duration=document.getElementById('interviewDuration').value.trim();
+  var weight=(100/items.length).toFixed(1);
+  var p='你是大趣信息科技的面试评估AI。请根据以下面试录音转写内容，严格按照该岗位的「岗位画像」逐条评估打分。\n\n';
+  p+='【候选人】'+name+'\n';
+  p+='【应聘岗位】'+position+'\n';
+  if(interviewer)p+='【面试官】'+interviewer+'\n';
+  if(date)p+='【面试日期】'+date+'\n';
+  if(duration)p+='【面试时长】'+duration+'分钟\n';
+  p+='\n--- 岗位画像 ---\n';
+  items.forEach(function(item,i){p+=(i+1)+'. '+item+'\n';});
+  p+='\n--- 面试录音转写内容 ---\n\n'+transcript+'\n\n--- 转写内容结束 ---\n\n';
+  p+='请严格按照以下格式输出评估报告：\n\n';
+  p+='📋 一、面试基本信息\n- 候选人：'+name+'\n- 应聘岗位：'+position+'\n';
+  if(interviewer)p+='- 面试官：'+interviewer+'\n';
+  if(date)p+='- 面试日期：'+date+'\n';
+  if(duration)p+='- 面试时长：'+duration+'分钟\n\n';
+  p+='📊 二、岗位画像逐条评估（共'+items.length+'项，每项1-5分，权重各'+weight+'%）\n\n';
+  p+='评分标准：\n5分=显著超出画像要求 | 4分=完全符合且有亮点 | 3分=符合要求(合格线) | 2分=部分不达标 | 1分=严重不达标\n\n';
+  items.forEach(function(item,i){
+    var num=i+1;
+    p+=num+'. '+item+' （权重'+weight+'%）\n';
+    p+='   评分：X分 | 加权得分：X.X分 | 等级：X | 信号灯：🟢/🟡/🔴\n';
+    p+='   依据：[引用转写内容中的具体回答来证明该画像要求是否达标]\n\n';
+  });
+  p+='\n岗位画像匹配度总分：XX分 / 100分\n等级判定：[≥75通过 / 55-74待定 / <55不通过]\n\n';
+  p+='◆ 提升水位判断：[显著提升/略有提升/持平/拉低/显著拉低]\n判断依据：[说明理由]\n\n';
+  p+='🚫 红线检查\n- 诚信红线：[未触发/已触发] - [说明]\n- 文化红线：[未触发/已触发] - [说明]\n- 能力红线（岗位画像核心项≤2分）：[未触发/已触发] - [说明哪条核心项不达标]\n- 态度红线：[未触发/已触发] - [说明]\n红线结论：[无红线触发/红线已触发，自动降级为不通过]\n\n';
+  p+='💬 三、综合评价\n核心优势（与岗位画像匹配度高的事项）：\n1. [优势1]\n2. [优势2]\n3. [优势3]\n\n主要缺口/风险（与岗位画像不匹配的事项）：\n1. [缺口1]（严重程度：高/中/低）\n2. [缺口2]（严重程度：高/中/低）\n3. [缺口3]（严重程度：高/中/低）\n\n文化基因适配度：[结合大趣24天工作制、结果导向、快节奏的文化特点评价]\n\n';
+  p+='🎯 四、候选人对标与培养建议\n内部对标：[与内部同岗位人员对比]\n与内部对标的差异：[差异说明]\n培养路径建议：[针对画像缺口的培养建议]\n建议定级：[P1/P2/P3/P4/P5]\n建议薪资范围：[区间]\n谈判筹码/风险点：[说明]\n\n';
+  p+='✅ 五、最终决策\n决策：[通过/待定/不通过]\n总评：[综合评价一段话]\n\n';
+  p+='📋 六、给面试官的最终建议\n[针对面试官的可操作建议：是否录用、录用前需确认哪些关键问题、如录用需注意什么、如不录用的原因是什么。要求具体、可执行，不要空泛。]\n\n';
+  p+='注意：\n1. 每个画像条款的评分依据必须引用转写内容中的具体回答，不能空泛评价\n2. 如果转写内容中某项没有相关信息，标注"信息不足"并给出保守评分\n3. 红线检查要严格，任何一项触发即直接判定不通过\n4. 大趣信息科技是24天工作制、结果导向、快节奏，评估文化契合度时以此为标准';
+  document.getElementById('resultBox').textContent=p;
+  document.getElementById('resultArea').classList.add('show');
+  document.getElementById('btnCopy').textContent='📋 一键复制，粘贴到 WorkBuddy 对话发送';
+  document.getElementById('btnCopy').style.background='#27ae60';
+  document.getElementById('resultArea').scrollIntoView({behavior:'smooth'});
+}
+
+/* ===== Upload: Copy ===== */
+function copyToClipboard(){
+  var text=document.getElementById('resultBox').textContent;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){onCopySuccess()}).catch(function(){fallbackCopy(text)});
+  }else{fallbackCopy(text)}
+}
+function fallbackCopy(text){
+  var ta=document.createElement('textarea');
+  ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');onCopySuccess()}catch(e){showToast('复制失败，请手动选中文字复制')}
+  document.body.removeChild(ta);
+}
+function onCopySuccess(){
+  showToast('已复制！去 WorkBuddy 对话里粘贴发送');
+  var btn=document.getElementById('btnCopy');
+  btn.textContent='✅ 已复制，去粘贴发送吧';btn.style.background='#2ecc71';
+  setTimeout(function(){btn.textContent='📋 一键复制，粘贴到 WorkBuddy 对话发送';btn.style.background='#27ae60'},3000);
+}
+
+/* ===== Toast ===== */
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show')},2500);
+}
+
+/* ===== Char Count ===== */
+document.getElementById('transcript').addEventListener('input',function(){
+  var c=this.value.length;var el=document.getElementById('charCount');
+  el.textContent=c+' 字';el.classList.remove('warn','error');
+  if(c<500&&c>0)el.classList.add('warn');
+  if(c<100&&c>0)el.classList.add('error');
+});
+document.getElementById('interviewDate').valueAsDate=new Date();
+
+/* ===== Reports Data ===== */
+var reports=[
+  {
+    id:1,
+    name:'张店区30',
+    realName:'未透露',
+    position:'组织管理BP(HRBP)',
+    interviewer:'大趣组织管理部负责人',
+    date:'2026-07-20',
+    duration:'36分43秒',
+    score:62.2,
+    grade:'pending',
+    gradeText:'待定',
+    waterLevel:'持平',
+    redLines:'none',
+    redLineText:'无红线触发',
+    advantages:[
+      'HR体系化能力扎实 — 从0到1搭建过招聘流程、人才数据库、储备干部项目、数据看板，有完整的"选中预留"全链条实操经验',
+      '有独立判断和原则 — 敢于在"效率优先"文化下坚持"制度要有自己的坚守"，不是纯粹的执行者，有组织治理的思维深度',
+      '沟通坦诚高效 — 面试中直接指出问题、分享真实情况、提出具体建议，没有套话和空话'
+    ],
+    risks:[
+      {text:'行业经验零适配 — 全部经验来自同仁堂传统零售，对电商业务模式完全陌生',level:'high'},
+      {text:'个人家庭情况与工作模式的冲突 — 妻子术后恢复期、孩子在山西、需定期跨省往返',level:'high'},
+      {text:'薪资预期差距大 — 期望7500+13薪，公司给到4000-6000',level:'mid'}
+    ],
+    cultureFit:'候选人价值观层面与大趣有部分契合（结果导向、主动思考），但传统大企业背景带来的"重流程、重制度"思维与大趣"效率优先、灵活快节奏"的做事方式存在根本性张力。个人家庭情况对工作投入度的影响是最大变量。',
+    benchmark:'候选人HR专业能力与内部同岗位人员相当，但缺少电商行业认知和业务理解',
+    training:'第1-3个月集中学习电商行业知识 → 第3-6个月选一个业务部门做试点 → 第6个月后逐步扩展承担职级体系搭建',
+    suggestedLevel:'P4-P5',
+    suggestedSalary:'5000-6000底薪+绩效+加班费，如有专业补贴可到6500-7000',
+    negotiation:'候选人处于求职期有一定紧迫感；风险：薪资差距+个人家庭情况可能导致短期流失',
+    decision:'pending',
+    decisionText:'待定',
+    summary:'候选人HR专业功底扎实，有独立思考和原则性，沟通坦诚。但三个关键风险需权衡：行业跨度大、家庭情况冲突、薪资预期差距。',
+    finalAdvice:'基于本轮面试评估结果，给出以下建议：第一，候选人HR专业能力达标，可录用定级P4，试用期重点考察电商业务学习速度；第二，入职前需明确确认三件事——对"24天工作制+法定节假日不休"工作节奏的认知和心理准备、妻子术后恢复的长期安排及孩子是否计划接到淄博（直接影响出勤稳定性）、薪资预期是否可调整到5000-6000区间；第三，如三项中任何一项无法确认一致，建议不录用，避免入职后短期流失。',
+    interviewQuality:{
+      score:60,
+      gradeText:'一般',
+      coverage:[
+        {name:'招聘与人才选用',status:'full'},
+        {name:'组织管理（人才盘点/职级/晋升淘汰）',status:'partial'},
+        {name:'培训与人才发展',status:'full'},
+        {name:'业务理解力（电商）',status:'partial'},
+        {name:'跨部门协作推动',status:'none'},
+        {name:'制度流程转化',status:'none'},
+        {name:'AI工具应用',status:'none'},
+        {name:'主动性与优化',status:'partial'}
+      ],
+      strengths:[
+        '开场切入自然，从候选人过往经历"选育留"切入，逻辑清晰',
+        '对公司岗位定位介绍详细（组织管理BP定位、阿米巴模式、PSM层级），帮助候选人理解岗位',
+        '主动暴露公司现状（淄博人才池小、考虑招小白培养），信息透明度高',
+        '对候选人背景不匹配有明确指出（"过往跟电商行业不是特别匹配"）'
+      ],
+      weaknesses:[
+        {title:'追问深度不够 — 候选人回答流程性内容后没有追问具体案例',effect:'无法判断真实经验深度'},
+        {title:'面试官说话占比过高 — 大量时间介绍公司情况',effect:'候选人表达空间被压缩，36分钟面试实际深度表达不足15分钟'},
+        {title:'核心维度未考察 — 跨部门协作、制度流程转化、AI工具三个维度完全没问',effect:'评估覆盖不全'},
+        {title:'没有行为面试题 — 全程无STAR式追问',effect:'无法验证经验真实性'}
+      ],
+      questionQuality:{
+        behaviorRatio:'约0%',
+        behaviorClass:'warn',
+        probingDepth:'不足',
+        probingClass:'warn',
+        probingDesc:'候选人说"梳理流程""建数据库"后直接转入下一话题',
+        candidateSpace:'受限',
+        spaceClass:'warn',
+        spaceDesc:'面试官介绍过多'
+      },
+      rhythm:{
+        timeAllocation:'前重后轻 — 招聘话题占比过大，组织管理和培训匆匆带过',
+        candidateQuestion:'无（转写中候选人提问环节未出现）'
+      },
+      suggestions:[
+        '增加行为面试题："请讲一个你主导人才盘点的具体案例""讲一次你推动跨部门项目遇到阻力的经历"',
+        '控制面试官说话比例≤30%，让候选人多说',
+        '补充考察跨部门推动、制度流程转化、AI工具使用三个维度',
+        '面试时长建议30-45分钟，确保核心维度充分覆盖',
+        '对"电商业务理解"不只指出不匹配，还要追问"你打算怎么补上这个差距"'
+      ]
+    },
+    dimensions:[
+      {n:'问题拆解力',w:'12%',s:3,g:'合格',sig:'yellow',d:'展示了系统化的招聘流程梳理能力，能将留存率问题拆解为"人力招人不合适 vs 部门负责人问题 vs 业务周期问题"三个维度。拆解思路清晰但方法较为常规。'},
+      {n:'数据判断力',w:'10%',s:3,g:'合格',sig:'yellow',d:'用企微表格建立人才数据库做面试留痕，推动过从纯表格升级到数据看板系统。但被问到考核方式时问"你们怎么衡量"，对数据指标体系的主动设计能力有限。'},
+      {n:'本质思考力',w:'8%',s:4,g:'超出',sig:'green',d:'精准定位组织问题本质："流程管事，制度管人，要把权利锁在笼子里"。当面试官说"所有事情都要给业绩让步"时主动反驳："还是要有一定自己的坚守"——不盲从业务压力。'},
+      {n:'专业功底',w:'12%',s:3,g:'合格',sig:'yellow',d:'有扎实的HR专业功底：招聘流程体系搭建、储备干部项目、人才数据库搭建。但全部经验来自传统零售行业（同仁堂），对电商行业零经验。'},
+      {n:'全局设计力',w:'10%',s:3,g:'合格',sig:'yellow',d:'提出"先梳理编制→人岗匹配→达成分析→能力vs心态判断→培养或汰换"的工作路径。正确识别出公司需要"职级体系建设"和"流程制度建设"。但缺少针对电商业务的定制化设计。'},
+      {n:'交付标准',w:'8%',s:3,g:'合格',sig:'yellow',d:'从零搭建了面试留痕系统、储备经理人才数据库、数据看板，2年周期的储备干部项目能持续跟踪并落地。但没看到"主动返工"或"超出标准打磨"的具体案例。'},
+      {n:'跨部门推动',w:'10%',s:3,g:'合格',sig:'yellow',d:'提出"把人员留存放到部门考核上"试图通过机制设计推动跨部门改变。但当部门负责人没有考核时，方案是"跟更上层的领导沟通"，缺少主动破局案例。'},
+      {n:'非职权影响',w:'8%',s:3,g:'合格',sig:'yellow',d:'面对"部门负责人纯提成、不管留存"的问题，有一个精彩的话术转换："那人留不住，那我只能认为他没有那么缺人"——通过逻辑重构影响对方认知。但缺少"成功说服上级改变决策"的具体案例。'},
+      {n:'坦诚与冲突',w:'7%',s:4,g:'超出',sig:'green',d:'主动承认"电商经验对我们来说是小白"，直接指出公司问题，对"效率优先"文化提出异议"还是要有一定自己的坚守"，坦诚分享个人家庭情况。双方沟通氛围真实有效。'},
+      {n:'学习力',w:'6%',s:3,g:'合格',sig:'yellow',d:'求职过程中主动观察和学习——注意到"大型公司会做电话预沟通"和"面试官主动介绍"等差异并作为建议提出。对阿米巴模式能快速理解。但缺少跨领域学习的具体案例。'},
+      {n:'应对模糊',w:'5%',s:3,g:'合格',sig:'yellow',d:'面对岗位边界模糊的情况，没有陷入追问循环，主动提出工作计划。但多次需要确认岗位细节，说明在模糊环境下的自主判断力还有提升空间。'},
+      {n:'文化契合度',w:'4%',s:2,g:'部分不达标',sig:'red',d:'传统零售背景与电商快节奏差异大；个人家庭情况与"月休6~7天、法定节假日不休、加班多"存在明显张力；对"效率优先"文化提出异议；薪资预期差距大（7500 vs 4000-6000）。'}
+    ]
+  },
+  {
+    id:2,
+    name:'123',
+    realName:'李彦龙',
+    position:'AIGC编剧',
+    interviewer:'陈同城、王琦、李金玉',
+    date:'2026-08-05',
+    duration:'25分钟',
+    score:66,
+    grade:'fail',
+    gradeText:'不通过',
+    waterLevel:'持平',
+    redLines:'triggered',
+    redLineText:'🔴 能力红线触发 — 第5项AI工具熟练度评分2分(≤2分)',
+    advantages:[
+      '短剧实战经验扎实 — 红果平台千万级播放上线作品，从立项到上线完整闭环，且有话剧→电影跨体裁改编能力',
+      'AI短剧转型实战经验 — 亲身经历真人剧到AI剧完整转型，担任内容主管协调编剧/分镜师/生成师全链路，超半年认知积累',
+      '海外市场敏感度高 — 对欧美受众偏好(赛博中国风)、文化差异(真中国风vs外国人认知的中国风)、叙事结构差异化有清晰判断'
+    ],
+    risks:[
+      {text:'AI工具应用能力严重不足 — 仅将AI用于基础头脑风暴，明确表示不信任AI能完成实质性编剧工作，与AIGC编剧岗位核心定位存在本质冲突',level:'high'},
+      {text:'英文剧本实操能力待验证 — 英文输出在部门层面完成，本人独立英文润色和本土化改编能力未充分验证',level:'mid'},
+      {text:'国内市场题材覆盖不完整 — 题材优势集中在海外赛博/科幻方向，国内主流题材驾驭力未充分展示',level:'mid'}
+    ],
+    cultureFit:'大趣是24天工作制、结果导向、快节奏的电商基因公司。候选人能抗压(转型期升主管)，但长期以自由编剧和导演身份工作，对高强度企业化管理的适应性待验证。因夫妻长期分居从广州辞职回淄博，暗示对工作-生活平衡有较高诉求，需确认是否能接受大趣的24天工作制工作节奏。他对AI的保守态度与AI创新中心的前沿定位存在文化张力。',
+    benchmark:'传统编剧/导演能力处于行业中上水平，AI能力处于行业中下水平。如果团队更缺编剧功底+AI理解力的人才，传统优势有补充价值；如果核心痛点已是AI工具使用效率，则短板恰好打在痛点上。',
+    training:'1-2个月AI工具密集培训(ChatGPT/Gemini应用到剧本优化、批量生成场景)，考核通过方可独立承接项目 → 先安排国内短剧项目补题材短板 → 指定AI工具熟练同事做mentor加速转变',
+    suggestedLevel:'P3',
+    suggestedSalary:'10K-12K(全职) 或 6K-8K/本(项目制)',
+    negotiation:'筹码：留淄意愿强(家庭原因)+传统编剧能力在淄博稀缺；风险：广州薪资18K对照预期落差+AI保守态度可能成团队摩擦点',
+    decision:'fail',
+    decisionText:'不通过',
+    summary:'候选人李彦龙是功底扎实的传统编剧/导演，短剧实战经验丰富(红果千万级播放)，且完成了真人剧到AI剧的完整转型经历。但AIGC编剧岗位核心定位是"用AI工具高效创作"，而候选人目前AI使用仅停留在头脑风暴层面，明确表达了对AI创作能力的不信任——这与岗位核心能力存在本质冲突，触发能力红线。',
+    finalAdvice:'不建议直接录用，但可保持联系：若候选人在未来3-6个月内主动补齐AI工具熟练使用能力(需作品证明)，可重新评估。如考虑有条件录用，入职前必须确认三件事：①能否接受24天工作制工作制(候选人因夫妻分居离职暗示对平衡的高需求)；②对AI工具的态度是否愿意转变(区分使用深度不足vs根本性抵触)；③英文读写能力到底如何(要求提供英文剧本写作/润色样本)。淄博本地像李彦龙这样有科班+剧组+短剧经验的编剧属于稀缺资源，建议团队思考"强编剧+弱AI"vs"弱编剧+强AI"两种人才模型的取舍。',
+    interviewQuality:{
+      score:62,
+      gradeText:'一般',
+      coverage:[
+        {name:'学历/专业（本科及以上，编剧/影视文学/汉语言优先）',status:'full'},
+        {name:'短剧经验/上线作品（1年以上，有平台上线作品）',status:'full'},
+        {name:'英文剧本润色与本土化改编',status:'partial'},
+        {name:'题材驾驭与结构能力（国内主流+海外爆款题材）',status:'full'},
+        {name:'AI工具熟练度（Gemini/ChatGPT优化与批量生成）',status:'full'},
+        {name:'海外短剧热点追踪与合规规则',status:'partial'},
+        {name:'文字打磨/抗压/复盘思维/文化差异尊重',status:'partial'}
+      ],
+      strengths:[
+        '技术面试官对AI工具使用深度、工作流程、工期等关键环节追问到位，获取了评估所需的核心信息',
+        '面试中安排了作品展示环节，候选人展示了实际剧本大纲和拍摄方案，评估方式真实有效',
+        '多位面试官分工明确——技术面、管理面、综合判断，覆盖维度较全',
+        '对候选人"不信任AI能完成剧本创作"的态度进行了初步探测，识别出关键风险信号'
+      ],
+      weaknesses:[
+        {title:'英文能力未直接验证 — 仅询问部门是否有英文输出，未测试候选人个人英文润色水平',effect:'无法确认其是否具备独立英文剧本本土化能力'},
+        {title:'国内主流题材未考察 — 豪门/逆袭/重生/甜宠/悬疑等国内爆款题材完全没有涉及',effect:'评估覆盖不全，无法判断国内项目承接能力'},
+        {title:'开场流程混乱 — 设备调试和简历核对耗时近2分钟，影响面试专业感',effect:'压缩了宝贵的面试时间，整体节奏被动'},
+        {title:'面试时间偏短 — 25分钟要覆盖7项画像条款，多项只能浅尝辄止',effect:'候选人表达空间受限，深度信息获取不足'},
+        {title:'对AI抵触情绪未深挖 — 候选人明确表示不信任AI创作，但未追问是"不会用"还是"价值观不认同"',effect:'无法判断该缺口的可培养性'}
+      ],
+      questionQuality:{
+        behaviorRatio:'约20%',
+        behaviorClass:'warn',
+        probingDepth:'中等偏浅',
+        probingClass:'warn',
+        probingDesc:'在AI工具、海外市场等话题上有追问，但关键节点（英文能力、国内题材）浅尝辄止',
+        candidateSpace:'受限',
+        spaceClass:'warn',
+        spaceDesc:'开场混乱+3位面试官轮流提问，候选人完整表达时间不足'
+      },
+      rhythm:{
+        timeAllocation:'前轻后重 — 开场调试和简历核对占用2分钟，中段作品展示和AI工具讨论占主导，收尾仓促',
+        candidateQuestion:'有 — 候选人询问了全职工作链条，面试官做了回答'
+      },
+      suggestions:[
+        '增加英文剧本实操题：提供一段中式英文剧本，让候选人现场做本土化润色，验证真实英文能力',
+        '补充国内题材考察：询问是否做过豪门/逆袭/甜宠等题材，让候选人描述结构和钩子设计',
+        '在候选人表达对AI工具不信任时，必须追问到底："你用过哪些模型？尝试过哪些prompt？失败在哪里？"',
+        '面试前完成设备调试和简历核对，正式计时从候选人自我介绍开始，确保30-40分钟有效面试时间',
+        '控制面试官提问比例，给候选人留出连续5-8分钟的完整表达时间，尤其围绕作品案例'
+      ]
+    },
+    dimensions:[
+      {n:'1. 学历/专业(本科及以上，编剧/影视文学/汉语言优先)',w:'14.3%',s:3,g:'符合',sig:'yellow',d:'陕西师范大学广播电视新闻专业，本科学历达标，但专业非严格意义上的编剧/影视文学/汉语言，属于传媒类相关方向。'},
+      {n:'2. 短剧经验/上线作品(1年以上，有平台上线作品优先)',w:'14.3%',s:4,g:'有亮点',sig:'green',d:'从2019年起从事编剧/导演工作，红果平台有千万级播放上线短剧，深度参与AI短剧从真人到AI转型全流程。短剧实战经验充分且有上线成绩验证。'},
+      {n:'3. 英文剧本/海外叙事(英文润色与本土化改编)',w:'14.3%',s:3,g:'符合',sig:'yellow',d:'部门具备英文输出能力但本人角色偏管理/统筹；对海外叙事结构有认知(好莱坞vs博天取众模式)；能区分文化本真性和受众期待。但本人英文水平缺少直接证据。'},
+      {n:'4. 题材驾驭/结构能力(3秒钩子、高频反转、留悬念)',w:'14.3%',s:4,g:'有亮点',sig:'green',d:'面试展示22集完整剧本(含拍摄方案/大纲/人设)；曾参与夏洛特烦恼话剧→电影剧本改编；对赛博中国风题材有深度驾驭；理解短剧快消品属性。'},
+      {n:'5. AI工具熟练度(Gemini/ChatGPT优化与批量生成)',w:'14.3%',s:2,g:'不达标',sig:'red',d:'🔴 仅将AI用于基础头脑风暴，认为AI生成内容"过乐观"、"让它接替完成工作不现实"。未展示使用ChatGPT/Gemini进行剧本优化或批量生成的实际经验。此为岗位画像能力红线项。'},
+      {n:'6. 热点追踪/商业判断(海外短剧热点与合规规则)',w:'14.3%',s:3,g:'符合',sig:'yellow',d:'有追踪海外市场趋势意识(赛博中国风两种亚型)；理解不同分发平台差异化需求；严格遵守保密协议。但对具体分发平台了解有限，商业判断主要靠内容直觉。'},
+      {n:'7. 文字打磨/抗压/合规(文化差异尊重与复盘思维)',w:'14.3%',s:4,g:'有亮点',sig:'green',d:'22集剧本结构完整(文字功底扎实)；公司转型期升任主管(抗压验证)；跨文化思维能力成熟(真中国风vs受众认知)；全程遵守保密协议(合规意识强)。'}
+    ]
+  },
+  {
+    id:3,
+    name:'李砚龙',
+    realName:'李砚龙',
+    position:'AIGC编剧',
+    interviewer:'陈同城、王琦、李金玉',
+    date:'2026-08-05',
+    duration:'25分钟',
+    score:66,
+    grade:'fail',
+    gradeText:'不通过',
+    waterLevel:'持平',
+    redLines:'triggered',
+    redLineText:'🔴 能力红线触发 — 第5项AI工具熟练度评分2分(≤2分)',
+    advantages:[
+      '编剧功底深厚且多体裁验证 — 话剧(夏洛特烦恼)→电影→真人短剧(红果千万级)→AI短剧，经历多个内容形态实战洗礼',
+      'AI短剧转型亲历者和推动者 — 完整经历真人剧到AI剧的组织转型，担任内容主管协调编剧/分镜师/生成师三方协作',
+      '海外市场有清晰判断框架 — 能区分文化本真性vs受众期待、好莱坞vs博天取众叙事、赛博中国风两种亚型偏好'
+    ],
+    risks:[
+      {text:'AI工具使用深度严重不足且态度偏抵触 — 仅将AI用于基础发散思维，明确表示不信任AI能完成实质性编剧工作，与AIGC编剧"熟练使用AI优化与批量生成"的核心要求存在根本鸿沟',level:'high'},
+      {text:'英文剧本实操能力存疑 — 英文输出在部门层面完成，本人独立英文润色和本土化改编能力未直接验证',level:'mid'},
+      {text:'国内主流题材覆盖面偏窄 — 候选人坦言国内题材"没有那么好"，自我定位偏海外，画像要求同时驾驭国内外主流题材',level:'mid'}
+    ],
+    cultureFit:'大趣是24天工作制、结果导向、快节奏的电商基因公司。候选人能抗压(转型期升主管)，但长期以自由职业者身份工作，对高强度企业化管理的适应性待验证。因夫妻长期分居从广州辞职回淄博，暗示对工作-生活平衡有较高诉求，需当面确认能否接受24天工作制制。对AI的保守态度与AI创新中心的前沿定位存在文化张力。',
+    benchmark:'传统编剧/导演能力处于行业中上水平（有院线电影项目经验），AI能力处于行业中下水平。如果团队核心痛点是"有编剧功底但不会用AI"，他的加入将加重而非解决该问题。如果需要"能理解AI局限性也能驾驭AI流程的编剧管理人才"，其传统功底+AI转型经验则有一定价值。',
+    training:'如决定录用：入职前1-2个月AI工具密集特训(ChatGPT/Gemini从初级到剧本优化/批量生成)，考核通过后方可独立承接项目 → 先安排国内市场短剧补课补齐题材短板 → 指定AI工具熟练同事做3个月mentor加速认知转变。关键判断点：AI抵触是"能力不足的防御性姿态"还是"价值观层面的不认同"——前者可培养，后者不可调和。',
+    suggestedLevel:'P3',
+    suggestedSalary:'10K-12K(全职) 或 6K-8K/本(项目制)',
+    negotiation:'筹码：留淄意愿强(家庭原因)+传统编剧/导演复合能力在淄博稀缺+离职风险低；风险：广州薪资18K对照淄博预期落差+AI消极态度可能成团队摩擦源。谈判时说明AI能力差距在试用期补齐后可上调薪资。',
+    decision:'fail',
+    decisionText:'不通过',
+    summary:'李砚龙是功底扎实、经验丰富的传统编剧/导演——从话剧(夏洛特烦恼)到电影到短剧到AI短剧，职业生涯折射了中国影视内容形态的演进。红果平台千万级播放、AI短剧转型期担任内容主管的实战经历、对海外市场偏好的清晰判断，都是有分量的积累。但AIGC编剧岗位核心定位是"用AI工具高效创作"，候选人目前"不信任AI能完成工作、仅将其用于基础头脑风暴"——这个差距是对岗位核心工具的认知和态度差距，触发能力红线。',
+    finalAdvice:'不建议直接录用，但可保持联系：若候选人在3-6个月内主动补齐AI工具熟练使用能力(需AI辅助创作的实际作品证明)，可重新评估。如考虑有条件录用，入职前必须确认三件事：①能否接受24天工作制工作制(候选人因夫妻分居离职暗示对平衡的高需求)；②AI工具态度追问到底——"你说AI不能完成工作，是你深入试过效果不好，还是其实没怎么深入用过？"区分能力不足vs价值观抵触；③要求提供英文剧本写作/润色样本，不要仅凭"部门有英文输出"判断个人能力。淄博本地"强编剧+弱AI"型人才属稀缺资源，建议团队思考两种人才模型的战略取舍。',
+    interviewQuality:{
+      score:62,
+      gradeText:'一般',
+      coverage:[
+        {name:'学历/专业（本科及以上，编剧/影视文学/汉语言优先）',status:'full'},
+        {name:'短剧经验/上线作品（1年以上，有平台上线作品）',status:'full'},
+        {name:'英文剧本润色与本土化改编',status:'partial'},
+        {name:'题材驾驭与结构能力（国内主流+海外爆款题材）',status:'full'},
+        {name:'AI工具熟练度（Gemini/ChatGPT优化与批量生成）',status:'full'},
+        {name:'海外短剧热点追踪与合规规则',status:'partial'},
+        {name:'文字打磨/抗压/复盘思维/文化差异尊重',status:'partial'}
+      ],
+      strengths:[
+        '技术面试官对AI工具使用深度、工作流程、工期等关键环节追问到位，获取了评估所需的核心信息',
+        '面试中安排了作品展示环节，候选人展示了实际剧本大纲和拍摄方案，评估方式真实有效',
+        '多位面试官分工明确——技术面(王琦)、管理面(李金玉)、综合判断(陈同城)，覆盖维度较全',
+        '对候选人"不信任AI能完成剧本创作"的态度进行了初步探测，识别出关键风险信号'
+      ],
+      weaknesses:[
+        {title:'英文能力未直接验证 — 仅询问部门是否有英文输出，未测试候选人个人英文润色水平',effect:'无法确认其是否具备独立英文剧本本土化能力'},
+        {title:'国内主流题材未考察 — 豪门/逆袭/重生/甜宠/悬疑等国内爆款题材完全没有涉及',effect:'评估覆盖不全，无法判断国内项目承接能力'},
+        {title:'开场流程混乱 — 设备调试和简历核对耗时近2分钟',effect:'影响面试专业感，压缩了宝贵的面试时间'},
+        {title:'面试时间偏短 — 25分钟要覆盖7项画像条款',effect:'候选人表达空间受限，多项画像条款仅能浅尝辄止'},
+        {title:'对AI抵触情绪未深挖到底 — 候选人明确表示不信任AI创作，但未追问是"不会用"还是"价值观不认同"',effect:'无法判断该缺口的可培养性，影响录用决策精度'}
+      ],
+      questionQuality:{
+        behaviorRatio:'约20%',
+        behaviorClass:'warn',
+        probingDepth:'中等偏浅',
+        probingClass:'warn',
+        probingDesc:'在AI工具、海外市场等话题上有追问，但关键节点（英文能力、国内题材）浅尝辄止',
+        candidateSpace:'受限',
+        spaceClass:'warn',
+        spaceDesc:'开场混乱+3位面试官轮流提问，候选人完整表达时间不足'
+      },
+      rhythm:{
+        timeAllocation:'前轻后重 — 开场调试和简历核对占用2分钟，中段作品展示和AI工具讨论占主导，收尾仓促',
+        candidateQuestion:'有 — 候选人询问了全职工作链条和修订流程，面试官做了回答'
+      },
+      suggestions:[
+        '增加英文剧本实操题：提供一段中式英文剧本，让候选人现场做本土化润色，以此验证真实英文能力',
+        '补充国内题材考察：询问是否做过豪门/逆袭/甜宠等题材，让候选人描述其结构和钩子设计',
+        '在候选人表达对AI工具不信任时，必须追问到底："你用过哪些模型？尝试过哪些prompt？效果不好在哪里？"',
+        '面试前完成设备调试和简历核对，正式计时从候选人自我介绍开始，确保30-40分钟有效面试时间',
+        '控制面试官提问比例，给候选人留出连续5-8分钟的完整表达时间，尤其是围绕作品案例展开'
+      ]
+    },
+    dimensions:[
+      {n:'1. 学历/专业(本科及以上，编剧/影视文学/汉语言优先)',w:'14.3%',s:3,g:'符合',sig:'yellow',d:'陕西师范大学广播电视新闻专业，本科学历达标，但专业非严格意义上的编剧/影视文学/汉语言，属于传媒类相关方向。'},
+      {n:'2. 短剧经验/上线作品(1年以上，有平台上线作品优先)',w:'14.3%',s:4,g:'有亮点',sig:'green',d:'从2019年起从事编剧/导演工作，累计超10年；红果平台有千万级播放上线短剧；深度参与AI短剧从真人到AI转型全流程。短剧实战经验充分且有上线成绩验证。'},
+      {n:'3. 英文剧本/海外叙事(英文润色与本土化改编)',w:'14.3%',s:3,g:'符合',sig:'yellow',d:'部门具备英文输出能力但本人角色偏管理/统筹；对海外叙事结构有认知(好莱坞vs博天取众)；能区分文化本真性和受众期待。但本人英文水平缺少直接证据验证。'},
+      {n:'4. 题材驾驭/结构能力(3秒钩子、高频反转、留悬念)',w:'14.3%',s:4,g:'有亮点',sig:'green',d:'面试展示22集完整剧本(含拍摄方案/大纲/人设)；曾参与夏洛特烦恼话剧→电影剧本改编；对赛博中国风题材有深度驾驭；理解短剧快消品属性和节奏要求。'},
+      {n:'5. AI工具熟练度(Gemini/ChatGPT优化与批量生成)',w:'14.3%',s:2,g:'不达标',sig:'red',d:'🔴 仅将AI用于基础头脑风暴，认为AI生成内容"过乐观"、"让它接替完成工作不现实"。未展示使用ChatGPT/Gemini进行剧本优化或批量生成的实际经验。此为岗位画像能力红线项。'},
+      {n:'6. 热点追踪/商业判断(海外短剧热点与合规规则)',w:'14.3%',s:3,g:'符合',sig:'yellow',d:'有追踪海外市场趋势意识(赛博中国风两种亚型)；理解不同分发平台差异化需求；严格遵守保密协议。但对具体分发平台了解有限，商业判断主要依赖内容直觉。'},
+      {n:'7. 文字打磨/抗压/合规(文化差异尊重与复盘思维)',w:'14.3%',s:4,g:'有亮点',sig:'green',d:'22集剧本结构完整(文字功底扎实)；公司转型期升任主管(抗压验证)；跨文化思维能力成熟(真中国风vs受众认知)；全程遵守保密协议(合规意识强)。'}
+    ]
+  },
+  {
+    id:4,
+    name:'苏钰埔',
+    realName:'苏钰埔',
+    position:'运营-淘系（有经验）',
+    interviewer:'全新电商中心面试官',
+    date:'2026-08-07',
+    duration:'约58分钟',
+    score:66,
+    grade:'pending',
+    gradeText:'待定',
+    waterLevel:'略有提升',
+    redLines:'none',
+    redLineText:'⚠ 边界触发 — 第7项"年龄30及以下"评分1分(≤2分)，但年龄为人口统计类硬性条件而非能力维度。前6项能力/态度评分均为3分及以上，未触及能力红线。是否将年龄超限视为红线，需由用人方决定。',
+    advantages:[
+      '数据敏感度与商业思维突出 — 能精准拆解GMV构成（2600万/2400万/1800万逐年数据）、ROI（0.35）、推广费占比（GMV的10%）、自然流量与付费流量占比（自然40%→付费80%），对竞品策略（葱鱼网红效应、螺蛳粉品牌联名打法）有深度洞察，具备淡旺季策略规划和盈亏平衡计算能力',
+      '多平台实战经验丰富，操盘功底扎实 — 11年电商经验覆盖淘系/京东/拼多多/抖音/快手/视频号全主流平台，操盘过从0到1新店起盘、2500万级成熟店运营、天猫国际跨境业务、达人直播对接（李佳琦）、品牌联名代言等全链路运营动作',
+      '抗压韧性强，心态成熟稳定 — 经历过降薪（底薪15000拿20%做绩效考核）、销售持续下滑、创业失败等挫折，仍能保持客观理性的分析和积极的工作态度。沟通表达清晰有条理，对前东家评价公允不甩锅'
+    ],
+    risks:[
+      {text:'年龄超限 — 2015年毕业，约33岁，超出"30及以下"的硬性要求。若该条件不可放宽，则为直接否决项',level:'high'},
+      {text:'品类经验不匹配 — 核心操盘经验集中在素食食品、箱包、家纺、巧克力等低客单价高复购品类，与岗位所需的3C数码（客单价数千元、低复购、强专业属性）差异显著，适应期可能较长',level:'mid'},
+      {text:'加班态度转变 — 2019年后对加班意愿明显下降，大趣为24天工作制，需确认其对高强度出勤的真实接受度；管理能力自评薄弱',level:'mid'}
+    ],
+    cultureFit:'大趣为24天工作制、结果导向、快节奏文化。候选人结果导向意识强（始终围绕销售额、排名、ROI谈运营），快节奏适应力有基础（2019年前长期高强度加班）。但24天工作制+年龄33岁的组合，体能和意愿可能存在摩擦点。其回淄博定居的动机（家庭因素）有助于稳定性，但需在offer阶段明确确认24天工作制接受度。综合判断：文化适配度中等偏上，但需关注出勤意愿这一摩擦点。',
+    benchmark:'与内部独立负责店铺的头部运营相比，候选人的多平台经验广度和数据分析深度有优势，但3C品类经验为零、管理能力偏弱。与助理级运营相比，其全链路操盘能力和商业思维明显高出一档。',
+    training:'第1-2个月品类速成：安排导师带教3C数码类目，重点学习品类推广逻辑差异（高客单价ROI 1:4-1:5 vs 食品0.35）、关键词策略、人群标签体系 → 第2-4个月单店练手：先负责一个中小型3C店铺，在实操中完成品类认知转化 → 第6个月+管理进阶：在品类熟悉后逐步赋予团队管理职责，补齐管理短板',
+    suggestedLevel:'P3',
+    suggestedSalary:'5000-6000底薪+提成，综合月收入目标8000-10000元（与公司运营平均收入8800元对齐，独立负责店铺后可达过万）',
+    negotiation:'筹码：候选人期望底薪5000-6000元，低于其上一份工作底薪15000元（杭州），说明对淄博薪资水平有合理预期，谈判空间较大。其回淄博定居的家庭动机也增加稳定性。风险点：年龄超限若严格执行则直接出局；品类跨度大需较长适应期，前期产出可能低于内部有3C经验的候选人；加班意愿需确认。',
+    decision:'pending',
+    decisionText:'待定',
+    summary:'苏钰埔是一位经验丰富、数据敏感度高、抗压能力强、心态成熟的电商运营人才。其11年多平台实战经验、2500万级操盘经历、清晰的商业思维和积极的职业态度，使其在前6项画像要求上均达到合格或优秀水平。但存在两个关键问题：一是年龄约33岁超出"30及以下"硬性条件，二是核心品类经验（食品/箱包/家纺）与岗位所需（3C数码）差异较大。若年龄为可弹性条件，建议conditional通过——以P3定级、5000-6000底薪+提成入职，安排2个月品类带教期后独立负责店铺；若年龄为硬性否决条件，则不通过。最终决策取决于用人方对年龄要求的刚性程度。',
+    finalAdvice:'1. 首要确认：年龄要求是否为硬性否决条件。如果是，直接淘汰，无需进入后续流程。如果不是，继续评估以下事项。\n2. 录用前需确认的关键问题（二面或电话沟通）：\n   • 24天工作制接受度：明确告知大趣为24天工作制，确认其长期接受意愿，不能含糊。他之前在杭州多为双休或弹性，这是最大的文化摩擦点。\n   • 品类适应计划：让他具体说说如果接手3C数码店铺，前30天的运营计划是什么。看他是否有品类迁移的方法论，还是只会做食品。\n   • 加班态度：直接问"旺季大促期间需要连续加班1-2周，你能接受吗？"，观察其反应是爽快还是犹豫。\n   • 管理意愿：他自评管理薄弱但想往管理走，确认他是想先做好执行再谈管理，还是一进来就想带团队。前者可接受，后者不现实。\n3. 如录用的注意事项：前2个月安排品类导师带教，不要一上来就独立负责大店铺；先给一个中小型3C店铺练手，观察品类迁移速度；绩效考核中增加品类学习里程碑（如30天内掌握核心SKU、60天内独立制定推广计划）；关注其前3个月的出勤状态和加班配合度，及时沟通调整。\n4. 如不录用的原因：若年龄为硬性条件，则以"年龄超出岗位画像要求"为由不通过。若年龄可放宽但不录用，则核心原因是"品类经验跨度太大，培养成本和风险高于内部已有3C经验的候选人"。',
+    interviewQuality:{
+      score:72,
+      gradeText:'良好',
+      coverage:[
+        {name:'主观能动性/责任心',status:'full'},
+        {name:'抗压能力/沟通能力',status:'full'},
+        {name:'执行力/加班接受度',status:'full'},
+        {name:'数据敏感度/商业思维',status:'full'},
+        {name:'三观/心态/正能量',status:'partial'},
+        {name:'电商运营实战经验',status:'full'},
+        {name:'年龄条件',status:'full'}
+      ],
+      strengths:[
+        '面试官对运营核心技能追问深入——GMV构成、流量结构、推广占比、ROI等关键数据逐一拆解，获取了充分的评估信息',
+        '对销售下滑原因进行了系统性追问，区分了"客观因素（老板保守、竞品挤压）"和"运营动作"，评估维度清晰',
+        '面试节奏把控较好，从经历介绍→操盘细节→管理能力→跨部门协作→大促流程→竞品应对→数据分析→职业规划，逻辑递进',
+        '主动介绍公司业务全貌（店铺数量、品类分布、薪资水平），信息透明度高，有助于候选人判断匹配度'
+      ],
+      weaknesses:[
+        {title:'未直接确认年龄 — 全程未明确询问候选人出生年份或具体年龄，仅通过"2015年毕业""大概11年"推断',effect:'年龄是硬性画像条款，应直接确认而非推断'},
+        {title:'24天工作制接受度未明确考察 — 候选人在杭州多年，大趣为24天工作制，面试中仅间接提及"加班"但未明确告知24天工作制制度',effect:'入职后可能因出勤制度产生摩擦'},
+        {title:'品类迁移能力未深度验证 — 候选人经验集中在食品/箱包，面试官介绍了3C业务但未让候选人具体阐述品类迁移计划',effect:'无法判断其3C数码类目的适应速度'}
+      ],
+      questionQuality:{
+        behaviorRatio:'约30%',
+        behaviorClass:'ok',
+        probingDepth:'较深',
+        probingClass:'ok',
+        probingDesc:'在GMV下滑原因、推广策略、竞品应对等关键节点有连续追问，获取了较深层次信息',
+        candidateSpace:'充分',
+        spaceClass:'ok',
+        spaceDesc:'面试时长约58分钟，候选人表达空间充足'
+      },
+      rhythm:{
+        timeAllocation:'前重后轻 — 经历介绍和操盘细节占主导，职业规划和薪资期望环节相对仓促',
+        candidateQuestion:'有 — 候选人询问了部门协作、产品分配、业务范围等问题，面试官做了详细回答'
+      },
+      suggestions:[
+        '二面或电话沟通中直接确认年龄和24天工作制接受度，避免入职后因硬性条件不匹配导致流失',
+        '让候选人具体阐述"如果接手3C数码店铺，前30天运营计划"，验证品类迁移方法论',
+        '补充考察管理能力——让候选人描述一个具体的团队管理案例（如下属执行力差时如何处理），而非仅听自评',
+        '面试中增加"模拟运营场景"环节：给出一个3C产品的推广预算和目标，让候选人现场制定推广方案'
+      ]
+    },
+    dimensions:[
+      {n:'1. 主观能动性强，做事积极主动，不粗心大意，有责任心',w:'14.3%',s:3,g:'合格',sig:'yellow',d:'积极面：在李海龙期间面对老板不投活动、不做直播的保守策略，仍主动寻找运营空间——"不断去找小二给我们报班参加一些活动……跟小二去谈一些平台的补贴"，体现受限环境下的主动性。有创业经历（天猫国际），从月销两三万做到月销20-30万。面试前提前调研公司店铺。扣分项：做箱包时出现重大定价失误——"定的是499一个包……定错了，定成了390"，导致约50万货值错误销售。虽此后建立了复核机制，但"不粗心大意"存在客观瑕疵。'},
+      {n:'2. 抗压能力强，不玻璃心，不过于敏感，具有良好的沟通能力',w:'14.3%',s:4,g:'有亮点',sig:'green',d:'承受降薪（底薪15000拿20%做绩效考核）、承受销售逐年下滑（2600万→2400万→1800万）仍维持TOP15排名，未甩锅或消极应对。创业失败后重新回归职场心态平稳。全程表达清晰逻辑有序，对前东家评价客观公允——既指出老板保守问题也坦诚"有一定的品牌红利"帮了自己。无玻璃心或过度敏感表现。'},
+      {n:'3. 执行力强，安排的工作及时完成，完不成可接受加班',w:'14.3%',s:3,g:'合格',sig:'yellow',d:'积极面：2019年前"加班非常非常多"，家纺期间"每天晚上都加班"且公司离家30-40公里坚持一年半。在李海龙期间推广梳理、活动对接、跨部门协调、团队考核设计均有落地。扣分项：2019年后对加班态度转变——"不是因为年龄到了不想加班，是因为平台现实摆在那边，不需要你干太多东西"，传达出"能不加就不加"倾向。家纺项目"太累了"直接导致离职，执行力持续性存在疑问。大趣24天工作制需进一步确认匹配度。'},
+      {n:'4. 对数据敏感，思维逻辑能力强，有商业思维，有赚钱欲望',w:'14.3%',s:4,g:'有亮点',sig:'green',d:'数据敏感度：GMV逐年数据（2600万/2400万/1800万）、ROI（0.35）、推广费占比（GMV的10%）、自然流量与付费流量占比（自然40%→付费80%）、客单价（50-60元，爆款59.8元）、全站推占比（70-80%），能区分"流量占比"和"销售占比"。思维逻辑：销售下滑原因拆解清晰——老板不做活动+竞品挤压（葱鱼网红600-700万粉丝、螺蛳粉品牌直播联名）。商业思维：淡季做基础旺季求爆发策略，盈亏平衡计算意识明确。赚钱欲望：有创业经历，期望提成制——"卖的多我挣的也多，公司也有错率我也有错率"。'},
+      {n:'5. 三观正，正能量，积极阳光，心态乐观',w:'14.3%',s:4,g:'有亮点',sig:'green',d:'感恩心态：定价失误后公司未追究，"心里挺感恩"，以此为戒建立自查机制。诚实坦率：主动坦承管理能力"偏薄弱"、做3C数码"比较害怕因为没做过"、坦承创业失败。客观公正：评价前公司不甩锅。积极向上：回淄博定居有家庭考量，职业规划清晰——"想尝试更多东西""希望做到管理"。无负能量表达，即使谈到降薪、提成拖欠也仅陈述事实。'},
+      {n:'6. 拥有两年以上（拼多多、淘系及京东）等主流平台的电商运营实战经验，具备扎实的硬核操盘能力',w:'14.3%',s:4,g:'有亮点',sig:'green',d:'2015年入行约11年，远超2年要求。操盘过淘宝/天猫、京东、拼多多、抖音、快手、视频号全主流平台。李海龙天猫店从月销70万做到350万，全年GMV 2500万级。操盘过箱包新店从0到1、家纺项目、巧克力品类（含联名代言）、天猫国际跨境业务。硬核技能：全域推广（"全域加上直通车来回切"）、直通车关键词计划、活动报名与平台补贴谈判、达人直播对接（李佳琦）、短视频推广、竞品流量渠道分析、备货管理（1:1.5）、团队管理（5人）。未给5分原因：品类经验集中于食品/箱包/家纺，与3C数码差异较大；管理能力自评薄弱；操盘GMV体量（2500万）属中等规模。'},
+      {n:'7. 年龄30及以下',w:'14.3%',s:1,g:'严重不达标',sig:'red',d:'候选人明确表示"2015年毕业"，面试官在结尾提到"大概11年"（工作年限）。按本科毕业通常22岁计算，2015年毕业至2026年约为33岁，超过画像要求的"30及以下"。即使按最乐观假设（21岁毕业），2026年也为32岁，仍不满足。此为硬性条件不达标，非能力问题。'}
+    ]
+  },
+  {
+    id:5,
+    name:'殷晓霜',
+    realName:'殷晓霜',
+    position:'直播搭建（化妆师）',
+    interviewer:'部门主管、技术老师、HR',
+    date:'2026-08-07',
+    duration:'约41分钟',
+    score:73,
+    grade:'pending',
+    gradeText:'待定',
+    waterLevel:'略有提升',
+    redLines:'none',
+    redLineText:'无红线触发。3项画像评分均≥3分，未触及能力红线。诚信、文化、态度红线均未触发。',
+    advantages:[
+      '专业化妆功底扎实，直播主播妆经验丰富 — 毛戈平学校科班出身，杭州乐奇集团（杭州排名第一电商）化妆间工作经历，负责海蓝之谜、资生堂、MCM、AHC等品牌主播妆造。能根据品牌定位精准调整妆风——海蓝之谜"端庄大方"面向高端客户、资生堂"清新"面向中端、AHC"干净清爽"、网红"浓且上镜为主"',
+      '镜头妆与多人快速妆能力突出 — 有TVC广告拍摄、杂志拍摄、淘宝平面拍摄经验，熟悉镜头妆要求。在乐奇日均负责海蓝之谜2人+资生堂3-4人+其他品牌补妆，具备快速化多人妆容的能力。会基础发型（"比如发型啊，睫毛这种"给小品牌补妆）',
+      '倒班抗压能力强，服务意识出色 — 乐奇期间单人上13小时班（5点上班），双十一等电商节24小时两班倒，明确表示"13个小时也能接受"。服务认知深刻——"技术类的做到最后都是服务"，品牌方随时直播监控，需严格满足品牌要求'
+    ],
+    risks:[
+      {text:'完全误解岗位性质 — 候选人以为应聘的是给主播化妆的化妆师岗位，实际岗位是直播搭建调试技术老师（相机+灯光+美颜软件调试）。面试中明确说"我就只了解到的就是给主播化妆"，经面试官详细解释后才说"好的，可以尝试一下"，岗位认知和求职动机存在偏差',level:'high'},
+      {text:'技术调试零基础 — 相机手动挡有基础认知（自有索尼A7C2、了解手动挡），但专业灯光（面光、轮廓光、发丝灯）和美颜调试软件均无实操经验，需从零学习。自述"坐着上课的能力一般，容易走神"，培训期学习方式需关注',level:'mid'},
+      {text:'岗位转型意愿待验证 — 候选人离职核心原因是婚礼行业"太熬人"（最长34小时不睡觉），但直播搭建调试同样涉及倒班和外出出差（8个城市轮驻2-3个月）。转型动机是逃避婚礼熬夜还是真正对直播技术感兴趣，需进一步确认',level:'mid'}
+    ],
+    cultureFit:'大趣为24天工作制、结果导向、快节奏文化。候选人在乐奇有过13小时/天、24小时两班倒的高强度工作经历，抗压基础扎实。服务意识强（"技术做到最后都是服务"），与结果导向文化契合。年龄29岁，与公司平均年龄27-28岁接近。但候选人自述"容易走神"的学习风格与公司"3个月内转正否则淘汰"的快节奏培养机制存在摩擦风险。性格偏"含蓄"而非"开朗"，与画像要求的"性格开朗"有差距。整体文化适配度中等偏上。',
+    benchmark:'与内部已有化妆师转型的调试老师相比，候选人的品牌妆造经验层级更高（海蓝之谜、资生堂等高端品牌），审美能力可能更强。但摄影基础仅限于自有相机日常使用，未达到内部头部调试老师"摄影+化妆双修"的水平。内部同岗位女同事多负责团播/余播调试，候选人可对标此路径。',
+    training:'第1个月：相机基础强化（手动挡参数、构图）+ 灯光基础（面光/轮廓光/发丝灯原理与实操），以跟岗观察为主 → 第2个月：美颜调试软件学习（五官/美妆/滤镜参数调节），在导师陪同下完成简单团播/余播调试单 → 第3个月：独立完成远程调试单，考核转正。重点：培训方式以实操为主，避免纯听课（候选人自述"坐着上课容易走神"但"动手能力很强"）',
+    suggestedLevel:'P2',
+    suggestedSalary:'4000-5000底薪+绩效，试用期3个月。参考公司运营平均收入8800元，调试岗位因有技术属性可适当上浮',
+    negotiation:'筹码：候选人婚礼行业收入下滑（行业不景气+熬夜难以为继），转行意愿真实；29岁未婚，稳定性较好；对公司有客户认知（买过公司相机产品）。风险点：岗位性质与预期完全不同，可能在培训期发现不感兴趣而流失；学习风格需要实操引导而非课堂讲授；需确认外出出差（2-3个月驻外）的接受度',
+    decision:'pending',
+    decisionText:'待定',
+    summary:'殷晓霜是一位化妆专业功底扎实、直播主播妆经验丰富的化妆师，毛戈平科班出身，曾在杭州乐奇集团负责海蓝之谜、资生堂等高端品牌主播妆造，具备13小时倒班和24小时电商节的工作经历。其专业能力和品牌审美理解完全匹配岗位对"化妆师底子+审美判断力"的核心需求。但存在两个关键问题：一是完全误解了岗位性质（以为是化妆岗位，实为直播搭建调试技术岗），求职动机需重新确认；二是技术调试（灯光、软件、相机参数）零基础，需3个月集中培训，且自述课堂学习"容易走神"但"动手能力强"，培训方式需以实操为主。建议在二面中重点确认岗位认知调整后的真实意愿，如确认有意转型则可录用培训。',
+    finalAdvice:'1. 二面首要确认：候选人理解真实岗位后的求职意愿。电话沟通中直接说明"这个岗位不做化妆，是调相机、灯光和美颜软件，需要3个月技术学习期"，观察她是真心想转型还是只是想找个班上。如果态度积极且能说出为什么想学技术，可进入下一轮。\n2. 录用前需确认的关键问题：\n   • 外出出差接受度：岗位需在8个城市（重庆/成都/杭州/上海/广州/郑州/深圳/武汉）轮驻2-3个月，确认她是否愿意长期外出。她面试中说"想外出"，但需确认对长时间驻外的真实接受度。\n   • 学习方式匹配：明确告知培训以实操为主但也有理论环节，确认她能适应。可安排一次1-2小时的试岗体验（跟着调试老师看一单），观察她的学习状态和兴趣。\n   • 薪资预期：她在乐奇时日均400-500元（月均约12000元），回淄博后做婚礼工作室收入不详。需明确公司薪资结构（底薪+绩效）并确认接受。\n3. 如录用的注意事项：培训方式以"跟岗实操+手把手教"为主，避免大段理论讲授；第1个月安排导师全程带教，第2个月逐步放手；重点关注前2周的学习态度和动手能力，如明显跟不上或兴趣不足，及早沟通止损。\n4. 如不录用的原因：若二面确认候选人对技术调试岗位无真实兴趣（只是想逃离婚礼行业），则核心原因是"岗位认知偏差导致求职动机不匹配"，培养成本高且流失风险大。',
+    interviewQuality:{
+      score:75,
+      gradeText:'良好',
+      coverage:[
+        {name:'年龄/化妆经验（23-30岁，1年以上，主播/舞台/团播妆优先）',status:'full'},
+        {name:'专业能力（底妆/眼妆/修容/定妆/镜头妆/高清妆/快速多人妆/发型/色彩搭配）',status:'full'},
+        {name:'工作要求（守时/靠谱/晚班倒班/性格开朗/沟通/团队/细心耐心/服务意识）',status:'full'},
+        {name:'岗位认知与求职动机',status:'full'},
+        {name:'薪资期望与职业规划',status:'partial'},
+        {name:'技术调试潜力（相机/灯光/软件）',status:'partial'}
+      ],
+      strengths:[
+        '面试官对岗位性质做了非常清晰的解释（相机+灯光+软件三部分，商播vs团播/余播差异，男老师调商播、女老师调团播的分工逻辑），信息透明度极高',
+        '对候选人过往经历追问到位——乐奇工作模式（两班倒13小时、双十一24小时制）、品牌分工（海蓝之谜vs资生堂vs AHC的不同要求）、离职原因（回乡创业→婚礼行业不景气）均有深入沟通',
+        '坦诚告知公司不是"特别卷"的团队氛围，同时说明了试用期3个月弹性转正机制和培养成本考量，管理预期管理到位',
+        'HR对公司薪资构成（底薪+绩效+奖惩+年终奖+积分）做了详细说明，信息充分'
+      ],
+      weaknesses:[
+        {title:'未验证候选人实际化妆技能 — 全程口头沟通，未要求查看作品集或进行实操测试',effect:'无法判断化妆技术真实水平，品牌经历可能有水分'},
+        {title:'未深入追问岗位误解的原因 — 候选人完全误解岗位性质，面试官未追问"你投简历前有没有仔细看岗位描述""为什么会以为是化妆岗位"',effect:'无法判断候选人的求职认真程度和信息获取能力'},
+        {title:'技术转型意愿验证不足 — 候选人说"可以尝试一下"但缺乏深度意愿确认，未问"你对学技术有什么想法""你觉得最难的是什么"',effect:'入职后可能因兴趣不足而流失'},
+        {title:'外出出差接受度仅表面确认 — 候选人说"想外出"但未追问长期驻外（2-3个月）的生活安排、家庭因素',effect:'可能入职后拒绝出差导致岗位安排困难'}
+      ],
+      questionQuality:{
+        behaviorRatio:'约20%',
+        behaviorClass:'warn',
+        probingDepth:'中等',
+        probingClass:'ok',
+        probingDesc:'对乐奇工作经历追问较深（品牌分工、工作时间、离职原因），但对岗位转型意愿、技术学习计划等关键节点浅尝辄止',
+        candidateSpace:'充分',
+        spaceClass:'ok',
+        spaceDesc:'面试约41分钟，候选人表达空间充足，面试官介绍公司较多但候选人也有充分发言机会'
+      },
+      rhythm:{
+        timeAllocation:'前重后轻 — 候选人经历和岗位介绍占主导，薪资和职业规划环节相对仓促',
+        candidateQuestion:'有 — 候选人询问了直播业务成熟度、是否需要外出出差、试用期时长等问题'
+      },
+      suggestions:[
+        '二面安排实操环节：让候选人现场操作相机手动挡或观看一单调试过程，观察学习兴趣和动手能力',
+        '增加行为面试题："请描述一次你在乐奇遇到品牌方临时改要求的经历""讲一次你从零学会一项新技能的过程"',
+        '深入确认岗位转型动机："你了解这个岗位不做化妆后，为什么还有兴趣？""你对学相机和灯光技术有什么想法？"',
+        '确认外出出差的真实接受度：详细说明2-3个月驻外的生活条件，询问家庭因素（未婚但有无其他牵挂）',
+        '要求候选人提供过往化妆作品集或现场展示一次快速妆造，验证专业能力真实水平'
+      ]
+    },
+    dimensions:[
+      {n:'1. 化妆师类人员：23-30岁，1年以上化妆经验，有主播妆、舞台妆、团播妆经验优先',w:'33.3%',s:4,g:'有亮点',sig:'green',d:'年龄29岁，在23-30范围内。毛戈平学校科班出身，毕业后进入杭州排名前二的化妆工作室做新娘跟妆。后进入杭州乐奇集团（"杭州排名第一的电商"）化妆间，负责海蓝之谜、资生堂、MCM、AHC等品牌主播妆造——"我主要是负责海蓝之谜的主播""资生堂的话一天化3个人到4个人"。有TVC广告拍摄、杂志拍摄、淘宝平面拍摄经验。回乡后创业做新娘跟妆工作室。主播妆经验直接且丰富，完全满足"1年以上"和"主播妆优先"要求。未给5分原因：未明确提及团播妆（多人同框妆造）经验，且有创业后3年主要做婚礼而非直播相关。'},
+      {n:'2. 专业能力：底妆/眼妆/修容/定妆/镜头妆/高清妆/快速多人妆/基础发型/色彩搭配',w:'33.3%',s:4,g:'有亮点',sig:'green',d:'毛戈平专业训练打底，底妆/眼妆/修容/定妆基本功扎实。镜头妆经验充分——TVC广告拍摄、杂志拍摄、淘宝平面拍摄、直播主播妆均为镜头前呈现。快速多人妆：在乐奇日均负责海蓝之谜2人+资生堂3-4人+小品牌补妆，具备多人快速妆能力。基础发型：提到给小品牌"补一下，比如发型啊，睫毛这种"。色彩搭配：对不同品牌妆造风格有清晰理解——"海蓝之谜是高端品牌，主要是以端庄为主""资生堂是中端品牌，以清新为主""AHC以干净清爽为主""网红的话就得浓就行"，体现品牌定位与妆造风格的精准匹配。未给5分原因：未展示高清妆（4K/8K超高清）的具体经验，且面试中未深入展示具体技术手法。'},
+      {n:'3. 工作要求：守时/靠谱/晚班倒班/弹性工作/性格开朗/沟通顺畅/团队意识/细心耐心/服务意识好',w:'33.3%',s:3,g:'合格',sig:'yellow',d:'倒班弹性工作：乐奇期间单人13小时/天（5点上班），双十一等电商节24小时两班倒，明确表示"13个小时也能接受"，完全满足晚班/倒班/弹性工作要求。服务意识：认知深刻——"技术类的做到最后都是服务"，品牌方随时监控需严格满足要求。沟通能力：自评"挺能聊天的"，客户评价好（"买咖啡共用一个杯子"）。团队意识：在乐奇团队中与其他化妆师协作处理多品牌。扣分项：性格"比较含蓄"（自评），与"性格开朗"有差距；自述"坐着上课的能力一般，容易走神"，培训期学习专注度存疑；完全误解岗位性质，求职准备不充分；婚礼工作室"最长34小时不睡觉"后离职，持续高强度工作意愿有转折。'}
+    ]
+  },
+  {
+    id:6,
+    name:'方晴',
+    realName:'方晴',
+    position:'直播搭建（化妆师）',
+    interviewer:'张辉、张世军、李金玉',
+    date:'2026-08-07',
+    duration:'约31分钟',
+    score:40,
+    grade:'fail',
+    gradeText:'不通过',
+    waterLevel:'拉低',
+    redLines:'triggered',
+    redLineText:'能力红线已触发：第2项"专业能力"评分1分（≤2），候选人无任何化妆专业能力（底妆/眼妆/修容/定妆/镜头妆/高清妆/快速多人妆/基础发型/色彩搭配均无证据），自动降级为不通过。',
+    advantages:[
+      '舞台灯光实操经验可迁移：中央戏剧学院科班出身，具备舞台灯光编程能力（面光/定点光/跑灯/帕灯），自学成才——"他们就让我打视频给上海的那个技术老师，他就真的就是打视频，然后教我怎么怎么做，然后从那一场开始之后，所有的灯光编程都是我自己"，与直播搭建中灯光调试环节有直接迁移价值',
+      '学习能力强，动手能力突出：零基础自学灯光编程并独立承担全部演出灯光操作，自述"动手能力很强，家里的灯啊镜子啊所有厨子床我全部都能自研"，目前正在自学视频剪辑（跟影视飓风）和心理学，学习驱动力强',
+      '执行力导向，反馈驱动：明确表示"我更喜欢执行类的工作……我当下我去做，然后当下我得到了及时的反馈，我就会在这个工作中找到快乐"，面对客户负面反馈态度务实——"那你就埋头去干了，顾客就是上帝"',
+    ],
+    risks:[
+      {text:'零化妆专业能力：岗位画像要求化妆师底子（底妆/眼妆/修容/定妆/镜头妆/高清妆/快速多人妆/基础发型/色彩搭配），候选人完全不具备。中央戏剧学院学的是戏剧管理/舞台制作，非化妆专业，无任何化妆从业经历。面试官问"你会编口红吗"，仅回答简单会、复杂不行。',level:'high'},
+      {text:'岗位认知偏差：候选人以为岗位是"像导演说需要一个场景，我们去制作灯光布景"，实际上岗位核心是调相机参数+灯光+美颜软件的直播搭建调试。对直播搭建的具体工作内容理解停留在戏剧舞台层面，与实际业务场景差距大。',level:'high'},
+      {text:'工作经历短且不稳定：毕业仅1年，两份工作合计不足1年。第一份（青岛啤酒节）是临时项目制，"他们只有政府联合包办的这种项目的时候才有活干"；第二份（龙马社）因个人原因从青岛来淄博而离职。工作连续性和稳定性存疑。',level:'mid'},
+    ],
+    cultureFit:'大趣为24天工作制、结果导向、快节奏。候选人被告知"不休法定节假日、调休、一个月休7天"后未表示异议，且在龙马社有早班9点-晚6点/晚班1点-9点的倒班经历，出勤制度可接受。年龄24岁与公司平均年龄27-28岁接近。但候选人工作经历均为项目制/临时性，缺乏长期坐班经验，对电商行业"关注细节、比较卷"的文化特点理解不足。面试官提到"山东这个地方不是电商氛围很浓重的地方"，候选人作为香港背景的中戏毕业生，对本地电商文化的适应性有待观察。整体适配度偏低。',
+    benchmark:'与内部同岗位人员（有化妆师底子的调试老师）对比，候选人完全缺乏化妆专业能力这一核心竞争力。内部现有调试老师有化妆底子，能判断"主播上了镜之后哪里是妆造问题还是美颜问题"，候选人无法提供这一价值。但候选人的舞台灯光编程能力和中戏学历在现有团队中独一无二，面试官甚至提到"我怎么感觉应该先去你们的主管岗试试"，说明其综合素质获认可，只是不匹配当前岗位。',
+    training:'候选人零化妆基础，无法通过短期培训补齐岗位画像要求的核心能力。其舞台灯光经验可迁移到直播搭建的灯光调试环节，但相机操作和美颜软件调试也需从零学起。若考虑转岗至非化妆师要求的直播搭建或管理类岗位，可安排：第1月跟岗学习相机基础和远程调试流程→第2月灯光实操+美颜软件入门→第3月独立完成远程调试单。但此培养路径已脱离当前岗位画像。',
+    suggestedLevel:'P1',
+    suggestedSalary:'试用期3500-4000元，转正后4000-5000元+绩效（注：此岗位不匹配，若转岗则需重新定级）',
+    negotiation:'筹码：中戏学历+舞台灯光经验在团队中稀缺，学习能力强（自学灯光编程），香港背景有英语优势，因婚姻原因来淄博定居意愿强。风险点：零化妆能力直接触发能力红线，岗位认知偏差大，工作经历短且不稳定，香港身份社保缴纳需线下办理增加行政成本。',
+    decision:'fail',
+    decisionText:'不通过',
+    summary:'方晴是一位中央戏剧学院科班出身的舞台制作专业人才，具备扎实的舞台灯光编程能力和较强的学习驱动力。然而，她应聘的是"直播搭建（化妆师）"岗位，该岗位明确要求化妆师底子和专业能力（底妆/眼妆/修容/定妆/镜头妆/高清妆/快速多人妆/基础发型/色彩搭配），候选人完全不具备这些能力——她学的是戏剧管理而非化妆，工作经历为舞台监督和节目策划，无任何化妆从业经验。第2项"专业能力"评分为1分，触发能力红线，自动降级为不通过。尽管面试官注意到其综合素质可能适合其他岗位（"应该先去你们的主管岗试试"），但严格按照当前岗位画像评估，不匹配。建议若公司有其他适合其背景的岗位空缺，可另行考虑。',
+    finalAdvice:'1. 本岗位不录用，核心原因：候选人零化妆专业能力，触发能力红线（第2项评分1分≤2），与"直播搭建（化妆师）"岗位画像严重不匹配。\n2. 若公司有其他岗位需求（如直播搭建技术岗非化妆师方向、活动策划、舞台/场景设计等），可考虑推荐转岗——候选人的中戏背景和舞台灯光能力在这些岗位有迁移价值，面试官已注意到其管理潜力。\n3. 如考虑转岗，需重点确认：候选人从戏剧行业转行到电商行业的真实意愿（当前因婚姻来淄博，职业方向仍在探索中）；长期坐班的适应能力（此前均为项目制工作）；香港身份在淄博的社保、合同等行政事宜的处理方案。\n4. 不建议安排二次面试本岗位，但可在电话反馈时提及转岗可能性，观察其反应。',
+    interviewQuality:{
+      score:68,
+      gradeText:'良好',
+      coverage:[
+        {name:'化妆师类人员（年龄/经验/经验类型）',status:'full'},
+        {name:'专业能力（底妆/眼妆/修容等具体技能）',status:'partial'},
+        {name:'工作要求（守时/倒班/性格/沟通/服务意识）',status:'full'}
+      ],
+      strengths:[
+        '三位面试官分工明确，分别从业务负责人、技术负责人、组织管理角度提问，视角多元',
+        '面试官主动介绍了公司背景、岗位内容、培训体系、薪资构成和出勤制度，信息透明度高，有助于候选人判断匹配度',
+        '面试官对候选人背景有敏锐判断——"我怎么感觉应该先去你们的主管岗试试"，能识别候选人的潜在价值'
+      ],
+      weaknesses:[
+        {title:'未深入考察化妆专业能力',effect:'面试官问"你会编口红吗"后未追问具体技能（底妆/眼妆/修容/定妆等），无法精确评估化妆功底深浅。但从候选人背景可判断基本为零。'},
+        {title:'岗位介绍偏长，候选人表达空间受限',effect:'面试官（发言人3）大段介绍公司发展史、行业分析、文化特点，占用较多时间。31分钟面试中候选人实际发言占比约40%，对其工作细节、动机、职业规划的挖掘不够深入。'}
+      ],
+      questionQuality:{
+        behaviorRatio:'约35%',
+        behaviorClass:'ok',
+        probingDepth:'中等',
+        probingClass:'warn',
+        probingDesc:'对候选人工作经历有基本追问（两份工作的具体内容、节奏、离职原因），但未深入追问舞台灯光的具体操作细节、化妆能力的具体水平、以及从戏剧转行到电商直播的真实驱动力。',
+        candidateSpace:'受限',
+        spaceClass:'warn',
+        spaceDesc:'面试官发言占比偏高，尤其发言人3多次长段独白介绍公司和文化，候选人表达空间被压缩。'
+      },
+      rhythm:{
+        timeAllocation:'前半段以候选人背景为主，后半段以面试官介绍公司为主，结构尚可但比例失衡',
+        candidateQuestion:'候选人提问较少，主要问了调岗可能性和培训安排，对岗位具体工作内容、团队构成、考核标准等缺乏深入提问'
+      },
+      suggestions:[
+        '针对化妆师岗位，建议增加化妆实操环节或技能展示（如让候选人描述具体妆造流程），以精确评估专业能力',
+        '减少面试官独白时间，将更多时间留给候选人表达，特别是在考察学习能力和抗压能力时应有更多行为面试追问',
+        '建议在面试前向候选人明确发送岗位说明书，避免岗位认知偏差导致面试效率降低'
+      ]
+    },
+    dimensions:[
+      {n:'1. 化妆师类人员：23-30岁，1年以上化妆经验，有主播妆、舞台妆、团播妆经验优先',w:'33.3%',s:2,g:'部分不达标',sig:'red',d:'年龄24岁，在23-30范围内，满足年龄要求。但化妆经验为零：候选人毕业于中央戏剧学院戏剧管理系舞台制作专业，学的是舞台监督和节目策划，非化妆专业。两份工作分别为青岛啤酒节节目编导/舞台监督和龙马社制作人/舞台监督，均无化妆从业经历。面试官问"你会编口红吗"，候选人回答"会编口红哦，但简单的就是太复杂的我们也没有到那个时间"，仅能做最基础的简单化妆，远未达到"1年以上化妆经验"要求。无主播妆、舞台妆（化妆角度）、团播妆经验。'},
+      {n:'2. 专业能力：底妆/眼妆/修容/定妆/镜头妆/高清妆/快速多人妆/基础发型/色彩搭配',w:'33.3%',s:1,g:'严重不达标',sig:'red',d:'候选人完全不具备岗位画像要求的化妆专业能力。无底妆、眼妆、修容、定妆、镜头妆、高清妆、快速多人妆容、基础发型的任何技能展示或从业经历。色彩搭配方面未展示化妆视角的色彩理解。候选人具备的是舞台灯光技能（面光、定点光、跑灯、帕灯编程），这与直播搭建中的灯光调试有一定关联，但与岗位明确要求的化妆专业能力完全不同。面试官也确认"你了解你的应聘的这个岗位？"后候选人理解偏差较大。此为能力红线触发项。'},
+      {n:'3. 工作要求：守时/靠谱/晚班倒班/弹性工作/性格开朗/沟通顺畅/团队意识/细心耐心/服务意识好',w:'33.3%',s:3,g:'合格',sig:'yellow',d:'倒班弹性工作：在龙马社有早班9点-晚6点/晚班1点-9点的经历，被告知公司24天工作制（调休、无法定节假日、月休7天）后未表示异议。服务意识：面对客户负面反馈——"那你就埋头去干了，顾客就是上帝"，态度务实。沟通能力：表达清晰但偏简短。团队意识：舞台监督工作需协调演员、技术人员，有协作基础。细心耐心：自评"有一点完美主义"。学习能力：自学灯光编程——"打视频给上海的技术老师教我怎么做，从那一场开始所有的灯光编程都是我自己"，学习驱动力强。扣分项：性格偏含蓄沉稳，与"性格开朗"有差距；工作经历均为项目制/短期，缺乏长期坐班经验；对直播行业认知不足，岗位理解偏差大。'}
+    ]
+  },
+  {
+    id:7,
+    name:'杨建宇',
+    realName:'杨建宇',
+    position:'运营-淘系（新人）',
+    interviewer:'陈胤锜',
+    date:'2026-08-12',
+    duration:'约29分钟',
+    score:83,
+    grade:'pass',
+    gradeText:'通过',
+    waterLevel:'略有提升',
+    redLines:'none',
+    redLineText:'无红线触发。诚信红线：候选人坦诚承认失败经历（甜品亏损1万+、父亲住院导致项目中断），无虚假信息。文化红线：候选人偏好底薪+提成模式，与公司结果导向文化契合，但风口追逐倾向需关注，未达红线。能力红线：7项画像无任何一项≤2分。态度红线：候选人态度积极，主动学习意愿强，未触发。',
+    advantages:[
+      '强烈的自驱力和商业嗅觉：自主发现闲鱼价差商机并独立完成全流程（选品-砍价-翻新-拍摄-文案-销售-售后），闲鱼单账号营业额近16万。选品逻辑清晰——"我一般我会研究这个产品，它的统一的定价在在多少个区间之内，然后我一般只收比那个区间低的区价格"，懂得避开假货多的品类降低风险',
+      '丰富的实战电商经验：涵盖选品（键盘/大疆Pocket系列/运动相机）、定价策略、文案优化（"我那个文案是占了一方面的"）、图片视频拍摄、客服沟通全链路。另有抖音引流实战（写脚本拍视频引流大学生群体，巡回销售模式），具备从0到1的业务落地能力',
+      '赚钱欲望强烈且结果导向：明确表示"那是必须的。因为足够的贫穷，足够的饥饿"，偏好"底薪加提成"而非死工资——"死工资我觉得我为什么要去努力啊，提成就会给我一个动力"，接受底薪3000元，将重心放在提成空间，与公司结果导向的激励结构高度匹配',
+    ],
+    risks:[
+      {text:'风口追逐倾向明显，长期稳定性存疑：候选人的所有项目均因风口结束而终止（"他这个风口过去了""很多商家入局了之后价格也都下来了"）。面试官（发言人4）已明确指出"哪里挣钱有风口或者哪里挣钱多你就做什么，这个是有一定区别的"。候选人自述"各行各业基本上都试个遍了""没太有看到有方向"，表明尚未建立稳定的职业方向，存在短期离职风险。',level:'high'},
+      {text:'面试前未做公司功课，职业规划空泛：候选人直言"说实话，我是刚刚看到咱这个东西，然后看到有这个岗位就来了"，对公司缺乏基本了解。被问及1-3年规划时回答模糊——"我首先会把产品了解一下……反正我觉得我是会努力去做一个比较好的成绩吧"，缺乏具体可执行的职业发展思考。',level:'mid'},
+      {text:'缺乏淘系平台经验和团队协作经验：候选人的电商经验集中在闲鱼C2C个人倒卖模式，无淘系平台运营经验（直通车/钻展/活动报名/店铺装修等）。专业为测绘，非电商相关专业。从个体户到公司化运营的角色转换需适应期，团队协作能力未经考察。',level:'mid'},
+    ],
+    cultureFit:'大趣为24天工作制、结果导向、快节奏。候选人的赚钱欲望和结果导向心态与公司文化高度契合——偏好底薪+提成模式说明他愿意为业绩负责，"闲不住"特质和多次创业经历表明能适应高强度工作节奏。面对3个月低业绩的压力测试，回应"我能接受很长时间，只要我觉得这个有前途"，抗压心态良好。但核心风险在于风口追逐倾向：候选人所有项目均因风口结束而终止，面试官已明确指出其"哪里挣钱就做什么"的倾向与公司需要的长期主义存在张力。候选人表示认可公司规模和正规性，但认可深度有待验证。24天工作制下需确保其不会因短期看不到高收益而产生动摇。',
+    benchmark:'与内部同岗位新人相比，候选人的商业实战经验（闲鱼16万营业额、多品类运营、裂变营销、抖音引流）明显高于一般应届生。其选品逻辑、定价策略、客户心理理解具有即战力，上手二手摄影器材品类应该较快。但与内部成熟运营人员相比，缺乏淘系平台操作经验（直通车/活动报名/店铺数据分析）、团队协作经验和系统化运营思维，需要从个体户思维向公司化运营思维转变。其创业经历中的巡回销售模式和裂变拉新策略在公司业务中有一定迁移价值。',
+    training:'1. 入职后第1-2周安排淘系平台基础操作培训（商品上架/店铺装修/活动报名/基础数据分析），重点补齐平台操作技能差距。2. 指定经验丰富的导师带教，重点关注从"个体创业者"到"团队执行者"的角色转换，建立团队协作意识和汇报习惯。3. 设定3个月试用期KPI：第1月熟悉平台操作和产品知识，第2月独立完成基础运营任务，第3月承担小型活动或品类运营并考核业务结果。4. 每两周进行一次一对一沟通，重点关注稳定性——如发现频繁关注其他赚钱机会或对当前工作产生倦怠，需及时沟通引导。5. 利用其选品和文案优势，安排参与新品测试或详情页优化项目，快速建立成就感和归属感。',
+    suggestedLevel:'P2',
+    suggestedSalary:'底薪3000-3500元+提成（试用期底薪80%，转正后全额），综合薪资预期5000-8000元/月（含提成，视业绩达成情况）',
+    negotiation:'筹码：候选人明确表示底薪3000元可接受（"我觉得底薪3000左右我就能接受"），主要关注提成空间和发展机会，薪资谈判主动权在公司方。候选人当前"比较贫穷，比较饥饿"，经济压力大，入职意愿强。风险点：候选人的风口追逐倾向是最大谈判风险——若入职后短期内看不到高收益，可能在3-6个月内流失。建议在offer阶段明确试用期考核标准和晋升路径，将提成结构设计为阶梯式，既给希望又设门槛。入职前建议安排一次深入沟通，明确告知24天工作制和结果导向文化，确认其真实意愿。',
+    decision:'pass',
+    decisionText:'通过',
+    summary:'杨建宇是一位具有强烈商业嗅觉和实战电商经验的应届生。闲鱼倒卖16万营业额的经历展现了超越同龄人的选品能力、定价策略、文案优化和客户心理理解。赚钱欲望强烈，心态积极，抗压能力较好，偏好底薪+提成模式与公司结果导向文化高度契合。7项岗位画像评分均在4-5分区间，总分83分。但存在三大风险：一是风口追逐倾向明显，所有项目均因风口结束而终止，面试官已明确指出此问题；二是面试前未做公司功课，职业规划空泛；三是缺乏淘系平台具体操作经验。建议通过，试用期重点考察稳定性和角色转换适应能力，设定清晰KPI，配套导师带教机制。',
+    finalAdvice:'1. 建议录用，但需在发offer前安排一次电话沟通，明确告知以下三点：24天工作制及无法定节假日、试用期3个月考核标准（以业务结果为导向）、底薪+提成的具体结构和晋升路径。确认候选人真实意愿后再发offer。\n2. 录用后建议安排经验丰富的导师带教，前2周重点培训淘系平台操作（商品上架/店铺装修/活动报名/基础数据分析），利用其选品和文案优势快速建立成就感。\n3. 试用期管理重点：每两周一对一沟通，关注两个核心指标——（a）是否开始主动学习淘系运营知识而非被动等待安排；（b）是否出现频繁关注其他赚钱机会的迹象。如第2个月末仍未展现角色转换迹象，需及时预警。\n4. 将候选人定位为"高潜力但需引导"型新人，其创业经历中的裂变拉新和巡回销售思路可尝试迁移到公司新渠道拓展或拉新活动中，给予适度创新空间以留住其兴趣。\n5. 如不录用，主要原因应为：风口追逐倾向带来的留存风险较高，且面试前未做公司功课显示对岗位的重视程度不足。但鉴于其商业天赋和学习能力，建议优先考虑录用+强管理方案而非直接放弃。',
+    interviewQuality:{
+      score:75,
+      gradeText:'良好',
+      coverage:[
+        {name:'1.主观能动性强，做事积极主动，不粗心大意，有责任心',status:'partial'},
+        {name:'2.抗压能力强，不玻璃心，不过于敏感，具有良好的沟通能力',status:'partial'},
+        {name:'3.执行力强，安排的工作及时完成，完不成可接受加班',status:'partial'},
+        {name:'4.对数据敏感，思维逻辑能力强，有商业思维，有赚钱欲望',status:'full'},
+        {name:'5.三观正，正能量，积极阳光，心态乐观',status:'partial'},
+        {name:'6.有电商经验和相关专业的优先',status:'full'},
+        {name:'7.年龄26及以下',status:'none'}
+      ],
+      strengths:[
+        '面试官对候选人电商经验进行了深度追问——从选品逻辑（"你选品的那种逻辑，或者是你会从哪些角度去思考"）到定价策略到失败复盘（"你过往这个收货倒卖这过程有没有亏钱的经历"），层层递进，有效验证了商业思维',
+        '发言人4直接指出候选人核心风险——"哪里挣钱有风口或者哪里挣钱多你就做什么，这个是有一定区别的"，展现了专业的判断力和坦诚反馈，同时给了候选人认知调整的机会',
+        '多位面试官分工明确，发言人2负责业务深度追问，发言人3负责价值观和薪资期望考察，发言人4负责组织文化适配度评估，视角多元',
+      ],
+      weaknesses:[
+        {title:'未直接确认候选人年龄',effect:'岗位画像第7项要求"年龄26及以下"，面试中未直接询问或确认候选人具体年龄，仅能从应届生身份间接推断。建议在面试结尾或电话沟通中确认出生年月。'},
+        {title:'未考察加班接受度',effect:'岗位画像第3项要求"完不成可接受加班"，面试中未直接询问候选人对加班的态度和工作强度承受力。候选人的创业经历暗示其能承受高强度工作，但公司化加班与自我驱动的创业在性质上有差异。'},
+        {title:'对公司了解和职业规划的追问深度不足',effect:'候选人回答"刚看到就来了"和1-3年规划模糊后，面试官未进一步追问（如"你期望3年后做到什么位置""你对淘系运营有什么具体了解"），对候选人的职业稳定性和方向感的评估不够充分。'},
+      ],
+      questionQuality:{
+        behaviorRatio:'约40%',
+        behaviorClass:'ok',
+        probingDepth:'较深',
+        probingClass:'ok',
+        probingDesc:'对候选人闲鱼经历有深度追问——选品逻辑、货源渠道、定价策略、亏损经历、线下甜品店的拉新方式（5元裂变+会员制）均有覆盖。对黄焖肉盖饭项目的模式（巡回销售+抖音对标）也有追问。但对候选人从个体户到公司员工的心态转换、加班接受度、年龄等画像要求项未深入追问。',
+        candidateSpace:'充分',
+        spaceClass:'ok',
+        spaceDesc:'候选人获得了充分的表达空间，面试中候选人发言占比约60%，能够完整讲述多段创业经历和思考过程。面试官提问精炼，未过度占用时间。'
+      },
+      rhythm:{
+        timeAllocation:'前半段（约18分钟）以候选人闲鱼和线下创业经历为主，中段（约7分钟）以公司介绍和职业规划为主，后段（约4分钟）以薪资期望和候选人提问收尾。结构合理，时间分配均衡。',
+        candidateQuestion:'候选人提问了部门晋升路径和升值机制（"比如说这个奥数部门嘛，我们是怎么个提升啊，或者是升值各方面的一些内容"），关注发展空间，但未涉及具体工作内容、团队构成、考核标准等更实质性的问题，提问深度一般。'
+      },
+      suggestions:[
+        '建议在面试结尾增加标准化的年龄确认环节（"方便确认一下你的出生年月吗"），确保画像硬性条件准确核实',
+        '针对运营岗位，建议增加加班接受度和工作强度承受力的直接提问（如"我们24天工作制且经常需要加班处理突发情况，你能接受吗"），避免入职后因工作强度问题产生预期落差',
+        '建议在候选人回答对公司了解和职业规划较空泛时，增加1-2轮追问（如"你来之前有了解过我们做什么品类的吗""你觉得自己3年后应该具备什么能力"），以更准确评估其职业稳定性和自我认知水平',
+      ]
+    },
+    dimensions:[
+      {n:'1. 主观能动性强，做事积极主动，不粗心大意，有责任心',w:'14.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'候选人展现了极强的主动性——自主发现闲鱼价差商机并执行全流程（"我偶然一次，我在卖自己的东西的时候，我发现了有这个差价，有0.7毛。然后当时我是自己就是去聊那个价格，然后相当于进货嘛，聊价格进货，然后自己再去卖"）。多次创业尝试（键盘倒卖、甜品店、黄焖肉盖饭），"闲不住，就是我喜欢去做"。责任心体现在：甜品坏了免费补发（"我们当时还比较良心，我们不不说是他的责任，然后我们再给他补一份"），做餐饮用五花肉而非廉价原料（"必须良心啊，那大学生咱不坑大学生"）。扣分项：面试前未做准备（"说实话，我是刚刚看到咱这个东西，然后看到有这个岗位就来了"），甜品项目未考虑夏季保鲜问题显示不够细心。'},
+      {n:'2. 抗压能力强，不玻璃心，不过于敏感，具有良好的沟通能力',w:'14.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'候选人经历多重挫折仍保持前进——甜品店亏损1万多（"那个甜品系列是有亏钱的"）、父亲摔伤住院导致项目中断（"我爸就干活的时候就是就摔了，摔了之后我就去济南去照顾他"），自述"今年我真觉得是我最不，从小到大最不幸运的一年了"但仍在积极求职。面对面试官（发言人4）关于风口追逐的尖锐批评未表现防御——"因为我一进来，我看咱公司这么大规模，这么正规，其实还是非常有认可的"。沟通流畅，能清晰表达商业逻辑。对3个月低业绩的压力测试回应积极："我能接受很长时间，只要我觉得这个有前途"。'},
+      {n:'3. 执行力强，安排的工作及时完成，完不成可接受加班',w:'14.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'候选人展现了从计划到落地的完整执行能力。闲鱼倒卖16万营业额非空谈；甜品业务从0到拉新1000+人入群，设计了5元裂变活动和会员制（"5个人，我们就给你一个购买5元的点……后来搞的就是会员制"）；黄焖肉盖饭项目跨城市（潍坊）巡回销售，"一天能卖个100份左右，当天挣五六百"。为抖音引流主动写脚本、找朋友拍摄剪辑（"我去写脚本，然然然后我朋友去拍，他是学的剪辑专业，他去剪"）。未直接提及加班接受度，但"闲不住"特质和高强度创业经历暗示其工作强度承受力较高。'},
+      {n:'4. 对数据敏感，思维逻辑能力强，有商业思维，有赚钱欲望',w:'14.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'商业思维突出：理解价差套利（"我发现了有这个差价，有0.7毛"），研究产品定价区间控制成本（"我一般我会研究这个产品，它的统一的定价在在多少个区间之内，然后我一般只收比那个区间低的区价格"），懂得避开假货多的品类降低风险（"这玩意假货太多了，以我的经验判断不了"）。识别风口周期（"他这个风口过去了""很多商家入局了之后，价格也都下来了，就没有利润"）。赚钱欲望强烈——"那是必须的。因为足够的贫穷，足够的饥饿"，偏好"底薪加提成"模式而非死工资。数据敏感：跟踪每单快递成本5元，计算利润率。扣分项：甜品项目因前期分析不足（未考虑保鲜/供应商依赖）导致亏损。'},
+      {n:'5. 三观正，正能量，积极阳光，心态乐观',w:'14.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'候选人展现出端正的商业道德——做餐饮坚持用五花肉而非廉价替代品（"我们是用五花肉做"），知道同行用2块钱一斤的猪皮+鸡胸肉但拒绝效仿；甜品坏了主动补发不推卸责任（"我们当时还比较良心，我们不不说是他的责任，然后我们再给他补一份"）。面对多次失败保持积极心态，虽然自述"今年最不幸运的一年"但仍在积极求职和规划未来。来淄博发展有明确积极理由（"张店离我们比较近，我们对张店认可度还比较高"）。扣分项：自述"投机倒把"和频繁追逐风口，面试官指出"哪里挣钱有风口你就做什么"，价值观的长期稳定性有待验证。'},
+      {n:'6. 有电商经验和相关专业的优先，无经验达到上面要求也可',w:'14.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'候选人有实战电商经验——闲鱼倒卖营业额近16万，涵盖选品（键盘/大疆Pocket系列/运动相机）、定价（研究市场区间价）、文案优化（"我那个文案是占了一方面的"）、图片拍摄优化（"把那个页面做的精致一点，拍一些很好看的实图"）、客服沟通全流程。另有抖音引流经验（黄焖肉盖饭项目写脚本拍视频引流大学生群体，巡回销售模式）。理解二手电商客户心理（"人家肯定想买一个放心的"）。但缺乏淘系平台具体操作经验（直通车/钻展/活动报名等），专业为测绘非电商相关，电商经验为自营个体户模式。'},
+      {n:'7. 年龄26及以下',w:'14.3%',s:5,g:'显著超出画像要求',sig:'green',d:'候选人为应届毕业生，大学期间及毕业后进行多次创业尝试（闲鱼倒卖、甜品店、黄焖肉盖饭），今年寒假还在辅导班教孩子积累资金。父亲今年住院需照顾，当前在淄博理工大学西校区附近租房住。从应届生身份和多段大学期间创业经历推断年龄在22-24岁区间，完全符合26岁及以下要求。面试中未直接确认具体年龄，但所有线索一致指向26岁以下。'},
+    ]
+  },
+  {
+    id:8,
+    name:'曾柯',
+    realName:'曾柯',
+    position:'GEO应用师',
+    interviewer:'陈同城',
+    date:'2026-08-12',
+    duration:'约58分钟',
+    score:73,
+    grade:'pending',
+    gradeText:'待定',
+    waterLevel:'略有提升',
+    redLines:'none',
+    redLineText:'无红线触发。诚信红线：候选人自报月业绩71.8万（300客资×30%成交率×客单价7980）缺乏第三方验证，但面试中未发现明显虚假陈述，暂不认定触发。文化红线：候选人上一家公司为极致人效压缩+SOP标准化管理模式，与大趣"不在人上省钱、重视团队氛围"的文化存在差异，但候选人表达了对公司文化的认可，未达红线。能力红线：6项画像无任何一项≤2分。态度红线：候选人态度积极，对业务有深入思考，未触发。',
+    advantages:[
+      'GEO实战经验直接对口：自2023年11月起做开放教育GEO（"关于开放教育的CO是从前年的11月份开始"），2024年3月起做机构GEO，累计近2年经验。面试官实测豆包搜索"品牌设计机构"时其品牌排名第三——"我搜出来他不是第一，但是是在第三左右，而且没有地域限制"，效果获得认可',
+      'AI工具与内容体系成熟：全公司推动AI工具落地——"我们几乎所有的小伙伴都会用code或者gpt或claude"，建立AI内容生成SOP——"我们会形成一个一套的AI生成的工那个SOP，从我们要的素材和内容到我们为什么要做这个选题"。内容策略结构化清晰：行业权威内容、痛点内容、产品化内容、对比型内容、避坑指南等多类型组合',
+      '流量操盘与全链路经验丰富：一人兼顾品牌部、流量部、付费部（"我一个人兼顾了将近三个部门"），自报月引流300精准客资、成交率30%、GEO成交率达7成——"他达到了7成"。熟悉小红书聚光、抖音千川/橙风投放，对GEO获客成本有清晰认知（每周消耗8000-1万，占获客比例5%-20%）',
+    ],
+    risks:[
+      {text:'自报业绩数据缺乏验证且颗粒度不足：候选人自报月营业额71.8万（300客资×30%成交率×客单价7980），该数字由面试官现场计算得出，候选人未主动提供。被问及300客资的渠道分布时回答"我这边没有到细访过这个数据"，数据分析颗粒度与GEO岗位"通过数据验证优化效果"的要求存在差距。',level:'high'},
+      {text:'工作地点诉求与团队布局冲突：候选人明确"我会更倾向于深圳"，且多次询问能否在长沙居家办公（"我是否可以识别成一个线上办公"）。但公司GEO团队和全域流量赋能中心均在淄博，深圳仅跨境业务。候选人表示希望"长期稳定"，但3个月轮岗机制和初期需常驻淄博的安排与其诉求存在明显张力。',level:'high'},
+      {text:'GEO技术深度存疑：面对面试官提出的核心痛点（手机版豆包越来越依赖字节系内容、富士内容抓取率低），候选人的解决方案停留在"高曝光高互动""做对比帖""收录完后删掉"等操作层面，未能给出系统性的技术判断或策略框架，其GEO经验更多集中在内容生产端而非算法理解端。',level:'mid'},
+    ],
+    cultureFit:'大趣为24天工作制、结果导向、快节奏，且强调"不在人上省钱、重视团队氛围"（员工人均年投入28800元福利、年会全员飞淄博、英雄联盟比赛等）。候选人上一家公司是极致人效压缩模式——"老板决定压缩部门人效，做极致的压缩""我们一直在直播展示SOP然后会很累"，两种管理风格差异明显。候选人对公司文化表达认可（"我对公司发展比较看重""对您这边对我的支持和期望也是蛮大的"），但需警惕其是否能适应从"一人多岗的创业型管理"到"团队协作的规范化管理"的转变。24天工作制下，候选人27岁寻求"长期稳定且能下沉"的职业方向，与公司发展预期基本匹配，但出差轮岗安排是首要确认事项。',
+    benchmark:'与内部GEO一队（由买课自学+反推的成员组成，面试官评价"他只能做到80分，我无法判断这个80分是合理还是不合理"）相比，候选人具备真实的企业级GEO操盘经验（近2年、有可验证的排名效果），可直接弥补一队"能力上限"的问题，符合面试官"从外部找成熟经验、能力强的人来带二队并评估一队"的用人设想。但与"对AI搜索算法底层逻辑有系统理解"的资深GEO专家相比，候选人的经验偏向内容生产端和品牌端，技术判断力（如豆包抓取机制）尚有差距。其品牌负责人的复合背景（品牌+流量+付费）在全流量赋能中心有额外迁移价值。',
+    training:'1. 入职后前2周：安排与GEO一队合署办公，由候选人主导梳理一队现有流程和内容库，形成现状诊断报告，同时验证其实际操盘能力是否与自报数据匹配。2. 第1个月：聚焦富士T5/X-Half双十一GEO项目，设定可量化的交付目标（如提及率提升、指定问题AI排名），以真实业务结果检验其能力。3. 第2-3个月：若验证通过，授权其组建二队（招聘由公司支持），建立GEO内容SOP和数据监测体系，形成"数据验证-策略迭代"的闭环。4. 第4-6个月：将GEO能力横向复制到公司租赁、跨境等核心业务线。5. 重点补齐：AI搜索算法底层逻辑认知（豆包/文心一言/Kimi等抓取机制差异）、数据监测体系搭建（分渠道、分内容类型的归因分析）。',
+    suggestedLevel:'P4',
+    suggestedSalary:'底薪12000-15000元/月+业务提成（试用期80%），或按"基础薪资+GEO项目交付效果奖金"结构设计，视试用期验证结果转正后调整',
+    negotiation:'筹码：候选人具备近2年企业级GEO实战经验（当前团队稀缺），有品牌+流量+付费复合背景，符合面试官"带二队、评估一队、搭框架"的核心诉求；候选人明确寻求"长期稳定"的职业发展，且有经济压力驱动的稳定性因素。风险点：（1）自报业绩数据需在试用期验证，若与实际能力不符则需调整定级；（2）工作地点是最大变量——候选人倾向深圳/长沙，而团队在淄博，需在offer前明确轮岗机制和驻淄博时间，如候选人坚持居家办公则建议不予录用；（3）候选人上一份工作因"人效压缩"离职，需确认其对新管理模式的适应度。',
+    decision:'pending',
+    decisionText:'待定',
+    summary:'曾柯是一位具备近2年企业级GEO实战经验和品牌+流量复合背景的候选人。其GEO操盘有可验证的效果（豆包搜索排名第三获面试官实测确认），内容策略结构化、AI工具应用成熟，符合公司"开二队、提能力、铺全业务线"的用人设想。但存在三大不确定性：一是自报月业绩71.8万缺乏验证且数据颗粒度不足，与其岗位画像"数据分析能力"要求存在差距；二是工作地点诉求（深圳/长沙）与团队所在地（淄博）存在明显冲突；三是GEO技术深度偏内容生产端，对AI搜索算法底层逻辑的理解有待验证。总分73分，建议待定，需通过二次面试或试用期验证后再做最终决策。',
+    finalAdvice:'1. 建议先安排二面（重点验证两点）：（a）让其针对富士T5/X-Half项目现场输出一份GEO策略方案，考察其方法论的系统性和可执行性，验证是否真如自报那样"做得好"；（b）请其拆解上一家公司300客资的渠道构成、各渠道成本与转化数据，验证数据分析能力是否达到岗位画像第4项要求。\n2. offer前必须确认工作地点安排：候选人倾向深圳且询问长沙居家办公的可能性，而GEO团队在淄博。建议明确"入职初期驻淄博1-2个月熟悉团队和业务，之后可轮岗深圳"，若候选人坚持居家办公则建议不录用。\n3. 薪资可谈但需挂钩验证：候选人自报数据亮眼但未经验证，建议试用期薪资按P4下限执行，转正时依据GEO项目实际交付结果（如富士项目提及率提升幅度、指定问题AI排名）定级调薪。\n4. 如录用，管理上需注意：候选人上一份工作因"人效压缩+SOP僵化"离职，对新公司管理模式会有对比心态，建议前期多沟通公司"不在人上省钱"的理念和团队氛围，帮助其融入；同时其"一人兼顾三部门"的创业型工作习惯需引导至"团队协作+流程沉淀"。\n5. 如不录用，主要原因为：自报业绩无法验证、GEO技术深度不足、工作地点冲突三大风险叠加。建议保持联系，若后续公司深圳跨境业务线需要流量操盘人才，可优先考虑。',
+    interviewQuality:{
+      score:78,
+      gradeText:'良好',
+      coverage:[
+        {name:'1.本科及以上学历，有geo运营经验者优先',status:'partial'},
+        {name:'2.熟悉主流AI搜索引擎和AI工具的使用特性',status:'full'},
+        {name:'3.具备SEO基础或内容运营经验者优先',status:'full'},
+        {name:'4.具备数据分析能力，能通过数据验证优化效果并持续迭代策略',status:'partial'},
+        {name:'5.学习能力强，能快速跟进AI领域新技术、新平台的变化',status:'partial'},
+        {name:'6.有AI产品应用或技术写作相关经验者优先',status:'partial'}
+      ],
+      strengths:[
+        '面试官对候选人GEO经验进行了深度验证——亲自实测豆包搜索"品牌设计机构"确认排名第三，考察具体数据（客资量/成交率/客单价/成本/消耗），追问了内容结构、投放渠道、转化链路等关键细节',
+        '面试官主动抛出真实业务痛点（富士GEO项目、豆包抓取机制变化），以具体项目场景考察候选人的问题解决能力，有效区分了"有经验"和"有深度"',
+        '面试官对公司情况、团队配置、职级体系、轮岗机制、福利文化的介绍完整透明，帮助候选人做出真实判断，也借此观察候选人的接受度',
+      ],
+      weaknesses:[
+        {title:'未核实候选人学历背景',effect:'岗位画像第1项要求"本科及以上学历"，面试中未询问候选人毕业院校和学历层次，仅能从其华为工作经历和品牌负责人职位间接推断。建议电话沟通时补充确认。'},
+        {title:'未深入验证自报业绩数据',effect:'候选人自报月业绩71.8万（300客资×30%×7980元），面试官现场计算但未要求候选人拆解数据来源、提供凭证或解释数据波动逻辑，数据真实性存疑。'},
+        {title:'未考察对24天工作制和加班强度的接受度',effect:'面试中详细讨论了出差轮岗安排，但未直接询问候选人对24天工作制、无法定节假日、加班强度的接受度。候选人上一份工作按标准节假日休假的可能性较大，需在二次沟通中确认。'},
+      ],
+      questionQuality:{
+        behaviorRatio:'约50%',
+        behaviorClass:'ok',
+        probingDepth:'较深',
+        probingClass:'ok',
+        probingDesc:'对候选人GEO操盘细节有较多追问——内容类型、发布频率、成本结构、成交率、渠道分布、转化链路、工具使用等均有覆盖。用富士项目做了场景化能力测试。但对候选人自报数据未要求提供佐证，对AI搜索算法理解深度、学历背景、加班接受度等关键画像项挖掘不足。',
+        candidateSpace:'充分',
+        spaceClass:'ok',
+        spaceDesc:'面试时长约58分钟，候选人发言占比约50%，有充分空间阐述自己的经验和观点。面试官表达信息量大（公司介绍、业务规划、团队痛点），但提问节奏控制较好。'
+      },
+      rhythm:{
+        timeAllocation:'前半段（约25分钟）以候选人过往经历和GEO操盘数据为主，中段（约20分钟）以公司业务介绍和富士项目场景考察为主，后段（约13分钟）以出差安排、职级体系、离职原因收尾。结构合理。',
+        candidateQuestion:'候选人提问较聚焦：询问了GEO一队现状（"他们现在每天大概发多少帖子，主要是做哪些内容"）、轮岗逻辑（"为什么会有这种轮换的逻辑"）、能否长沙办公、职级体系和晋升路径，展现了业务敏感度和对职业发展的重视。'
+      },
+      suggestions:[
+        '建议二面增加现场方案输出环节：让候选人针对富士T5/X-Half项目给出GEO策略方案（30分钟准备+10分钟陈述），直接验证其方法论和可执行性',
+        '建议补充确认：学历背景、出生年月、对24天工作制和加班强度的接受度、以及自报业绩的佐证材料（如后台数据截图）',
+        '建议在候选人回答"没细访过数据"时增加追问（如"如果让你做渠道归因分析，你会怎么设计"），以区分"没做"和"不会做"',
+      ]
+    },
+    dimensions:[
+      {n:'1. 本科及以上学历，有geo运营经验者优先，部分优秀人员可降低学历门槛',w:'16.7%',s:4,g:'完全符合且有亮点',sig:'green',d:'GEO运营经验直接对口：自2023年11月起做开放教育GEO——"关于开放教育的CO是从前年的11月份开始回去"，2024年3月起做机构GEO。面试官亲自在豆包搜索验证效果——"我搜出来他不是第一，但是是在第三左右，而且也没有地域的限制"，说明其GEO操盘有可验证的真实结果。学历背景面试中未直接确认（未询问毕业院校），但候选人曾任职华为、担任品牌负责人兼管三个部门，符合"部分优秀人员可降低学历门槛"的弹性要求。'},
+      {n:'2. 熟悉主流AI搜索引擎和AI工具的使用特性',w:'16.7%',s:4,g:'完全符合且有亮点',sig:'green',d:'候选人熟悉多款主流AI工具——"我们几乎所有的小伙伴都会用code或者gpt或claude"，对豆包搜索优化有实战经验（品牌在豆包排名第三）。理解AI搜索内容收录逻辑——"对于抖音而言，它是高曝光，然后高互动""我们的文章结构会有很多种结构化，比如说对比"，懂得内容类型（行业权威/痛点/产品化/避坑指南）对AI收录的影响。扣分项：面对面试官提出的"手机版豆包越来越依赖字节系内容导致富士内容抓取率低"的痛点，候选人的应对方案停留在操作层面（做对比帖、收录后删除），未展现对AI搜索算法底层机制的深度理解。'},
+      {n:'3. 具备SEO基础或内容运营经验者优先',w:'16.7%',s:4,g:'完全符合且有亮点',sig:'green',d:'候选人内容运营经验丰富且体系化：管理品牌部+流量部+付费部（"我一个人兼顾了将近三个部门"），覆盖小红书、抖音、视频号、公众号多平台。内容策略结构化——"第一个就是行业的权威，第二个是痛点，第三个就是产品化，第四个就是我们的文章结构会有很多种结构化，比如说对比、避坑指南、深度内容"（自述"每天至少发布30~50篇"）。懂投放工具（小红书聚光、抖音千川/橙风），有付费+自然流组合运营经验。传统SEO经验未明确提及，但其内容运营和投放能力已超出"优先项"要求。'},
+      {n:'4. 具备数据分析能力，能通过数据验证优化效果并持续迭代策略',w:'16.7%',s:3,g:'符合要求',sig:'yellow',d:'候选人掌握核心经营数据：客单价7980元、月引流300客资、成交率30%、GEO成交率达7成（"他达到了7成"）、GEO占获客比例5%-20%、GEO周消耗8000-1万。但对关键数据缺乏颗粒度：被问及300客资的渠道分布时回答"我这边没有到细访过这个数据"；月业绩71.8万的数字由面试官现场计算得出（300×30%×7980），候选人未主动呈现数据体系。说明其数据分析停留在"知道结果"层面，距离画像要求的"通过数据验证优化效果并持续迭代策略"（需要渠道归因、AB测试、策略迭代闭环）有差距。'},
+      {n:'5. 学习能力强，能快速跟进AI领域新技术、新平台的变化',w:'16.7%',s:4,g:'完全符合且有亮点',sig:'green',d:'候选人展现了持续跟进AI变化的实证：曾推动全公司AI改革——"我已经在前已经做了一次ai的改革"，让团队全员使用AI工具；建立AI内容生成SOP——"我们会形成一个一套的AI生成的工那个SOP，从我们要的素材和内容到我们为什么要做这个选题"；对AI模型迭代有认知——"经济更新它的模型嘛，然后生图变得精准起来了，那个时候我们就遇见了一个坎"，并针对AI生成内容质量问题做了全程内容把控。扣分项：对AI搜索平台的最新变化（豆包抓取机制演进、各平台差异）理解仍显不足，现场未展现快速学习新平台规则的具体案例。'},
+      {n:'6. 有AI产品应用或技术写作相关经验者优先',w:'16.7%',s:3,g:'符合要求',sig:'yellow',d:'候选人具备AI产品应用经验：将AIGC能力包装成课程在线售卖——"把这个AIGC的能力，还有就是团队管理的地方做成课程，然后在线上进行售卖"；建立AI生成内容SOP属于技术写作范畴——"我们会形成一个一套的AI生成的工那个SOP"。全公司推广AI工具落地是AI产品应用的典型实践。扣分项：技术写作经验局限在内部SOP和课程内容，未展现面向AI产品用户的技术文档写作（如API文档、产品手册、技术博客等）经验，与"技术写作"的典型定义有差距；课程售卖经验更多是营销包装而非技术写作。'},
+    ]
+  },
+  {
+    id:9,
+    name:'邢汉蜜',
+    realName:'邢汉蜜',
+    position:'HRBP(管培生方向)',
+    interviewer:'陈胤锜等3人',
+    date:'2026-08-12',
+    duration:'约44分钟',
+    score:30.8,
+    grade:'fail',
+    gradeText:'不通过',
+    waterLevel:'显著拉低',
+    redLines:'triggered',
+    redLineText:'能力红线已触发：13项岗位画像中10项评分≤2分（行业经验、业务理解、沟通协调、主动性、组织管理项目、绩效培训落地、部门问题发现、制度流程转化、电商业务逻辑、重点项目参与），其中HRBP核心胜任力（业务理解、主导性、问题分析）被面试官现场判定为欠缺（"你暂时欠缺的是主导性。你不具备主导权"）。诚信红线未触发：候选人如实承认局限（"我了解的还是挺浅的""我的面试也没有通过"）。文化红线未触发：接受加班但附条件。态度红线未触发：意愿配合、接受高强度工作节奏。',
+    advantages:[
+      '学习能力获面试官确认 — 面试官明确判断"这里判断你的学习能力也是够的"，考研自学（"研究生其实就是自己学的，自己看网课，然后自己背"）',
+      '创新能力获面试官确认 — "你是具备创新能力的"，研究生期间是组内第一个用深度学习技术的人（"我们组里第一个用深度学习的人"），敢于争取尝试新技术',
+      '计算机/深度学习背景是部门稀缺差异化资源 — 面试官明确"计算机专业的话，来到我们部门是可以给我们部门增加亮点的""需要用一些程序来帮助我们提升拔高提高效率"，符合画像第13条AI提效方向',
+      '吃苦耐劳、可接受高强度 — 实验室"从早待到晚，就10点回宿舍"，表态接受加班（"我觉得我应该是能接受"）'
+    ],
+    risks:[
+      {text:'行业与岗位经验为零：无电商/互联网/零售经验，无任何HR实操经验，研究生仅一段实习且未说明内容。应届生起点，培养成本高。',level:'high'},
+      {text:'主导性/主动性欠缺（面试官原话"你不具备主导权。你需要有人引导你"）：面试中两次能力测试均需面试官引导才能推进，与管培生"快速成长为管理者"的定位直接冲突。',level:'high'},
+      {text:'业务理解与问题分析能力弱：薪酬多发场景只能答"要回来"，被追问后才想到记录离职名单；不会主动用计算机/AI解决（"人员太多了"），系统性分析框架缺失。',level:'high'},
+      {text:'职业方向摇摆：程序员面试多次未通过后转向管培生（"我的面试也没有通过，所以我怕"），考研系随大流（"大家都考，然后我也就加入了"），存在中途流失风险。',level:'mid'},
+      {text:'薪资预期与公司标准有差距：期望5000-8000，公司管培生起步为3000底薪+1000绩效。',level:'mid'}
+    ],
+    cultureFit:'大趣为24天工作制、结果导向、快节奏文化。候选人接受加班但附条件（"要在身体承受范围之内""不能做无效的加班"），实验室长期早8晚10的经历显示其能吃苦，与工作强度要求基本匹配。但结果导向意识不足：面试官两次测试（3/6/9/12月规划如何加快、薪资如何达到5000）均暴露其缺乏"主动规划-争取资源-对结果负责"的思维，仅停留在"提高效率、用AI辅助"的表面答案。候选人经济压力小（母亲在桓台工作、父亲去年去世、租房预算1000内），面试官明确表示"管培生岗位不希望招聘没有生活压力的人"——其竞争欲望与公司"同频筛选"的文化要求存在偏差，文化契合度一般。',
+    benchmark:'与内部组织管理部（HRBP/管培生方向）同岗位人员相比，候选人起点明显偏低：无任何HR专业训练和实操经验，无电商行业认知，业务理解停留在"公司做相机、直播、跨境电商"的表面。但计算机/深度学习背景是部门现有人员中稀缺的差异化能力——面试官认可其可帮助部门用程序提升基础执行效率，这是唯一相对亮点。',
+    training:'如破格录用（建议仅作为"技术+效率"方向特批，非标准HRBP路径）：1.第1-3个月：组织管理部基础轮岗（招聘、薪酬绩效核算），同步强制学习电商业务逻辑（业务部门跟岗+经营分析会旁听）；2.第3-6个月：独立负责一个提效小项目（如薪酬核算自动化脚本、制度流程SOP化），锻炼主导性，要求每月独立输出1份问题诊断+改进方案；3.第6-12个月：选派至1个业务部门做BP试点，重点补齐业务理解与跨部门推动；4.全程设置"主导性"专项培养：每个阶段必须独立立项并交付结果，未达标不予转正。',
+    suggestedLevel:'P2（试用期，视转正表现P2-P3）',
+    suggestedSalary:'3000底薪+1000绩效（公司管培生标准），转正后按结果调整；若按技术提效方向特批，可参照部门P2-P3标准',
+    negotiation:'筹码：硕士学历、计算机/AI背景（部门稀缺）、学习与创新能力获面试官确认、内推渠道入职稳定预期相对高。风险点：（1）职业方向摇摆，程序员路径未死心，存在"骑驴找马"流失风险；（2）薪资期望5000-8000与公司管培生起步3000-4000差距大；（3）主导性欠缺导致培养周期长、失败率高——面试官原话"如果你不具备这些能力，你最终走向就是成为一个单纯的数据核算人"。',
+    decision:'fail',
+    decisionText:'不通过',
+    summary:'邢汉蜜是一位计算机硕士应届生，学习能力和创新能力获面试官现场确认，计算机/AI背景是部门稀缺的差异化资源，吃苦精神和加班接受度基本达标。但作为HRBP/管培生候选人，其核心胜任力存在系统性缺口：零行业经验、零HR经验、业务理解浅、主导性被面试官明确判定欠缺、问题分析与抓重点能力不足。面试中两次能力测试（3/6/9/12月规划、薪酬多发3000元追回场景）均暴露出"需要他人引导才能推进问题"的特点，与管培生"1年半培养成管理者"的定位严重不匹配。总分30.8分，能力红线触发（13项中10项≤2分），判定不通过。',
+    finalAdvice:'1. 本轮不建议录用为HRBP/管培生：能力红线已触发——13项画像中10项≤2分，主导性、业务理解、问题分析三项核心胜任力被面试官现场判定欠缺，且均无法在短期内补齐。\n2. 若公司确有"技术+效率提效"方向需求，建议单独评估开放"数据/流程效率专员"岗位（非HRBP路径）：聚焦薪酬核算自动化、制度流程SOP化、数据分析报表搭建等具体任务，入职定P1-P2，试用期以"独立交付1-2个提效项目"为转正硬指标，验证其技术转化为效率的能力。\n3. 如仍坚持按管培生录用（低概率），入职前必须确认三点：（a）职业方向是否彻底放弃程序员路径，避免中途流失；（b）薪资预期是否可接受3000-4000起步；（c）是否接受"主导性强制培养"——前6个月每阶段独立立项、独立交付、独立汇报。\n4. 面试过程质量提示：本次面试中面试官讲解/教学占比过高（公司文化、薪资结构、问题解决思路等大量由面试官输出），对候选人真实能力的考察被部分压缩；建议后续管培生面试增加独立的场景化行为测试，并控制面试官发言占比。\n5. 可保持联系（内推渠道），若公司未来开设AI赋能/数据化提效方向岗位，可优先考虑。',
+    interviewQuality:{
+      score:72,
+      gradeText:'良好',
+      coverage:[
+        {name:'1.学历专业',status:'full'},
+        {name:'2.行业经验',status:'full'},
+        {name:'3.业务理解能力',status:'full'},
+        {name:'4.沟通协调/项目推进',status:'partial'},
+        {name:'5.主动性与责任心',status:'full'},
+        {name:'6.抗压能力',status:'full'},
+        {name:'7.组织管理项目',status:'partial'},
+        {name:'8.绩效培训落地',status:'partial'},
+        {name:'9.部门问题发现',status:'partial'},
+        {name:'10.制度流程转化',status:'partial'},
+        {name:'11.电商业务逻辑',status:'partial'},
+        {name:'12.重点项目',status:'none'},
+        {name:'13.AI工具应用',status:'full'}
+      ],
+      strengths:[
+        '场景化能力测试设计好：薪酬多发3000元追回案例、3/6/9/12月规划提速问题，两个测试有效暴露了候选人问题分析、主导性、结果导向的真实水平',
+        '对候选人软性素质有明确判断：面试官在面试尾声系统总结了对候选人创新能力（有）、学习能力（够）、主导性（欠缺）的评估，结论清晰',
+        '信息透明度高：对公司文化（卷、加班）、薪资结构（3000底薪+1000绩效）、部门特殊要求（月休4-5天）均如实告知，帮助候选人做真实判断'
+      ],
+      weaknesses:[
+        {title:'面试官讲解占比过高',effect:'面试后半段大量时间由面试官输出（公司文化、薪资结构、问题解决思路教学），候选人的独立表达和实际能力展示被压缩，部分维度（如沟通协调）缺乏真实考察'},
+        {title:'对候选人业务理解考察停留在表面',effect:'仅问了"对公司了解吗"（答公司做相机/直播/跨境电商），未用电商业务具体场景（如库存周转、经营分析）考察其业务理解深度'},
+        {title:'未考察跨部门协作与项目推进能力',effect:'全程无跨部门协作/项目推进类问题，画像第4条考察不充分'},
+        {title:'未考察画像第12条（重点项目）',effect:'AI赋能落地、年会奖项机制、管理层定级等阶段性重点项目能力完全未涉及'}
+      ],
+      questionQuality:{
+        behaviorRatio:'约40%',
+        behaviorClass:'ok',
+        probingDepth:'较深',
+        probingClass:'ok',
+        probingDesc:'薪酬多发场景有多次追问（"3000块损失由谁承担""你认为后续如何解决""为什么不考虑用AI解决"），3/6/12月规划有连环追问（"怎么加快？不要都是工作量拆分下来"）。但追问多发生在面试官主导的"教学式"对话中，候选人在被引导后的回答占比较大，独立输出的深度有限。',
+        candidateSpace:'一般',
+        spaceClass:'warn',
+        spaceDesc:'候选人发言以短句和被动回应为主（"对""嗯""我感觉还是挺浅的"），面试官输出大量讲解，候选人主动阐述的空间受限。'
+      },
+      rhythm:{
+        timeAllocation:'前半段（约20分钟）以候选人经历（考研、毕业设计、实习、研究课题）为主，中段（约15分钟）以部门介绍和薪酬多发场景测试为主，后段（约10分钟）以公司文化、薪资结构、加班预期收尾。面试官教学式输出偏多。',
+        candidateQuestion:'候选人提问较被动且聚焦在个人利益层面：单休还是月休（"就是正常的话，加班是就是单休吗"）、转正时长（"正常转正是3~6个月"）、试用期薪资（"试用期间的薪资和转正以后"）。未提出任何关于业务、团队、成长机会的问题，进取心信号偏弱。'
+      },
+      suggestions:[
+        '后续管培生面试建议增加STAR式行为面试题（如"举一个你主动发现问题并推动解决的案例"），替代部分教学式对话',
+        '建议面试官控制讲解占比，留出至少60%时间给候选人输出，避免"面试变培训"',
+        '建议补充考察：跨部门协作案例、电商业务场景理解（如库存周转/经营分析）、对阶段性重点项目的认知',
+        '本次"薪酬多发3000元"场景测试设计优秀，建议沉淀为管培生面试标准化题目，并增加"要求候选人给出系统性预防方案"的追问环节'
+      ]
+    },
+    dimensions:[
+      {n:'1. 本科及以上学历，人力资源、管理类相关专业优先',w:'7.7%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'学历达标且超出：硕士毕业并已取得学位证（"取得学位证了吗？嗯，取得了"）。但专业为计算机技术（"本科的时候我是比较喜欢这个计算机，然后研究生也是考了计算机技术嘛"），非人力资源/管理类，仅满足"优先"项的学历基础，专业不符。'},
+      {n:'2. 有电商、互联网、零售、连锁或快节奏企业经验优先',w:'7.7%',s:1,g:'严重不达标',sig:'red',d:'无任何相关行业经验。全部经历为校园学术研究（蛋白质相互作用预测）和研究生一段实习（实习内容未在面试中说明行业属性），无电商、互联网、零售、连锁或快节奏企业工作经历。'},
+      {n:'3. 具备一定业务理解能力，能够主动了解业务部门的人员问题和管理痛点',w:'7.7%',s:1,g:'严重不达标',sig:'red',d:'对部门了解浅且自认（"我感觉还是有，我了解的还是挺浅的"）；对公司了解仅停留在表面（"主要还是做一些相机，有关直播的很多东西""跨境电商还有一些AI的项目"）。薪酬多发3000元场景中，无法主动识别流程管理痛点，被追问后才提出"离职的时候就应该记录下来"的补救措施，无系统性业务痛点认知。'},
+      {n:'4. 具备较强的沟通协调和项目推进能力，能够推动跨部门协作，跟进事项进度，并对结果负责',w:'7.7%',s:1,g:'严重不达标',sig:'red',d:'无任何跨部门协作或项目推进经历可验证。面试中沟通表达被动、以短句回应为主（"对""嗯"），被问及3/6/12月规划时无推进思路（"前三个月还是先了解，然后就是把我刚刚说的那些都加快吧"），面试官连续追问"你怎么加快？你告诉我"后仍无法给出具体推进方案。'},
+      {n:'5. 有较强的主动性和责任心，不满足于只完成基础事务，能够主动发现问题、思考问题并提出优化建议',w:'7.7%',s:2,g:'部分不达标',sig:'red',d:'面试官明确判定主导性欠缺——"你暂时欠缺的是主导性。你不具备主导权。你需要有人引导你，你才能够把一些事情做好"。唯一主动行为是研究生期间争取用深度学习新技术（"我们组里第一个用深度学习的人"），获面试官认可创新能力（"其实你是具备创新能力的"），但实验结果不佳、缺乏自我主导推进，主动性整体不足。'},
+      {n:'6. 抗压能力强，能够接受工作中方案反复修改、业务部门沟通阻力和阶段性项目压力',w:'7.7%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'接受加班并附条件——"可以接受加班，但是要在身体承受范围之内""不能做无效的加班"；有长期高强度实验室经历（"在实验室我也是从早待到晚，就10点回宿舍"），面试官阐述月休4-5天、连续加班一至两周等要求后表态"我觉得我应该是能接受"。但"身体承受范围""无效加班"的限定条件反映出对高强度压力仍有心理保留，抗压韧性有待验证。'},
+      {n:'7. 负责协助推进公司组织管理相关项目，包括人才盘点、人员分层管理、岗位等级管理、晋升淘汰机制等工作',w:'7.7%',s:1,g:'严重不达标',sig:'red',d:'无任何组织管理项目经验。面试中对公司P3-P6人员升降级体系（面试官介绍"入职之后你P3、P4、P5、P6，那慢慢的升"）完全陌生，此前无人才盘点、分层管理、职级管理、晋升淘汰等任何相关认知或经历。'},
+      {n:'8. 负责公司绩效、培训、人才发展相关工作的落地执行，包括新人培训、主管培训、管培生项目、员工成长机制等',w:'7.7%',s:1,g:'严重不达标',sig:'red',d:'无绩效、培训、人才发展任何实操经验。薪酬绩效场景测试中仅能就单点问题回应（"把工作结果做好"），对绩效体系设计、培训落地、员工成长机制无任何认知。本人即应聘管培生培养对象，无"执行落地人才发展项目"的经验基础。'},
+      {n:'9. 深入了解各业务部门人员情况，协助发现部门在人员管理、团队执行、绩效结果、人才培养等方面的问题，并提出改进建议',w:'7.7%',s:1,g:'严重不达标',sig:'red',d:'薪酬多发3000元场景暴露其无法独立发现管理问题：初答仅"尽最大能力把它要回来"，面试官提示"已经要回来了"后，再追问"这两个问题后续如何解决"，才提出"离职的时候就应该记录下来"的被动补救，无主动发现流程漏洞、提出系统改进建议的能力。'},
+      {n:'10. 参与公司内部制度、流程、标准的梳理与优化，能够将管理要求转化为清晰、可执行的方案、表格、流程和话术',w:'7.7%',s:1,g:'严重不达标',sig:'red',d:'无制度流程优化经验。薪酬多发场景中未能将"管理要求"转化为可执行流程方案；面试官提示"为什么不考虑用AI用计算机解决"时，回答"人员太多了"，未展现将问题转化为系统化、可执行解决方案的能力。'},
+      {n:'11. 了解电商业务逻辑，能够发现业务管理中的问题，提效',w:'7.7%',s:1,g:'严重不达标',sig:'red',d:'对公司电商业务的了解仅停留在业务线名称层面（"相机""直播""跨境电商"），无电商业务逻辑认知，未展现发现业务管理问题或提效的能力。面试中无任何电商业务场景考察的合格回答。'},
+      {n:'12. 协助完成公司阶段性重点项目，如AI赋能落地、年会奖项机制、管理层定级、部门经营分析会优化等',w:'7.7%',s:1,g:'严重不达标',sig:'red',d:'无任何阶段性重点项目经验。面试全程未涉及AI赋能落地、年会奖项、管理层定级、经营分析会等项目内容，候选人也未展现相关认知。仅计算机背景对未来AI赋能类项目有潜在基础，但无项目参与能力证据。'},
+      {n:'13. 使用AI工具提升日常工作效率，包括方案撰写、数据分析、培训课件、会议纪要、制度梳理、流程优化等',w:'7.7%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'具备AI应用的技术基础：研究生方向为深度学习（蛋白质相互作用预测，用深度学习大模型），面试中主动提及"我自己用AI辅助啊，或者是在网上寻求寻找经验"。面试官认可其计算机背景对部门效率提升的价值——"计算机专业的话，来到我们部门是可以给我们部门增加亮点的""需要用一些程序来帮助我们提升拔高提高效率"。扣分项：被问"为什么不考虑用AI用计算机解决薪酬核算问题"时，仅答"人员太多了"，未主动将AI/技术能力映射到日常工作场景，应用意识和落地能力有待验证。'}
+    ]
+  },
+  {
+    id:10,
+    name:'周嘉诚',
+    realName:'周嘉诚',
+    position:'管培生（二手电商中心）',
+    interviewer:'未记录（面试官2-3人）',
+    date:'2026-08-14',
+    duration:'约19分钟',
+    score:68.6,
+    grade:'hold',
+    gradeText:'待定',
+    waterLevel:'略有提升',
+    redLines:'none',
+    redLineText:'无红线触发。诚信红线未触发：无虚假陈述，主动如实承认缺点（拖延、死板），经营数据也如实说明（"赚的多的话，大概一个月有五六千，少的话只有两块钱"）。文化红线未触发：未拒绝公司工作节奏，表态可接受加班（"我可以给你加"），但认知有偏差（以为公司朝九晚六），属预期管理问题而非红线。能力红线未触发：7项岗位画像全部≥3分，无核心项≤2分。态度红线未触发：态度积极，主动询问培训体系、学习资源。',
+    advantages:[
+      '真实电商运营实战经验 — 拼多多无货源店铺独立经营约1年（"经营这一年赚钱了。赚的多的话，大概一个月有五六千"），覆盖选品（市场需求/规模/刚需）、AI做图、流量分析、退货率处理全流程，是应届生中稀缺的实操基础',
+      '数据驱动意识强 — 经济学专业（"我觉得最大的优势就是数据分析"），运营中主动看点击率、展现量、退货率，遇到流量不足/退货率高先自我数据分析再优化（"先进对它的数据进行自我分析…分析哪里出了问题…修改改正"）',
+      '抗压能力有实证 — 兼职"2点下班第二天6点接着起来上班"，且有硬性业绩要求必须达成（"硬性需求，必须得达到"）；店铺经营直面退货亏损风险仍持续优化',
+      '主动拥抱AI工具 — 熟练使用豆包、千问、deepseek，用于AI做图、关键词优化、数据分析（"发给豆包，然后让他跟你说进行一个分析"），契合公司AI赋能落地方向',
+      '学习能力强且有学以致用闭环 — 选修课学开店知识转化为1年真实运营；绩点好（"你包括在学校我的绩点"）；心态开放，接受从授权客服、售后客服基础岗做起'
+    ],
+    risks:[
+      {text:'学历不占优：普通二本本科，非研究生（画像"研究生学历优先"不满足）；考研川大（211）差十来分未考上、保研排名靠后放弃、后放弃二战（"觉得我已经23了，起不了很大的作用"）；高考成绩不优异（普通二本起点）。',level:'mid'},
+      {text:'自认拖延+追求完美影响执行力：本人承认"我这个人还比较有点拖拖的"（会停下来看撞车好几个红绿灯）、"做一件事的��候我可能会抠到底…效率不高吧"，与管培生快节奏、高效落地要求存在冲突，需deadline管理验证。',level:'mid'},
+      {text:'数据分析深度不足、依赖AI工具：分析主要"发给豆包"完成；被问"具体看哪些数据"回答含混（"大众比较受控的一些点"）；对高客单价（均价3000-5000）二手相机业务的运营思路停留在低价百货通用套路（纯自然流、AI做图、关键词），业务理解需升级。',level:'mid'},
+      {text:'对公司快节奏文化认知偏差：以为公司"朝九晚六"，对24天工作制/月休安排无了解；将"休闲时间/休息时间"列入择业关注点（第三位）、主动询问公司流动性（"咱这个公司的流动性咋样"）；面试官介绍真实节奏后未给出明确接受表态，存在入职后预期落差流失风险。',level:'mid'},
+      {text:'目标韧性一般：考研一次失败后放弃二战，对目标坚持度待验证；职业规划表述较笼统（"能达到一个很高的标准"）。',level:'low'}
+    ],
+    cultureFit:'大趣为24天工作制、结果导向、快节奏文化。周嘉诚的适配面：抗压能力有实证（凌晨2点下班6点上班+硬性业绩达标）、结果导向有体现（退货率分析改正、硬性业绩达成）、表态可接受加班（"我可以给你加"）、有"为结果负责"的店铺经营经历，与公司"让奋斗者有好处""多劳多得"文化方向一致。偏差面：其一，对公司真实节奏认知不足——以为"朝九晚六"，对24天工作制、月休7天（部门月休4-5天）无了解，面试官追问理想休息时间时答非所问；其二，将"休闲时间/休息时间"列为择业关注点（第三位）并主动询问公司流动性，与公司"筛选同频奋斗者"的文化存在潜在冲突。整体文化契合度中等偏上，录用前必须完成真实节奏的明示与意愿确认，否则存在试用期流失风险。',
+    benchmark:'与内部应届管培生平均起点相比，周嘉诚的优势在"实战"：1年真实拼多多无货源店铺独立运营经验（选品、流量、退货全流程）、经济学专业的数据意识、AI工具熟练度、经过实证的抗压能力，均高于纯应届生平均线。短板在"体系"：学历（二本本科）低于画像"研究生优先"标准、数据分析依赖AI工具缺乏方法论框架、表达零散、高客单价业务认知空白。整体属于"实战型管培生"——上手快，但天花板取决于系统化培养的消化能力。',
+    training:'建议录用后按"实战验证→体系化→带团队"路径培养：1.第1-3个月：基础轮岗（授权客服→售后客服→选品），将自学经验系统化为正规方法论；同步强制纠正拖延习惯——所有任务设明确deadline并由导师验收；2.第3-6个月：独立负责1个店铺/品线运营项目，重点从"AI辅助分析"升级为"自主构建数据分析框架"，要求每月输出1份含数据结论的运营分析报告（含市场对标、业务目标拆解）；3.第6-12个月：承担小组/店铺管理职责（带1-2名新人），锻炼团队协作与领导力，向"运营骨干→管理者"发展；4.全程设置结果考核：转正硬指标=独立运营店铺达成指定KPI（GMV/退货率/毛利率）。',
+    suggestedLevel:'P2（试用期，视转正表现P2-P3）',
+    suggestedSalary:'3000底薪+1000绩效（公司管培生标准）；鉴于有1年真实运营经验+AI应用能力，转正后表现优异可上调至P3标准',
+    negotiation:'筹码：1年真实电商自营经验（应届生稀缺）、经济学+数据分析背景、AI工具熟练（豆包/千问/deepseek）、抗压实证、张店定居意愿（有对象、通勤不到30分钟）、学生干部经历（院级监督队副会长）。风险点：（1）学历非研究生，画像"研究生优先"不占优；（2）自认拖延，执行力需试用期验证；（3）对公司24天工作制认知偏差（以为朝九晚六），薪资/休息预期可能存在落差；（4）数据分析依赖AI工具，独立分析能力未验证。',
+    decision:'hold',
+    decisionText:'待定',
+    summary:'周嘉诚是管培生候选人中"实战派"的代表：1年真实拼多多无货源店铺独立运营经验（选品、AI做图、流量分析、退货率处理全流程）、经济学专业的数据分析意识、经过实证的抗压能力、主动使用AI工具的习惯，这些硬实战与公司电商业务和AI赋能方向契合度高，在应届生中起点突出。但同样存在明确短板：学历（二本本科）不满足"研究生优先"、数据分析深度依赖AI工具且表达含混、自认拖延与快节奏文化存在冲突、对公司24天工作制认知偏差（以为朝九晚六）存在预期落差风险。总分68.6分，处于待定区间（55-74），无任何红线触发。建议进入复试：重点验证数据分析实际深度（现场数据案例）与快节奏文化真实接受度（明示节奏后确认意愿），两项过关即可录用。',
+    finalAdvice:'1. 建议进入二轮复试或条件录用（68.6分待定，无红线触发），复试只验证两件事：(a) 数据分析深度——给一个真实商品/店铺数据案例要求现场独立分析并给出优化方案，杜绝"发给豆包"式回答，验证其分析是否真正独立；(b) 快节奏文化接受度——明确告知24天工作制、月休7天（部门月休4-5天）、月结期连续加班等真实节奏，观察其在真实信息下的表态，防止入职后预期落差流失。\n2. 若录用：定级P2，试用期3个月；转正硬指标=独立运营1个店铺/品线并达成指定KPI（GMV/退货率/毛利率）；前3个月必须安排一对一导师带教，把自学经验系统化为正规方法论。\n3. 重点盯拖延问题：本人承认"有点拖拖的""追求完美效率不高"，试用期所有任务设明确deadline并纳入结果考核；若严重影响交付，转正需谨慎。\n4. 业务差异培训：其经验是低价百货（客单价几十元、纯自然流），公司为高客单价二手相机（均价3000-5000），运营逻辑差异大（信任建立、售后体系、内容种草），需重点补产品知识与高客单价运营方法论。\n5. 面试质量提示：本次优点挖掘充分（运营、抗压、AI），但两个关键维度未考察到位——快节奏文化接受度（候选人以为朝九晚六未被纠正）和数据分析深度（全程"发给豆包"，无独立分析验证）；建议复试补充场景化数据测试，并追问监督队副会长经历（STAR法）以验证领导潜质。',
+    interviewQuality:{
+      score:76,
+      gradeText:'良好',
+      coverage:[
+        {name:'1.学历专业',status:'full'},
+        {name:'2.价值观/抗压',status:'partial'},
+        {name:'3.目标感',status:'partial'},
+        {name:'4.学习能力',status:'full'},
+        {name:'5.执行力/责任',status:'partial'},
+        {name:'6.业务逻辑/数据分析',status:'full'},
+        {name:'7.团队协作/领导潜质',status:'partial'}
+      ],
+      strengths:[
+        '对电商运营经验挖掘深入：选品逻辑（市场需求→规模→刚需）、流量不足应对（数���自我分析→AI辅助→优化→重新选品）、退货率处理（自我分析→修改标题/标签）均有连环追问，获得大量真实运营细节',
+        '优缺点考察有效：直接问"抛开运营技术层面你身上有什么品质""说说自己的优缺点"，获知拖延（"有点拖拖的"）、死板、追求完美等真实软性信息，为执行力判断提供依据',
+        '信息透明度较高：主动介绍部门业务（高客单价相机）、培训体系（一对一导师带教、企业文化/制度/产品培训）、学习资源（AI培训、神州英才课程、Excel培训），帮助候选人建立真实预期'
+      ],
+      weaknesses:[
+        {title:'快节奏文化接受度未验证',effect:'候选人以为公司"朝九晚六"，面试官未主动纠正并明示24天工作制/月休安排，仅问"你理想当中的休息时间是怎样的"，候选人答非所问；真实节奏下的接受意愿未获确认'},
+        {title:'数据分析深度考察不足',effect:'候选人多次表示"发给豆包分析"，面试官未要求现场独立分析真实数据案例，数据能力验证停留在口头描述层面'},
+        {title:'高客单价业务适配未深挖',effect:'面试官指出公司产品均价3000-5000，候选人思路仍为低价百货套路（纯自然流、AI做图、关键词），未追问其高客单价运营认知（信任建立、售后体系、内容种草）'},
+        {title:'领导潜质考察不足',effect:'监督队副会长经历仅一句带过（"担任过那种院级的监督队的副会长"），未用STAR法深挖组织、协调、解决冲突的具体案例'}
+      ],
+      questionQuality:{
+        behaviorRatio:'约50%',
+        behaviorClass:'ok',
+        probingDepth:'较深',
+        probingClass:'ok',
+        probingDesc:'对电商运营场景有连环追问（"具体有没有看哪些数据？怎么评判一个品能不能做"→"展现不足该怎么计算"→"退货率高怎么办"），挖掘出真实运营细节；但缺乏场景化测试题（数据案例、高客单价业务认知），软性素质考察依赖候选人自述。',
+        candidateSpace:'较好',
+        spaceClass:'ok',
+        spaceDesc:'候选人表达主动，讲述店铺运营经历较流畅，与面试官互动均衡；但回答表述零散、含混较多（"大众比较受控的一些点"），逻辑组织能力一般。'
+      },
+      rhythm:{
+        timeAllocation:'前半段（约12分钟）围绕拼多多店铺运营经历深入（开店动机、选品、流量、退货、AI做图），中段（约5分钟）优缺点与学历背景（考研、保研、绩点），后段（约2分钟）候选人提问收尾。',
+        candidateQuestion:'候选人主动提问3个：公司流动性（"咱这个公司的流动性咋样"）、培训试岗期（"有培训试岗期吗"）、学习资源（"除了这些东西，还有别的学习资源吗"），聚焦稳定性与个人成长，未问业务、绩效目标、晋升机制，进取心信号一般。'
+      },
+      suggestions:[
+        '复试增加场景化数据测试：给真实商品/店铺数据（展现、点击、转化、退货），要求现场独立分析并给出优化方案，验证数据分析是否真正独立（避免"发给豆包"式回答）',
+        '明示公司真实节奏后再确认接受意愿：明确告知24天工作制、月休7天（部门月休4-5天）、阶段性连续加班，观察候选人在真实信息下的表态，防止预期落差',
+        '补充考察高客单价业务认知：请候选人阐述二手相机（均价3000-5000）与低价百货（几十元）的运营逻辑差异',
+        '用STAR法深挖领导潜质：就监督队副会长经历追问具体组织、协调、冲突处理案例，验证画像第7条'
+      ]
+    },
+    dimensions:[
+      {n:'1. 本科及以上学历，研究生学历优先；学习能力优秀，具备较好的知识基础和发展潜力，高考成绩优异者优先',w:'14.3%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'本科（普通二本）经济学专业，学历达标但非研究生：考研四川大学（211）差十来分未考上（"差了十来分吧"），保研排名靠后只能考本校且自觉机会不大（"我是比较这三位里面比较偏后一点…高的可能性不太"），后放弃二战（"觉得我已经23了，起不了很大的作用"）。高考成绩不优异（普通二本起点）。学习能力有佐证：绩点好（"你包括在学校我的绩点"）、选修课学开店知识转化为1年实操、自学无货源电商和AI工具。'},
+      {n:'2. 价值观匹配，能够适应快速迭代、高节奏的互联网业务环境。具备结果导向意识，能够接受数据驱动决策和目标管理模式；抗压能力强，具备长期稳定发展的意愿',w:'14.3%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'抗压能力有实证：兼职零食店"2点…第二天六点接着起来上班，包括他的业绩方面的需求…硬性需求，必须得达到"；结果导向有体现：店铺退货率高时"自我分析…去改正"，流量不足时数据分析后优化。但价值观匹配存在偏差信号：候选人以为公司"朝九晚六"（"我这才朝九晚六嘛"），对公司24天工作制/月休安排不了解；将"休闲时间/休息时间"列入择业关注点（第三位）；主动询问公司流动性（"咱这个公司的流动性咋样"）；面试官问理想休息时间时答非所问。抗压强不等于主动接受长期高节奏，快节奏文化接受度未获确认，存在预期管理风险。'},
+      {n:'3. 目标感强，具备较强的成长欲望和事业驱动力。希望通过自身努力实现能力提升和职业发展，愿意主动承担挑战并追求更高目标',w:'14.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'有多次主动挑战经历：考研挑战川大211（"我想跟老周去挑战一下…选择了那个四川大学的211的一个学校"）、开店"就是想拓宽挑战一下自己，看看能不能就适合这方面"、面对高客单价相机业务"我觉得对我来说也是一个挑战"。成长欲望明确：应聘管培生"从头就是想正规的去学习一遍"、"我会不断督促自己，会把那个销量以及它的退单率、返单率以及它的售后…都会做到一个很高的标准"。扣分项：考研失败一次后放弃二战，目标坚持的韧性待验证。'},
+      {n:'4. 学习能力强，具备快速理解和掌握新知识、新业务的能力。能够主动学习、持续提升，接受从基础工作开始积累，并通过投入和实践快速成长',w:'14.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'有"学以致用"实证链条：大学选修课学开店知识后直接实践（"在校的时候，会教我们去开一个店铺，然后教我们上架那个产品，然后美化那个照片…所以就开了"），运营拼多多店铺约1年；自学无货源模式（"你让他往下扒这个链接是吧。嗯，对，无货源"）；熟练使用主流AI工具（"豆包，千问，还有deepseek"）用于做图、关键词优化、数据分析；绩点好（"你包括在学校我的绩点"）。心态开放：接受从授权客服、售后客服等基础岗做起（"从头就是想正规的去学习一遍"）。'},
+      {n:'5. 自我要求高，执行力和责任意识强。能够主动承担任务，对结果负责；遇到问题能够积极思考、主动沟通，并推动事情有效落地',w:'14.3%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'责任意识有实证：店铺经营对结果负责（退货率高时"自我分析…去改正"，流量不足时"先解决这表面问题…实在解决不了，我会重新去进行一个选举分析"）；兼职有硬性业绩要求并达成（"硬性需求，必须得达到"）；时间受限任务表态"保证在不出错的情况下没问题…然后大概肯定会加班赶进度，提高效率，提前"完成。但自我承认执行力短板："我觉得我这个人很死板…我可能会抠到底…效率不高吧"、"我这个人还比较有点拖拖的"（会停下来看撞车好几个红绿灯），拖延习惯与管培生快速高效的要求存在冲突。'},
+      {n:'6. 具备较强的业务逻辑和数据分析能力。能够通过数据发现问题、分析业务现状，并结合市场和业务目标判断发展方向',w:'14.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'经济学专业，自称最大优势是数据分析（"我觉得最大的优势就是数据分析，了解过SaaS什么的，对那个售后的那个数据分析可以做一个精确的了解"）；有1年真实数据驱动运营实践：选品看市场需求/规模/刚需（"根据那个市场需求…市场分析一些规模…鸡蛋…刚需非常高的"）、关注点击率（"做图是用AI做图，然后进行了一个关键词的处理…它的点击率就是看见更高一点"）、流量不足时"对它的数据进行自我分析…发给豆包分析…再对商品进行一个店铺美化"、退货率高时"分析哪里出了问题…修改改正…商品的那个名称有没有那个标签"。扣分项：分析深度依赖AI工具（"发给豆包，然后让他跟你说进行一个分析"）、被问"具体看哪些数据"时回答含混（"大众比较受控的一些点"）、对高客单价（均价3000-5000）二手相机业务的运营思路仍停留在低价百货通用套路，结合业务目标判断发展方向的能力未充分展现。'},
+      {n:'7. 具备团队协作能力和领导潜质，拥有项目组织、团队管理、资源协调等实践经验者优先；具备互联网、电商、快消、咨询等行业实习经历，或校级学生组织干部经历者优先',w:'14.3%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'有学生干部经历：担任院级监督队副会长（"我担任过那种院级的监督队的副会长，然后包括辅导员下达的指令，我们都能第一时间去解"），满足"校级学生组织干部经历优先"项；有实习经历：毕业时在润达机械实习；兼职经历多（零食店等）。自营拼多多店铺属于个人经营，非团队协作。扣分项：监督队副会长的职责范围、组织协调成果未展开描述，无项目组织、团队管理、资源协调的实质案例，领导潜质证据不足。'}
+    ]
+  },
+  {
+    id:11,
+    name:'杨文达',
+    realName:'杨文达',
+    position:'运营助理（二手电商中心）',
+    interviewer:'未记录（面试官3人以上）',
+    date:'2026-08-14',
+    duration:'约20分钟',
+    score:70.2,
+    grade:'hold',
+    gradeText:'待定',
+    waterLevel:'略有提升',
+    redLines:'none',
+    redLineText:'无红线触发。诚信红线未触发：经营数据如实陈述（淘工厂"一年出的GMV的话就是200 250万"、得物"差不多300多万"、投产比0.5亏损、上家到手5000），主动承认"没坚持"（得物刚有起色就离职）、自认"理解面不是太够"，无虚假夸大。文化红线未触发：上家常态加班到10-11点，表态"这个倒是无所谓，就是我可以加班"，对月休6-7天、五险一金转正后缴纳均无异议，与公司24天工作制、快节奏文化契合。能力红线未触发：6项岗位画像全部≥3分，无核心项≤2分。态度红线未触发：态度配合务实，主动询问渠道分配、薪资构成、加班费、五险一金、年假。',
+    advantages:[
+      '6年电商从业经验（4年美工+2年运营）远超岗位"经验优先"要求 — 覆盖天猫、淘宝、猫超、天猫国际、得物等多平台（"就什么天猫、淘宝，然后猫超、天猫国际，然后一些淘物…这种渠道我都基本上都摸过了"），是运营助理岗中稀缺的"即战力"',
+      '有独立运营店铺的实战数据 — 自己带淘工厂（"一年出的GMV的话就是200 250万"）、独立运营得物渠道（"差不多300多万一年"），从0到1跑通过渠道冷启动，运营能力有数据背书',
+      '经营决策果断、责任意识强 — 淘工厂投产比0.5、毛利率撑不起费用时果断关停止损（"综合下来就是一些乱七八糟的费用…基本上支撑不住…把工厂给关了"），不恋战、对结果负责',
+      '抗压能力有实证 — 上家公司常态加班"基本10点左右啊，10点11点"，表态"我可以加班，就是我也是为了拼自己的阅历"，对休息"这个倒是无所谓"，契合公司快节奏文化',
+      '转岗学习能力已验证 — 公司内部主动申请从美工转运营（"我们公司内部可以主动调整"），"美工就相当于是半个运营"（抓关键词、看生意参谋、上架链接），得物新渠道从0做到300多万，自述"上手肯定比他们快"',
+      '美工专业能力是降本提效的附加价值 — "如果说美工专业的话肯定是没什么问题的，修个图做个什么东西肯定是没什么问题"，可兼任素材制作'
+    ],
+    risks:[
+      {text:'运营深度以"助理岗+标品"为主，核心决策权缺失：上家为运营助理岗，"有些那种决策权还是店长在"，未真正主导过完整店铺经营；经验集中在韩国进口食品等标品类目（泡面、泡菜、酱类、零食），与公司二手数码高客单价非标品的运营逻辑差异大（信任建立、验机、售后、内容种草），迁移难度被低估。',level:'high'},
+      {text:'数据分析深度与表述能力不足：被追问毛利率时表述混乱（"毛利率是150"被面试官纠正"这应该是净利吧"）、投产比概念与整体毛利率混淆；流量下滑排查仅停留在"关键词→详情页→售后"三件套，无数据分层诊断逻辑；Excel/PPT熟练度未提及（信息不足）。',level:'mid'},
+      {text:'成长动机偏现实压力、目标感一般：转运营动机是"可以绩效，可以挣钱多一点""压力也比较大"；得物渠道"刚有点起色，把开头最难的那一部分干完了，我走了"，面试官追问"为啥没坚持"答"年纪也不小了快30了，趁着还能脑子还能动赶紧回来"，职业重心是回淄博稳定而非运营事业本身，长期冲劲存疑。',level:'mid'},
+      {text:'年龄与岗位错配风险：面试官已点出"年龄不算小"（近30岁），应聘运营助理（通常为初级岗）存在"经验高于岗位但定位低于期望"的错配，入职后可能因晋升节奏不满流失；上家助理到店长需3-4年，公司内晋升节奏需明确对齐。',level:'mid'},
+      {text:'沟通表达条理性一般：面试中多次答非所问（问休息答薪资构成、问理想休息时间回答不切题），讲述偏碎片化，抓重点能力有待验证，对需要跨部门对接、向上汇报的运营岗是潜在短板。',level:'low'}
+    ],
+    cultureFit:'大趣为24天工作制、结果导向、快节奏文化。杨文达的适配面：其一，抗压与加班接受度高且有实证——上家常态加班到10-11点，表态"这个倒是无所谓，就是我可以加班""我也是为了拼自己的阅历"，对月休6-7天（非固定双休）、五险一金转正后缴纳均无异议，与公司"多劳多得""让奋斗者有好处"文化契合；其二，结果导向有体现——淘工厂亏损时果断关停不恋战、GMV/投产比等经营数据张口即来，有经营算账意识。偏差面：其一，成长动机偏现实（挣钱、压力、回淄博稳定），与公司"筛选同频奋斗者""有欲望的人"的文化期待存在温差，长期驱动力需观察；其二，关注点偏福利（加班费、五险一金、年假、休息）而非业务目标，进取信号一般。整体文化契合度中等偏上，属于"适配但激情不足"的类型，录用前需就加班强度、晋升节奏、薪资结构做充分预期对齐。',
+    benchmark:'与内部同岗位运营助理相比，杨文达属于"高配版助理"：6年电商经验（4年美工+2年运营）、多渠道实操（天猫/淘宝/猫超/天猫国际/得物）、有独立带渠道的GMV数据（淘工厂200-250万、得物300多万），显著高于应届/初级助理起点，上手即战力强。但差异点在于：其一，类目差异大——食品标品（泡面/泡菜/零食）与二手数码高客单价非标品运营逻辑不同；其二，管理深度不足——一直是助理岗、无店长级主导权；其三，分析深度一般——数据表述混乱、排查方法停留在三件套。整体属于"经验宽度够、深度待验证"的候选人，价值取决于类目迁移能力和独立运营能力的二次验证。',
+    training:'建议录用后按"类目迁移→独立负责→管理延伸"路径培养：1.第1-3个月：二手相机业务特训——产品知识（机型/成色/验机标准）、平台规则、高客单价运营方法论（信任体系、内容种草、售后体系），重点纠正标品思维；同步梳理其运营方法论，要求输出类目差异分析报告；2.第3-6个月：独立负责1个渠道（建议从得物切入——其已有得物经验），设定GMV/毛利率/退货率KPI，锻炼完整闭环；3.第6-12个月：视结果拓展至第2个平台，并承接部分团队带教职责（利用美工能力兼任素材/视觉规范输出）；4.全程考核：转正硬指标=独立渠道达成指定KPI，同步跟踪其数据表述、沟通汇报能力的改善。',
+    suggestedLevel:'P2-P3（试用期P2，转正视独立渠道运营结果定级，优秀可P3）',
+    suggestedSalary:'4000底薪+1000-1500绩效（6年经验助理岗，参考上家到手5000、青岛与淄博薪酬差）；试用期按公司标准执行，转正后随级别与结果上调',
+    negotiation:'筹码：6年电商经验+多渠道实操（天猫/淘宝/猫超/天猫国际/得物）、独立带渠道的GMV数据（200-250万/300多万）、美工专业能力（可兼任素材制作、降本提效）、抗压与加班接受度高、回淄博定居意愿强（稳定）。风险点：（1）类目迁移风险——食品标品经验能否在二手数码高客单价跑通未验证；（2）数据分析深度与表述能力不足（毛利率/投产比概念混乱）；（3）年龄近30应聘助理岗，岗位定位与晋升预期需对齐，上家"刚有起色就离职"记录需关注稳定性；（4）薪资预期基于青岛5000到手，淄博薪酬结构差异需提前明确，防落差。',
+    decision:'hold',
+    decisionText:'待定',
+    summary:'杨文达是运营助理岗中"实战经验型"候选人：6年电商从业（4年美工+2年运营），覆盖天猫/淘宝/猫超/天猫国际/得物多平台，独立带过淘工厂（年GMV 200-250万）和得物渠道（年GMV 300多万），经营决策果断（亏损关停止损），抗压有实证（上家常态加班到10-11点、表态可加班），转岗学习能力已验证（美工→运营），美工能力还可为团队降本提效。但短板同样明显：经验以食品标品为主、助理岗无核心决策权，与公司二手数码高客单价非标品业务差异大；数据分析深度不足（毛利率/投产比概念表述混乱）；成长动机偏现实压力（挣钱、回淄博稳定），得物"刚有起色就离职"存在稳定性隐忧；面试表达零散、多次答非所问。总分70.2分，处于待定区间（55-74），无红线触发。建议进入复试：重点验证数码类目运营认知、数据分析真实深度、以及岗位定位与薪资预期对齐，三项过关即可录用。',
+    finalAdvice:'1. 建议进入二轮复试或条件录用（70.2分待定，无红线触发），复试重点验证三件事：(a) 类目迁移能力——给一款二手相机真实商品/店铺数据，要求现场讲解运营思路（选品、定价、信任建立、售后），验证其食品标品经验能否迁移到高客单价非标品；(b) 数据分析深度——用投产比、毛利率、ROI等指标做快速问答测试，确认概念清晰度，并要求现场解读一份简化数据表；(c) 定位与薪资对齐——明确告知公司24天工作制、月休6-7天、部门加班节奏、淄博薪酬结构（其原到手5000为青岛水平），确认其是否接受助理岗定位和薪资预期。\n2. 若录用：定级P2试用（转正视独立渠道结果P2-P3），转正硬指标=独立负责渠道达成GMV/毛利率/退货率KPI；建议让其先从得物渠道切入（已有经验，上手最快）。\n3. 善用其美工能力：4年美工经验是隐形资产，可安排兼任素材/主图/详情页制作，既降外包成本又增强其价值感与留存。\n4. 稳定性管控：得物"刚有起色就离职"（理由为回淄博）说明其决策偏现实；入职后设定6-12个月的晋升路线图并明确沟通，防止其因短期看不到晋升而流失。\n5. 面试质量提示：本次对经营经历（GMV、投产比、毛利率、关停决策）挖掘较深入，但有三点不足——毛利率概念混乱未被深挖验证、Excel/PPT熟练度未考察、二手数码类目认知（候选人仅知"卖大疆、相机"）未做场景测试；复试补充数据场景题与类目认知题。',
+    interviewQuality:{
+      score:76,
+      gradeText:'良好',
+      coverage:[
+        {name:'1.学历/经验',status:'full'},
+        {name:'2.抗压/责任',status:'full'},
+        {name:'3.兴趣/成长目标',status:'partial'},
+        {name:'4.学习能力',status:'full'},
+        {name:'5.执行力/沟通协作',status:'partial'},
+        {name:'6.数据敏感度/办公软件',status:'partial'}
+      ],
+      strengths:[
+        '对经营经历挖掘深入：从4年美工到2年运营的转型路径、各渠道GMV数据（淘工厂200-250万、得物300多万）、淘工厂亏损关停决策（投产比0.5、费用结构）均有连环追问，获得大量真实经营细节',
+        '场景测试有效：流量下滑排查步骤（关键词→详情页→售后）直接考察运营思维；对接对象问题（采购、财务、小二）考察了跨部门协作基础',
+        '稳定性与动机考察到位：追问"为啥没坚持"（得物刚有起色离职）挖掘出回淄博的家庭/年龄因素，为稳定性判断提供依据'
+      ],
+      weaknesses:[
+        {title:'数据概念混乱未被深挖',effect:'候选人说"毛利率是150"被纠正"应该是净利吧"、投产比与整体毛利率混淆，面试官未进一步设计数据测试题验证其真实分析能力，仅停留在口头纠正'},
+        {title:'类目迁移能力未测试',effect:'候选人自述对公司了解仅"卖数码产品，大疆、相机"，面试官未就高客单价二手相机业务设计场景题，标品→非标品迁移能力无验证'},
+        {title:'Excel/PPT熟练度未考察',effect:'岗位画像第6条明确要求"熟练使用Excel、PPT"，面试未涉及办公软件实际能力，信息缺失'},
+        {title:'年龄与岗位定位未对齐',effect:'面试官提到"年龄不算小"（近30岁）后未继续追问其对应聘助理岗的定位认知与晋升预期，错配风险未澄清'}
+      ],
+      questionQuality:{
+        behaviorRatio:'约40%',
+        behaviorClass:'ok',
+        probingDepth:'较深',
+        probingClass:'ok',
+        probingDesc:'对经营经历有连环追问（GMV→投产比→毛利率→费用结构→关停决策），挖掘出真实经营数据与决策逻辑；但缺乏场景化测试题（数据案例、高客单价业务认知），运营能力验证停留在经验描述层面。',
+        candidateSpace:'较好',
+        spaceClass:'ok',
+        spaceDesc:'候选人讲述经历较流畅、数据张口即来（200-250万、300多万、投产比0.5），互动主动；但表达零散、多次答非所问（问休息时间答薪资构成），逻辑组织与抓重点能力一般。'
+      },
+      rhythm:{
+        timeAllocation:'前半段（约10分钟）围绕6年经历深挖（美工转运营动机、淘工厂GMV 200-250万亏损关停、得物300多万），中段（约8分钟）运营思维（流量排查、店铺负责人思路）、对接对象、晋升路径与薪资，后段（约3分钟）公司信息（月休6-7天、五险一金、年假、加班费）与候选人提问收尾。',
+        candidateQuestion:'候选人提问5个：渠道分配（"能分配到哪个渠道嘛，还是说固定的渠道"）、休息安排、加班费、薪资计算方式（"按年，或者是按月"）、五险一金与年假，聚焦岗位安排与福利待遇，务实但进取心信号一般，未问业务目标与晋升机制。'
+      },
+      suggestions:[
+        '复试增加数码类目场景题：给一款二手相机真实商品/店铺数据，要求现场分析并输出运营方案（选品、定价、信任建立、售后），验证标品→非标品迁移能力',
+        '用指标问答快速验证数据能力：投产比、毛利率、净利率、ROI、退款率等概念快速问答，确认其"张口即来"的数据是否概念清晰',
+        '考察美工实际能力：4年美工经验是提效加分项，可要求提供作品集或现场快速修图测试',
+        '明确对齐岗位定位与薪资预期：6年经验应聘助理岗，需确认其是否接受基础岗定位、了解淄博薪酬水平（原到手5000为青岛水平），防入职落差'
+      ]
+    },
+    dimensions:[
+      {n:'1. 本科及以上学历优先，大专学历优秀者亦可考虑；具备良好的学习基础和发展潜力，有电商运营、店铺管理、数据分析等相关经验者优先',w:'16.7%',s:4,g:'完全符合且有亮点',sig:'green',d:'学历未明确提及（信息不足），但"经验优先"维度显著超出：6年电商从业经验（"6年然后4年是干4年美国两年运营"），覆盖天猫、淘宝、猫超、天猫国际、得物多平台（"就什么天猫、淘宝，然后猫超、天猫国际，然后一些淘物…这种渠道我都基本上都摸过了"）；有店铺管理经验——自己带淘工厂（"一年出的GMV的话就是200 250万"）、独立运营得物渠道（"差不多300多万一年才可以"）；有数据分析基础——看付费投产比、毛利率、看生意参谋抓关键词。综合判定为完全符合且有亮点。'},
+      {n:'2. 具备较强的抗压能力和责任意识，能够接受阶段性高强度工作要求，保持积极主动的工作状态',w:'16.7%',s:4,g:'完全符合且有亮点',sig:'green',d:'抗压有实证：上家公司常态加班到10-11点（"基本10点左右啊，10点11点"），表态"这个倒是无所谓，就是我可以加班，就是我也是为了拼自己的阅历"；对月休6-7天（非固定双休）无异议，仅确认加班费、五险一金、年假等基本福利。责任意识有实证：淘工厂投产比0.5、费用撑不住时果断关停止损（"基本上是不赚钱…支撑不住…把工厂给关了"），对经营结果负责。扣分项：加班动机偏"拼阅历/挣钱"的现实驱动，主动性激情一般。'},
+      {n:'3. 对电商行业和运营工作有兴趣，具备明确的成长目标。愿意从基础运营工作开始积累经验，希望持续提升专业能力，向优秀运营人才方向发展',w:'16.7%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'对运营有兴趣有动机：主动申请美工转运营（"当时就觉得运营吧，可以绩效嘛，然后可以挣钱多一点"），愿意系统学习（"想再学点东西，学点那种运营的知识"），有从基础岗积累的经历（运营助理岗起步、主动带淘工厂从0到1）。但目标感一般：得物渠道刚有起色就离职（"把前面开头最难的那一部分干完了，我走了"），面试官追问"为啥没坚持"答"年纪也不小了快30了…趁着还能，脑子还能动…赶紧回来吧"，职业重心以回淄博稳定为主，对运营岗位本身的成长欲望和事业驱动力不足；转运营动机偏"挣钱多一点""压力也比较大"的现实驱动。'},
+      {n:'4. 学习能力强，能够快速理解业务流程和运营规则。具备主动学习意识，能够快速掌握商品管理、活动运营、数据分析等相关知识，并应用到实际工作中',w:'16.7%',s:4,g:'完全符合且有亮点',sig:'green',d:'跨职能学习能力已验证：公司内部主动申请从美工转运营（"对我们公司内部可以主动调整"），且美工阶段已深度介入运营（"我们公司的美工就相当于是半个运营了…光抓关键词…看增值服务参谋…美工自己也是上架链接"）；多平台快速上手——得物新渠道从0做到300多万（"得物就是将近也是刚开始做…差不多300多万一年"）；自述对比应届生"上手肯定比他们快"。扣分项：自认"我这个人可能理解面不是太够"；对数码类目认知浅（仅知"卖数码产品，大疆之类的、相机"），类目知识需重学。'},
+      {n:'5. 执行力强，具备较好的沟通协调能力和团队协作意识。能够主动推进工作任务落地，及时反馈问题，与团队成员有效配合完成业务目标',w:'16.7%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'有跨部门对接经验："主要就是采购，然后还有一些财务…报一些活动和小二，抓一些流量资源"，说明具备与采购、财务、平台小二协作的基础；执行力有实证——独立运营淘工厂、得物渠道并产生GMV数据；自述精力"40%是变成电脑（大店），60%是自己店铺"，能并行承担多线任务。但扣分项：上家为运营助理岗，"有些那种决策权还是店长在"，未能主导推进完整项目；面试中表达零散、多次答非所问（问休息答薪资构成），沟通条理性和抓重点能力待验证。'},
+      {n:'6. 具备较强的数据敏感度和业务逻辑能力。能够进行基础数据整理和分析，通过数据发现问题并提出优化建议；能够熟练使用Excel、PPT等办公软件',w:'16.7%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'数据敏感度有基础：付费投产比（"投产比在0.5左右"）、GMV（200-250万/300多万）等经营数据张口即来；流量下滑会主动排查（"先去看看那个关键词…然后再去看看详情页…然后再去看看售后"）。但扣分项：数据分析深度不足——被追问毛利率时表述混乱（"毛利率是150"被纠正"这应该是净利吧"）、投产比与整体毛利率概念混淆；排查步骤停留在关键词/详情页/售后三件套，无数据分层诊断逻辑；被问"店铺负责人需要做哪些具体工作"时思路停留在"拉店铺权重、抓关键词"的单一层面；Excel/PPT熟练度未提及（信息不足）。'}
+    ]
+  },
+  {
+    id:12,
+    name:'张婷婷',
+    realName:'张婷婷',
+    position:'财务专员',
+    interviewer:'赵丽华',
+    date:'2026-08-26',
+    duration:'约48分钟',
+    score:65,
+    grade:'pending',
+    gradeText:'待定',
+    waterLevel:'略有提升',
+    redLines:'none',
+    redLineText:'四项红线均未触发：诚信方面候选人主动坦诚内外账、社保处理等敏感操作，无造假迹象；文化方面明确接受月休6-7天、法定调休、加班安排及30元/时加班费；核心能力项（多平台数据处理、Excel大数据核算）均3分未触及≤2分红线；态度积极坦诚，无消极敷衍表现。',
+    advantages:[
+      '10年财务全链条经验：出纳→总账会计→成本核算→集团财务主管（30家分公司子公司），会计核算与报税实操扎实，面试官明确评价"专业上没有问题"',
+      '税务专业深度突出：出口退税、差额纳税、进项留抵、退役军人税收减免、印花税免征政策信手拈来，汇缴切入问题经引导后给出"电子税务局导票+暂估+5月31日节点"完整思路，可补强税务组3人专业偏弱的现状',
+      '审核型责任心+抗压有实证：长期承担网银授权审核、记账报税审核、统计局报表审核等高细节要求工作；历史年底结算加班到11-12点、疫情后补账半个多月6点到10点'
+    ],
+    risks:[
+      {text:'电商多平台零经验：全部经历为传统制造业与安保服务业，对20-30个平台差异化结算规则、十几万行账单数据量需3个月以上适应期，是前两任离职/转岗失败的高发区',level:'high'},
+      {text:'薪资预期落差风险：上家税后5700-6500且做过财务主管，P3起定级综合薪资若低于上家水平，叠加"主管降专员"心理落差，早期流失风险高',level:'high'},
+      {text:'英语基础与ERP/财务软件均未考察验证（信息不足），画像要求项存在盲区',level:'mid'},
+      {text:'近3年工作节奏平缓（上家双休、基本无加班），高强度习惯需重建；汇缴切入问题首轮理解偏差需多次引导',level:'mid'}
+    ],
+    cultureFit:'对24天工作制（月休6-7天、法定调休、春节按当年安排）明确表示可以接受，对加班费30元/时机制反应积极；面试全程情绪平稳、态度坦诚直爽（"有事就说出来沟通解决"），符合结果导向文化的沟通风格。但需注意：其近3年工作节奏平缓，入职后前3个月高强度适应期是真实考验——面试官已充分预沟通压力实情与前任失败案例，候选人表态接受，属于知情下的理性选择，非盲目承诺。',
+    benchmark:'明显强于该岗位近期两任失败人选（试用期因压力+家庭原因精力不支离职者、出纳转岗4-5个月无法独立者）：张婷婷有10年全链条实操与集团多主体核算经验，上手独立作业预期能力更强；与税务组现有3名同事相比，其出口退税+集团多公司汇缴经验可形成专业补强（面试官已主动提出税务方向意向且候选人接受"不想只做核算"）；但对比内部成熟电商财务，其缺平台结算规则积累，前期产出速度会慢于熟手。',
+    training:'第1个月：由带教老师按已梳理流程逐平台讲解结算规则，辅以平台账单实例练习，同步验证用友/金蝶与内部表格模板上手速度；第2个月：独立负责2-3个平台全流程核算，主管周复盘纠偏；第3个月：扩展至多平台并行，达到15号出表节奏，并鼓励从财务视角提出流程优化点。若税务方向确定，第2-3个月并行安排1-2家公司全税种申报实操。',
+    suggestedLevel:'P3',
+    suggestedSalary:'试用期综合月薪 5.5-6.5K（P3底薪+绩效+岗位工资，不含加班费），若综合评定上探至P3高段或P4（底薪3300）可用其10年经验与税务补强价值作为依据；低于上家税后5700需谨慎，易触发落差流失',
+    negotiation:'筹码：10年全链条经验、税务深度可补强税务组、稳定性好（刚定居淄博、明年购学区房、对象工作刚调至本地）；风险点：上家税后5700-6500的薪资锚定、主管→专员降级心理成本、电商零基础的适应期产出折扣。建议用"季度胜任力评估+职级晋升机制（P3底薪3000→P4底薪3300）+加班费与提报奖励"组合沟通，弱化固定薪资差距。',
+    decision:'pending',
+    decisionText:'待定',
+    summary:'10年财务全链条老兵：出纳→总账→成本核算→集团多主体审核，税务实操深度（出口退税/差额纳税/汇缴调账）显著超出专员岗画像要求，可直接补强税务组短板；硬性要求三项全部达标，抗压与沟通特质匹配。主要不确定性集中在三处：电商多平台结算零经验（前两任失败高发区）、英语与ERP两项画像要求未考察（信息盲区）、上家税后5700-6500的薪资锚点与主管→专员降级带来的预期落差风险。综合65分待定：专业底子足以胜任，但需在发offer前完成薪资对齐与两项补测，否则早期流失风险高。',
+    finalAdvice:'1、专业面已过关，无需复测专业能力，面试官评价"专业上没有问题"可信；\n2、发offer前必须完成两件事：①薪资预期书面对齐——确认其可接受的具体综合月薪数字（对照其上家税后5700-6500），明确P3定级+加班费+季度提报奖励的总包逻辑，若其心理底线高于P3包薪，建议直接按P3高段或P4申报，避免入职后落差；②补测英语基础（英文账单/邮件阅读）与用友金蝶上机操作，消除两项画像盲区；\n3、岗位定位需二次确认：她做过财务主管，转专员执行岗要确认长期心态，建议主管在入职沟通中明确"税务方向培养+职级晋升通道"双路径，用发展空间对冲降级感；\n4、入职后按"1个月熟悉平台规则→2个月独立出表→3个月达到15号出表节奏"设里程碑，主管每周复盘，第4-6周是压力峰值窗口（对照前两任失败时点），需重点关注其情绪与求助信号。',
+    interviewQuality:{
+      score:76,
+      gradeText:'良好',
+      coverage:[
+        {name:'学历专业',status:'full'},
+        {name:'英语基础',status:'none'},
+        {name:'会计法规/税法/报表',status:'full'},
+        {name:'核算/纳税申报实操',status:'full'},
+        {name:'逻辑思维/多平台数据处理',status:'partial'},
+        {name:'Excel/大数据量核对分析',status:'partial'},
+        {name:'ERP/财务软件',status:'none'},
+        {name:'抗压能力',status:'full'},
+        {name:'沟通协作',status:'partial'},
+        {name:'理解与执行力',status:'partial'},
+        {name:'责任心/细节敏感度',status:'partial'},
+        {name:'解决问题意识',status:'partial'}
+      ],
+      strengths:[
+        '压力管理预沟通充分：主动告知加班强度（月加二三十小时、前3个月适应期）、月休6-7天、前两任失败案例，入职预期对齐到位，降低入职后心理落差导致的离职',
+        '税务专业深挖扎实：进项留底、汇缴切入点多轮追问，从"费用调整"误区引导至"电子税务局导票+暂估"正确思路，成功验证实操真实性',
+        '双向透明度高：公司坦诚业务复杂性（内外账、平台多）与候选人坦诚敏感操作（社保、老板小账）形成有效信息对称'
+      ],
+      weaknesses:[
+        {title:'英语基础与ERP/财务软件完全未考察',effect:'两项画像条款零信息，只能保守评分（各2分），录用后可能暴露短板，拉低画像总分约7分'},
+        {title:'面试官单向输出占比过高',effect:'后段约15分钟为薪酬职级、假期制度讲解，压缩了能力考察与候选人表达空间'}
+      ],
+      questionQuality:{
+        behaviorRatio:'约45%',
+        behaviorClass:'ok',
+        probingDepth:'较深',
+        probingClass:'ok',
+        probingDesc:'汇缴切入问题多轮引导追问，验证了真实实操（"确实是真正做过汇缴"）；进项留底、单工伤社保、残保金稽查等细节追问扎实；但缺少场景化上机测试（Excel实操、财务软件操作）。',
+        candidateSpace:'中等',
+        spaceClass:'warn',
+        spaceDesc:'前半段候选人表达充分（经历、税务处理细节），后段转为面试官讲解制度，候选人以简短应答为主，表达空间受限。'
+      },
+      rhythm:{
+        timeAllocation:'前半段（约14分钟）经历与税务专业深挖（出纳→总账→成本核算、出口退税、进项留底、汇缴切入追问），中段（约9分钟）抗压与家庭情况及公司压力实情告知，后段（约25分钟）公司业务模式、薪酬职级体系、假期制度讲解与候选人答疑。',
+        candidateQuestion:'候选人提问7个以上：公司业务与平台数量、外币核算、统计报表、税务组分工、钉钉考勤、假期安排、年终奖构成、社保衔接，聚焦岗位实情与福利保障，谨慎务实、风险规避意识强。'
+      },
+      suggestions:[
+        '复试或发offer前补测英语基础（英文账单/邮件阅读）与财务软件上机操作（用友金蝶建账、凭证录入），消除两项画像盲区',
+        '薪资预期务必提前书面对齐：候选人上家税后5700-6500，若P3综合包薪低于该水平，需用加班费、季度提报奖励、职级晋升机制补足预期，防止入职后落差',
+        '确认岗位定位：候选人做过财务主管，转专员执行岗需确认接受度与长期心态，建议明确"税务方向培养+职级晋升通道"双路径对冲降级感',
+        '设定3个月适应期里程碑：第1个月熟悉平台结算规则、第2个月独立出表、第3个月达到15号出表节奏，主管周复盘，第4-6周重点观察情绪与求助信号'
+      ]
+    },
+    dimensions:[
+      {n:'1. 全日制专科及以上学历，财务、会计、审计、税务等相关专业（硬性要求）',w:'8.3%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'"16年毕业于山东医学科学院，是上的大专，学的那个会计专业"——全日制大专、会计专业，刚好踩线满足"全日制专科及以上学历、财务相关专业"硬性要求，无学历或专业超出项。'},
+      {n:'2. 有良好的英语基础',w:'8.3%',s:2,g:'部分不达标',sig:'red',d:'信息不足：全篇转写无任何英语能力考察或候选人英语相关表述，唯一间接关联是第一家公司"涉及到了一些外汇结算"（出口占比96%），但外汇结算不等于英语应用能力。按保守原则评2分，录用前需补测。'},
+      {n:'3. 熟悉国家会计法规、税法及财务报表编制要求（硬性要求）',w:'8.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'税务法规储备扎实：出口退税（"全部出口，没有内销的，内销很少，一年也就200-300万"）、差额纳税（"我们开差额纳税"）、进项留抵处理（物业"销项当月不认证"）、印花税免征（"安保行业，他印花税也是免征的"）、退役军人减免税款政策均能展开细节；面试官结论"你既然是做了这么多年，刚才问的这几个问题，我觉得专业上没有问题"。'},
+      {n:'4. 有会计核算/纳税申报实操经验，熟悉一般纳税人与小规模纳税人的核算与计税规则（硬性要求）',w:'8.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'全链条实操：第一家公司出纳→总账会计→成本核算轮岗（"干了一年出来之后就干的那个总账会计，然后最后又做的那个成本核算"）；第二家集团记账报税审核（"他们记账报税的审核"、"往统计局那边报的一些报表的审核"）；汇算清缴参与调账（"主要就是指调业务招待费这一块"），一般纳税人规则熟悉（专票认证、留抵），面试官确认"确实是这么办…你确实是真正做过汇缴"。小规模纳税人规则未直接展开，但集团30家分公司子公司含多类型主体，判定覆盖。'},
+      {n:'5. 具备较强的逻辑思维能力，能够快速处理多平台、多店铺的财务数据（核心能力）',w:'8.3%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'汇缴切入场景题首轮理解偏差（答成"费用调整、想让利润"方向），经面试官三次引导后给出正确路径："电子税务局，他那个系统里…先把去年一整年的导出来…没有来票这块就先暂估进去，他只要在那个5月31号汇算清缴前"——思路真实但依赖引导。多主体数据经验有（30家分公司子公司、十几个网银账户、前公司"四五十个网银"），但电商多平台多店铺结算规则为零，逻辑迁移能力待验证。'},
+      {n:'6. 能熟练运用Excel等数据分析工具，能用办公软件处理庞大数据量，完成复杂的数据核对与分析（核心能力）',w:'8.3%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'有重数据量表格实操："我们之前用比较复杂一点的，就是我们报价给客户报价，因为要核算每一个零部件的那个成本结算的话，我们那个工作量是很大"，年销售额过亿的零部件级成本核算；但未提及具体函数/透视表等技能，面试官也仅带过"常用的这一些（公式）"。面对公司"十几万行数据"场景的承受力未验证，评合格线。'},
+      {n:'7. 熟悉ERP系统以及财务软件（用友/金蝶等）操作',w:'8.3%',s:2,g:'部分不达标',sig:'red',d:'信息不足：转写中候选人未提及任何ERP或用友/金蝶等财务软件使用经历，面试官也未考察。其10年制造业+集团财务经历中大概率接触过财务软件，但按保守评分原则评2分，需上机验证补测。'},
+      {n:'8. 具备良好的抗压能力，能有效控制情绪，不因压力产生负面情绪，保持积极心态',w:'8.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'历史抗压实证：年底结算"加班到十一二点"、疫情后接手补账"六点下班，加到10点…半个多月"，自评"财务人都觉得财务加班很正常"；面对面试官"一个月加二三十个小时班，刚开始三四十个小时"的压力预沟通未退缩，接受调休/加班费机制；情绪管理自述"性格比较直爽，有事就说出来沟通解决"。家庭支持系统完备（婆婆与孩子爸爸帮带），后顾之忧少。'},
+      {n:'9. 有良好的沟通/协作能力，能与本部门及业务部门保持良好有效沟通',w:'8.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'"性格属于那种比较直爽一点的，有事就说出来沟通解决"——冲突处理方式健康；面试中对敏感问题（内外账、社保不交、老板小账）均坦诚作答，互动顺畅；主动提出资源对接（"可以到时候帮我们打听打听"招行薪酬软件）、主动了解公司业务（平台数量、外币核算、统计报表、税务组分工），沟通意愿与主动性得到体现。'},
+      {n:'10. 具备较好的理解能力与执行力，对安排的工作能理解并执行',w:'8.3%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'汇缴切入题出现明显理解偏差（把"找无票成本数据"听成"调整利润"），需面试官反复澄清后才进入正轨，中途多次"您说…对对对"确认式应答；最终能理解意图并执行出可行方案，但理解速度中等，面对快节奏多任务环境的理解效率需入职观察。'},
+      {n:'11. 具备较好责任心，注重细节，对数据敏感，确保核算工作的准确性',w:'8.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'岗位性质即细节把关：第二段工作承担"网银…录入授权审核…很重的审核"、"记账报税的审核"、"往统计局那边报的报表的审核"——审核岗是差错最后防线，长期胜任说明细节敏感度可靠；对社保稽查、残保金（"这两年查的很严"）等合规风险点有主动跟踪意识。'},
+      {n:'12. 有解决问题的意识，面对问题不装作视而不见，没有解决方案时会向上求取资源支持',w:'8.3%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'面对难题不回避：汇缴切入题在无现成答案时持续配合思考而非放弃；有协助应对省局抽查的经历（"他给我打电话问我们…写了个说明，就没再找"）；主动帮公司对接招商银行薪酬系统资源。但整体偏流程执行型（"我们有一个表，每个月账务完成之后会看费用超不超"），缺少主动发现并定义问题的案例，向上求取资源的主动性中等。'}
+    ]
+  },
+  {
+    id:13,
+    name:'孙丛丛',
+    realName:'孙丛丛',
+    position:'财务专员',
+    interviewer:'赵丽华',
+    date:'2026-09-01',
+    duration:'约28分钟',
+    score:73,
+    grade:'pending',
+    gradeText:'待定',
+    waterLevel:'略有提升',
+    redLines:'none',
+    redLineText:'四项红线均未触发：诚信方面候选人坦承线上线下业务、内外账口径、社保缴纳安排等敏感话题，未发现造假迹象；文化方面对加班与工作强度态度务实坦诚（可接受月加班20小时左右、与既往相当），未拒绝24天工作制节奏；核心能力项（多平台数据处理、Excel大数据核算）均3分，未触及≤2分红线；态度积极，多次主动提问（加班安排、AI成本、薪资社保），无消极敷衍表现。备注：候选人转写自报姓名"孙琼凤"与系统登记"孙丛丛"不一致、从业年限表述含混（"50多年"），疑为转写误差，属于核验事项而非诚信问题，需以原始录音复核。',
+    advantages:[
+      '税务全流程实操与筹划能力显著超出岗位要求：5年独自承担全公司纳税申报（"税务上……全部是我来做"），覆盖一般纳税人/小规模（简易计税）多主体，做过残保金筹划、简易/一般计税选择（36个月锁定）、小微企业政策取舍（存货超7000万导致5000万资产标准失守）、个税专项扣除全员落地',
+      '系统化建设与业财融合思维：2021年从零搭建财务制度与预算风控体系，将核算指标内嵌ERP实现多业务线实时监督，能提出"驾驶舱/数据面板"式指标化监控方案，契合公司向核算BP方向发展的诉求',
+      '稳定与抗压有实证：银河药业5年高压（内外账+税务+制度+决策参与）下从基础会计晋升财务主管，情绪稳定、沟通坦诚，主动确认加班费与假期安排，务实理性'
+    ],
+    risks:[
+      {text:'学历硬性要求信息不足：整场面试未涉及学历与专业信息，全日制专科及以上+财务相关专业无法确认达标，录用前必须核验证书原件',level:'mid'},
+      {text:'电商多平台经验偏浅：线上业务2024年10月才起步、自认"不是特别深入"，与大趣多平台多店铺核心场景存在适应期，是前两任失败的高发区',level:'mid'},
+      {text:'Excel/大数据处理能力未验证：转写无任何Excel函数/透视表/大数据核对技能展示，电商场景十几万行账单的核对效率需上机补测',level:'mid'},
+      {text:'"财务主管→专员"降级适配风险：曾管理7人财务团队，入职专员岗需确认其长期心态；当前到手薪资约6000元，若岗位内容与成长预期（税务方向/BP）不匹配易再流失',level:'mid'}
+    ],
+    cultureFit:'候选人在银河药业长期高负荷运转（内外账+全税种申报+制度搭建+决策参与），对加班强度预期务实（可接受月加班约20小时、与既往相当），主动询问加班费、假期、食堂、社保缴纳等细节，沟通直接坦诚，符合大趣结果导向、快节奏的文化风格；其系统化提效思路（ERP指标化、AI成本考量）与公司"用AI优化流程降加班"的方向同频。需注意两点：①转写未直接确认其对24天工作制（月休6-7天、无法定节假日）的接受度，需在复试明确；②"财务主管→专员"的心态转换是其适应快节奏的最大变量，须用发展路径对冲降级感。',
+    benchmark:'与现有核算骨干相比：税务全流程实操与制度体系搭建能力更强，可补强税务组"事务所偏弱"的短板（面试官已流露税务方向增员意向）；但电商多平台店铺结算规则、平台数据报送口径的熟悉度低于内部电商核算熟手（候选人自认线上"不是特别深入"），前期多店铺对账产出速度预计慢于内部老员工。整体属"专业成熟度高于同岗、电商场景熟悉度需补课"的类型，与近期用人失败案例（电商零基础者）相比，其系统化学习能力强、抗压有实证，风险等级更低。',
+    training:'第1个月：由带教老师按已梳理流程讲解平台对账规则（11+店铺账单核对、平台数据报送口径、线下退款差异处理），同步上机验证Excel与ERP实操；第2个月：独立承担1-2个平台全流程核算，主管周复盘纠偏；第3个月：扩展至多平台并行、达到出表节奏，并鼓励输出流程优化点。若定岗税务方向：第2-3个月并行安排一般纳税人/小规模多主体申报交接与筹划复盘，优先发挥其税务长板。',
+    suggestedLevel:'P3',
+    suggestedSalary:'试用期综合月薪 6-7K（P3底薪+绩效+岗位工资，不含加班费）；候选人在职到手约6000元，此区间可形成有效吸引力；若定岗税务方向或复试表现突出，可上探P3高段',
+    negotiation:'筹码：5年税务全流程+制度体系搭建+ERP系统化经验，可直接补强税务组或作为核算BP培养对象；5年单司稳定性与晋升轨迹显示成长意愿；薪资锚点低（当前到手约6000元），对齐成本低。风险点：①"财务主管→专员"降级心理落差，若岗位内容与成长预期不符易流失；②电商多平台深度有限，需接受前3个月适应期；③学历/英语/Excel三项信息盲区未核验。建议用"税务方向培养+职级晋升通道+加班费与提报奖励"组合沟通，弱化降级感。',
+    decision:'pending',
+    decisionText:'待定',
+    summary:'5年银河药业从基础会计做到财务主管，独自承担全税种申报与税务筹划（简易计税选择、残保金筹划、小微企业政策取舍），从零搭建财务制度与预算风控体系，核算指标内嵌ERP实现多业务线实时监督，专业成熟度显著高于专员岗要求，且具备"核算BP/业财融合"所需的理解力与沟通力。主要不确定性：学历硬性要求转写未核验（信息不足）、英语与Excel技能零信息、电商线上经验偏浅（2024年10月起步、自认"不是特别深入"）、"主管→专员"降级的稳定性与心态风险。综合73分待定：专业底子足以胜任，需完成学历核验与Excel/英语补测、明确电商适应预期与岗位定位后再定offer，否则存在硬性不达标与早期流失的双重风险。',
+    finalAdvice:'1、录用前必须核验学历证书原件（全日制专科及以上、财务/会计/审计/税务相关专业）——转写全程未涉及学历信息，硬性要求不得默认通过；\n2、补测两项盲区：Excel大数据核对上机测试（模拟多店铺十几万行账单核对）+英语基础（如岗位涉及英文账单/平台后台）；\n3、岗位定位与候选人二次确认：其最强项是税务全流程（可补强税务组"事务所偏弱"短板），若走内部核算BP方向需明确"专员级执行+向BP培养"路径，防止"财务主管→专员"降级心理落差；\n4、电商适应预期对齐：其线上业务2024年10月才起步、自认"不是特别深入"，须明确告知大趣多平台多店铺强度与加班现状（核算骨干20-40小时/月、目标降至20小时）、24天工作制，确认接受后再推进；\n5、薪资以"当前到手约6000元"为锚点，P3综合包薪6-7K可形成吸引力，若定岗税务方向可上探P3高段并承诺职级晋升通道；\n6、以原始录音复核候选人姓名（转写自称"孙琼凤"）与从业年限表述（"50多年"疑为转写误差），确保身份与履历一致后再定档。',
+    interviewQuality:{
+      score:70,
+      gradeText:'良好',
+      coverage:[
+        {name:'学历专业',status:'none'},
+        {name:'英语基础',status:'none'},
+        {name:'会计法规/税法/报表',status:'full'},
+        {name:'核算/纳税申报实操',status:'full'},
+        {name:'逻辑思维/多平台数据处理',status:'partial'},
+        {name:'Excel/大数据量核对分析',status:'none'},
+        {name:'ERP/财务软件',status:'full'},
+        {name:'抗压能力',status:'partial'},
+        {name:'沟通协作',status:'partial'},
+        {name:'理解与执行力',status:'partial'},
+        {name:'责任心/细节敏感度',status:'partial'},
+        {name:'解决问题意识',status:'partial'}
+      ],
+      strengths:[
+        '专业追问扎实：计税方式选择（简易/一般计税36个月锁定）、残保金筹划、小微企业放弃原因（存货7000万vs资产5000万标准）、内外账口径、电商报送新规等关键点层层深挖，交叉验证了候选人"全部是我来做"等陈述的真实性',
+        '双向信息对称好：面试官坦诚公司加班现状（核算骨干20-40小时/月、AI优化降加班目标）与岗位方向（税务组补强/内部核算BP），候选人务实回应加班接受度，入职预期管理到位',
+        '开放性探讨深入：围绕"业财融合/核算BP"展开高质量双向讨论，顺带考察了候选人的系统化思维与理解表达能力'
+      ],
+      weaknesses:[
+        {title:'硬性要求与核心技能零考察',effect:'学历专业（硬性）、英语、Excel三项画像要求全程未涉及，其中学历为硬性要求，导致评估信息不完整，只能保守评分'},
+        {title:'缺少场景化/行为化测试',effect:'多平台数据处理、Excel大数据核对无上机或案例测试，仅凭自述与讨论推断能力，判断依据偏弱'},
+        {title:'转录质量影响评估',effect:'候选人姓名（孙琼凤/孙丛丛）、从业年限（"50多年"）等关键信息存在转写误差，需以原始录音复核后再定档'}
+      ],
+      questionQuality:{
+        behaviorRatio:'约20%',
+        behaviorClass:'warn',
+        probingDepth:'较深',
+        probingClass:'ok',
+        probingDesc:'对税务筹划、计税方式、制度搭建、库存周转、预算管控等专业点连续多层追问，验证了实操真实性；但缺少STAR式行为面试与上机测试。',
+        candidateSpace:'充分',
+        spaceClass:'ok',
+        spaceDesc:'候选人多次主动提问（加班安排、AI成本、食堂、薪资社保），后段还就加班强度与面试官展开对等探讨，表达空间充分。'
+      },
+      rhythm:{
+        timeAllocation:'前半段（约14分钟）经历与业务线核验（博纳内账→银河药业主管晋升路径、双模块三业务线构成），中段（约10分钟）税务筹划、制度、库存周转、费用管控深挖，后段（约4分钟）岗位方向探讨与加班/AI成本讨论。',
+        candidateQuestion:'候选人提问4个以上：公司业务与平台构成、加班费与假期安排、食堂与上班时间、薪资社保缴纳基数、AI优化成本，聚焦待遇与工作强度，务实理性、风险规避意识强。'
+      },
+      suggestions:[
+        '开场先核验硬性条件：学历证书原件、专业、英语水平，避免"硬性要求信息不足"导致评分失真',
+        '增加场景化测试：Excel大数据核对上机（模拟多店铺十几万行账单）或电商对账案例题（平台数据报送差异、线下退款差异处理）',
+        '复试明确岗位定位（税务方向/内部核算BP）与"主管→专员"心态、24天工作制接受度、薪资预期，防止降级落差流失',
+        '以原始录音复核候选人姓名与从业年限，确保身份履历一致后再定档'
+      ]
+    },
+    dimensions:[
+      {n:'1. 全日制专科及以上学历，财务、会计、审计、税务等相关专业（硬性要求）',w:'8.3%',s:2,g:'部分不达标（信息不足）',sig:'red',d:'信息不足：整场面试未涉及学历与专业信息，候选人仅介绍工作经历（"之前的话在会计行业的工作经验大约是啊50多年"——原文疑为转写误差，应指五年多或十多年）。硬性要求无法确认达标，按保守原则评2分，录用前必须核验全日制专科及以上学历证书原件及财务相关专业。'},
+      {n:'2. 有良好的英语基础',w:'8.3%',s:2,g:'部分不达标（信息不足）',sig:'red',d:'信息不足：全程无英语能力考察或候选人英语相关表述，唯一间接关联是电商平台业务（"线上模块的话是主要是拼多多啊，京东、天猫这些平台的"），但不等于英语应用能力。按保守原则评2分，如岗位涉及英文账单/平台后台需补测。'},
+      {n:'3. 熟悉国家会计法规、税法及财务报表编制要求（硬性要求）',w:'8.3%',s:5,g:'显著超出画像要求',sig:'green',d:'税法应用深度突出：独立参与计税方式选择（"是有一个可以选择简易计税的收入支点……选择了简易计税之后36个月不能变更"）、残保金筹划（"合作了……两家那个残保金筹划的中介"）、小微企业政策取舍（"企业规模放弃小微企业之后……存货已经超了7000多万了，所以说组织谈的5000万早就已经打不住了"——准确掌握资产总额5000万标准）、个税专项附加扣除全员落地（"邀请了全员去填写这个专项附加扣除"）、内外报表口径区分（"财务客户的财务报表……就是三大表，但是对财（务）对业务来看的话，他可能还要更明细的去看我的收入来源是哪些"）。'},
+      {n:'4. 有会计核算/纳税申报实操经验，熟悉一般纳税人与小规模纳税人的核算与计税规则（硬性要求）',w:'8.3%',s:5,g:'显著超出画像要求',sig:'green',d:'5年全盘核算与申报实操，税务申报由其一人承担（面试官"税务上。好像会计来做，还是你来做哦？"——候选人"全部是我来做"）；覆盖多主体多计税方式（"现在的话是有两个公司……一个一个，一般大份人，一个小份的"——即一般纳税人与小规模纳税人，业务模块不同分别适用计税方式），内外账"口径是一致"；负责两个业务模块、三条业务线（线下终端+医院、线上拼多多/京东/天猫）的收入与费用核算。'},
+      {n:'5. 具备较强的逻辑思维能力，能够快速处理多平台、多店铺的财务数据（核心能力）',w:'8.3%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'管理两个业务模块、至少六条业务线（"我们还有至少是在六条业务线"）、线上店铺11个左右（"线上店铺是11个"），通过ERP系统化处理多线数据（"把通过一些核算指标放在了ERP里面去"、"所有的运行都是从ERP走的……从货的入库到出库，所有的那个数据流都存在（ERP）"）；但线上电商经验偏浅（"我们是24年10月份才开始做那个线上"、被问及线上平台时自认"对，但是不是特别深入吧"），面对大趣多平台多店铺的核心场景，逻辑迁移能力需验证，评合格线。'},
+      {n:'6. 能熟练运用Excel等数据分析工具，能用办公软件处理庞大数据量，完成复杂的数据核对与分析（核心能力）',w:'8.3%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'信息不足：转写未涉及Excel函数/透视表/大数据量核对的具体技能展示，其数据处理主要依托ERP与业务报告（"有一个业务组，它的收入分析那个业务报告也全部是（AI生成）"，财务侧AI"用的比较少一些"）；长期输出多业务线报表推断具备基础工具能力，但电商场景十几万行账单数据的处理效率未验证，需上机补测，评合格线。'},
+      {n:'7. 熟悉ERP系统以及财务软件（用友/金蝶等）操作',w:'8.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'ERP深度使用：核算指标内嵌ERP实现实时监督（"通过一些核算指标，放在了ERP里面去。ERP的话，它能够监督……所有的运行都是从ERP走的，从货的入库到出库，所有的那个数据流都存在（ERP）"），库存周转由ERP自动输出作为考核依据（"其实在ERP就已经能输出过去了……考核的话是按月度去考核"）；未点名用友/金蝶，但ERP实操深度满足画像要求。'},
+      {n:'8. 具备良好的抗压能力，能有效控制情绪，不因压力产生负面情绪，保持积极心态',w:'8.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'高压下5年成长实证：银河药业"工作压力也比较大"，仍从基础会计晋升财务主管，同时承担内外账、税务申报、制度搭建与决策参与；面对面试官加班强度追问回答务实平稳（可接受"20个小时左右，就是跟之前差不多"），并主动确认加班费与假期安排（"加班费的话……20块钱一个小时……年末会根据加班的情况可以加休"），情绪稳定、无负面表达。'},
+      {n:'9. 有良好的沟通/协作能力，能与本部门及业务部门保持良好有效沟通',w:'8.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'跨部门协作实证：与业务端协同计税方式选择（"某一个产品进场的时候，财务就是开始参与了，就是我们选择哪种计税方式"）、费用预算"跟收入去做好搭配"、对接人事招聘实习生（"是人事那边给对接了一个学校，然后招聘了两个还不错的那个实习生"）、参与公司决策（"公司的一些……决策的参与"）；面试中与面试官就BP方向、电商新规展开双向深入探讨，沟通顺畅。'},
+      {n:'10. 具备较好的理解能力与执行力，对安排的工作能理解并执行',w:'8.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'执行力实证：2021年入职即从零搭建财务制度（"他是21年成立的……我的财务的进场时间的话是9月份，我是10月份入职"），建立报销、费用标准与风控预算体系（"今年年初吧，才把那个比较完善的风控制度建立起来，然后开始做预算"）；理解力：迅速领会面试官"核算BP/业财融合"方向并给出体系化回应（"我们尽量去把整个库存拉齐……把整个指标化……做一个驾驶舱……持续监控"）。'},
+      {n:'11. 具备较好责任心，注重细节，对数据敏感，确保核算工作的准确性',w:'8.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'制度与口径管理体现细节意识：建立输入/支出/对外数据口径（"从开始的一些输入的口径，然后支出的口径……对外数据的一些口径的那个确认执行"）、报销管控（"报销的话是一定要有发票，然后一定要有那个报销单"）、内外账"口径是一致"；数据敏感度高——存货超7000万即判断小微企业5000万资产标准"早就已经打不住了"；离职前完成梯队培养与交接（出纳转核算、两名实习生）。'},
+      {n:'12. 有解决问题的意识，面对问题不装作视而不见，没有解决方案时会向上求取资源支持',w:'8.3%',s:4,g:'完全符合且有亮点',sig:'green',d:'系统化解决人力不足问题（"因为整体的业务盘比较大……我们财务的话其实只有四个核算会计……做的话我们是忙不过来，所以说就是把通过一些核算指标放在了ERP里面去"）；主动引入外部资源——残保金筹划中介（"合作了……两家残保金筹划的中介"）；关注成本效益（追问AI优化成本"用AI去做优化，那我需要成本的考虑"）；针对社保新规、电商报送新规主动向面试官求证应对口径，具备向上求取资源支持的习惯。'}
+    ]
+  },
+  {
+    id:14,
+    name:'刘明扬',
+    realName:'刘明扬',
+    position:'新媒体运营-国内',
+    interviewer:'刘慧敏（业务方负责人、部门主管共同面试）',
+    date:'2026-09-01',
+    duration:'约41分钟',
+    score:60,
+    grade:'pending',
+    gradeText:'待定',
+    waterLevel:'持平',
+    redLines:'none',
+    redLineText:'未触发。诚信红线：猫粮电商为候选人临时举例，被追问后主动澄清"我没开过，刚才我随便举个例子"，无隐瞒造假；文化红线：未触发（休息制度已介绍，候选人未表抵触）；能力红线：第5项（消费电子/摄影器材/电商类目经验）仅2分，但该项为"优先项"而非核心硬性要求，核心项均≥3分，未触发；态度红线：未触发，回乡动机真实、提问务实。',
+    advantages:[
+      '抖音内容运营功底扎实：4年从业、月产约80条内容、独立负责2-3个矩阵账号并新起号至四五万粉，掌握2秒/5秒跳出与完播率优化，爆款标题文案具复制基因（"男人敢对你不忠，你就让他一辈子抬不起头"获1.19万赞）',
+      '文案撰写与开头设计能力突出：电影解说时期负责"把故事理清、开头结尾尽量精简吸引人"，情感IP时期"逐字逐字去给他设计开头的那句话"并结合口播者语速调整，内容感知有跨赛道找灵感的方法论（"去看母婴赛道或者跟猫粮完全不相干的一些赛道……找吸引人的新的点"）',
+      '数据敏感度与迭代意识可迁移：专门建测试号"只发开头七八秒，看哪个跑得好再用到大号做微调"（A/B验证）、通过更换新封面撬动老视频流量、掌握同质化内容周期规律，数据下滑时可从跳出率/内容重复度/封面违规多维度归因'
+    ],
+    risks:[
+      {text:'类目经验空白：无消费电子/摄影器材/电商从业经验，不知道APO，镜头产品知识自认"断档"，对岗位电商属性理解有偏差（"我以为可能偏电商多一点"），上手期预计较长', level:'high'},
+      {text:'平台覆盖单一：既往仅深耕抖音，自认B站、小红书"推流逻辑我可能需要重新理一下思路"，视频号"我们不负责微信的"，与岗位"熟练掌握抖音、小红书、视频号"要求存在明显差距', level:'high'},
+      {text:'数据复盘体系化不足：不关注3秒5秒留存率（"那个时候我还不是特别注意这个点"），前司KPI"就是看每个月能不能出爆款"，无营销活动策划-执行-复盘-迭代的完整闭环经验；沟通表达偏散、跨部门协同证据薄弱', level:'mid'}
+    ],
+    cultureFit:'候选人经历过大小周及第二家公司"黑白颠倒"无固定时间的作息，对24天工作制、无法定节假日的高强度出勤有一定耐受基础；曾在"不出爆款无提成"的结果导向环境中工作并产出，与公司结果导向文化匹配度尚可；回乡动机真实（"还是想家"、本地有高中同学），稳定性预期较好。但其全程以获客转化视角工作，转向品牌内容视角+摄影器材垂直类目后，快节奏下的学习曲线与抗压表现仍需试用期观察验证。',
+    benchmark:'与内部新媒体运营岗对标：候选人的抖音爆款方法论与文案功底不弱于现有P3执行层，且矩阵账号实操经验完整；但缺少内部同事具备的3C镜头产品知识与多平台（小红书图文、B站长视频、视频号）实操能力。内部成熟运营可直接承接官方账号矩阵，候选人预计需要1-2个月类目与平台补课期，短期产出低于内部平均水位。',
+    training:'入职后前2周集中补课：全量体验在售镜头产品（含实拍），输出"技术语言转营销语言"对照表；跟内部摄影师学习器材参数与无人机操作；第1个月由主管带教小红书图文与B站长视频的平台逻辑及发布规范。设置30/60/90天里程碑：30天独立产出三平台内容、60天单条数据达标、90天接手官方账号矩阵；转正考核绑定三平台数据增长指标。',
+    suggestedLevel:'P3（试用期，视多平台补课与类目学习曲线决定转正）',
+    suggestedSalary:'试用期综合月薪5-5.5K（P3底薪+绩效+岗位工资）；候选人成都现到手约4300-5000元且回乡意愿明确，此区间具备吸引力；不建议高于P3标准，若作品核验与多平台测试均达标可按P3中段执行',
+    negotiation:'筹码：候选人成都现薪仅约5K/月且回乡动机强（本地offer稀缺），薪资谈判空间大；其抖音爆款能力对品牌放量有直接价值。风险：候选人对岗位理解偏电商获客（后经面试官澄清为品牌内容运营），入职后若发现是纯品牌视角+高节奏出勤，存在预期落差离职风险；发offer前须书面确认岗位性质、考核方式与出勤制度，并以爆款后台数据截图核验作为录用前置条件。',
+    decision:'pending',
+    decisionText:'待定',
+    summary:'刘明扬具备4年抖音内容运营与编导经验、扎实的爆款文案功底和账号实操能力（月产80条、独立负责2-3个账号、开头A/B测试），达标配亮点；但平台覆盖仅限抖音，小红书/B站/视频号需从零补课，无消费电子与摄影器材类目经验（不知晓APO、产品知识自认断档），数据复盘停留在爆款直觉层面、缺乏体系化方法论。总分60分处于待定区间（55-74），无红线触发。建议进入复试，前置作品核验+多平台限时测试通过后可按P3定级，重点观察3个月类目学习曲线。',
+    finalAdvice:'建议进入复试，暂缓直接录用：总分60分（待定区间），核心缺口为类目经验空白与多平台能力单一\n录用前置条件（一周内完成）：提供爆款视频后台数据截图与作品合集，核验"月产80条""平均点赞过万"业绩；完成小红书图文限时测试（给一款镜头出选题+标题+正文框架）与B站长视频选题方案\n发offer前必须确认：对24天工作制、无法定节假日、早9晚6午休1小时的明确接受（书面确认）；薪资预期（现薪约5K，淄博P3区间有吸引力）；无人机与器材知识的学习意愿\n如录用：设30/60/90天里程碑，前2周安排产品与平台补课，由主管带教小红书/B站规范；转正考核绑定三平台数据增长，提前转正可冲，若2个月内类目理解无起色及时止损\n合规提醒：本场面试存在"你结婚了吗""你对象是淄博的吗"等婚育提问，后续面试必须避免（就业歧视风险）；候选人系内部员工朋友（高中同学关系），评分时应剔除关系因素、以能力为准',
+    interviewQuality:{
+      score:74,
+      gradeText:'良好',
+      coverage:[
+        {name:'摄影基础与学历专业（画像1）', status:'full'},
+        {name:'新媒体平台运营经验（画像2）', status:'full'},
+        {name:'数据复盘与策略迭代（画像3）', status:'partial'},
+        {name:'沟通统筹与抗压（画像4）', status:'partial'},
+        {name:'器材/电商类目经验（画像5）', status:'partial'},
+        {name:'文案与内容感知（画像6）', status:'partial'}
+      ],
+      strengths:[
+        '现场情境题设计优秀：35mm F0.95镜头"完全不了解的产品三天出内容"、手动头三平台首条内容规划，直接模拟岗位真实场景，有效暴露候选人类目短板与思维迁移能力',
+        '要求候选人自选"完全负责"的爆款视频做选题→脚本→拍摄→数据全链路拆解，并当场打开账号后台（"您可以点那个最热"）交叉验证真实性',
+        '追问有层次：从留存率→爆款定义→同质化数据规律→KPI构成→数据下滑归因逐层下钻，验证了数据敏感度的真实水位'
+      ],
+      weaknesses:[
+        {title:'违规婚育与私人关系提问', effect:'面试官询问"你结婚了吗""你对象是淄博的吗""你跟宇轩是朋友吗"，存在就业歧视合规风险；且内推关系信息可能影响评估客观性，评分时应予剔除'},
+        {title:'关键业绩证据未落实', effect:'候选人表示"数据我应该有截图，但是现在找的话可能有点麻烦"后未坚持索取，爆款业绩与月产80条等核心数据缺乏证据链，仅靠口头与账号后台粗验'},
+        {title:'多平台实操与薪资预期未验证', effect:'小红书/B站/视频号是岗位核心，但未做任何非抖音平台的具体测试；薪资预期、24天工作制接受度仅在末段单向介绍制度，未获候选人明确表态'}
+      ],
+      questionQuality:{
+        behaviorRatio:'约55%',
+        behaviorClass:'ok',
+        probingDepth:'较深',
+        probingClass:'ok',
+        probingDesc:'对爆款视频数据、3秒5秒留存、账号角色定位、KPI构成、播放量下滑归因连续追问，并用账号后台现场交叉验证；但对"完全负责"的边界核验不足——候选人对2.8万赞视频先称"那个可能不是我"，未进一步厘清其个人贡献边界。',
+        candidateSpace:'充分',
+        spaceClass:'ok',
+        spaceDesc:'候选人可自主挑选案例、主动追问岗位性质（获客vs品牌、接手vs从零做）、业务范围与试用期薪资，双向交流充分，展示真实求职意愿。'
+      },
+      rhythm:{
+        timeAllocation:'前段（约8分钟）经历与离职原因核验，中段（约25分钟）爆款视频拆解+数据能力+平台认知+两道现场情境题，末段（约8分钟）岗位/公司介绍、休息晋升薪酬制度说明与候选人提问。',
+        candidateQuestion:'候选人主动追问：岗位是品牌内容还是电商引流、接手已有账号还是0-1、业务范围（获知"只做进口镜头"）、试用期薪资是否打折，问题务实聚焦，求职意愿真实。'
+      },
+      suggestions:[
+        '后续面试严禁婚育、婚恋对象等提问（"你结婚了吗""你对象是淄博的吗"），规避就业歧视风险；内推关系不应影响评分',
+        '要求候选人一周内提供爆款视频后台数据截图与作品合集，核验"月产80条""平均点赞过万"等关键业绩后再定档',
+        '复试增加多平台限时测试：小红书图文笔记（镜头选题+标题+正文框架）与B站长视频选题方案，补齐非抖音平台能力验证',
+        '复试确认薪资预期（成都现薪约5K）、对24天工作制与无法定节假日的接受度、器材知识学习意愿，防止入职后预期落差流失'
+      ]
+    },
+    dimensions:[
+      {n:'1. 有摄影基础，本科及以上学历，市场营销、新媒体等相关专业优先',w:'16.7%',s:4,g:'完全符合且有亮点',sig:'green',d:'学历专业达标："2022年从四川传媒学院毕业……专业是广播电视编导"，本科且属传媒/新媒体相关专业（文艺编导并入广播电视编导）。摄影基础具备但非强项："相机的话，基础的一些摄影是没问题的，然后包括一些基础的灯光照明也是没问题"；短板明确——"无人机我不熟练……在成都是需要考证的"，且镜头产品知识"可能感觉已经有点断档了……最近这几年我干的也不是这个方向的东西"。有基础、有短板，评4分。'},
+      {n:'2. 拥有1年及以上国内新媒体、品牌营销、社媒推广相关工作经验，熟练掌握抖音、小红书、视频号等主流平台运营规则',w:'16.7%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'经验年限远超要求（2022年毕业至今4年：海清韵传媒做MCN/泛娱乐/TVC/短剧/信息流/代运营，千趣悦做情感IP矩阵运营），抖音深度扎实——月产约80条内容、独立负责2-3个账号、掌握"2秒跳出跟5秒的关播"与完播率权重变化、爆款标准"不投流至少破10万播放"。但平台覆盖严重单一："都是抖音。他视频号也有发，但是那个我们不负责微信的"；对岗位要求的其他平台自认"包括b站跟小红书的推流……我可能需要去重新理一下思路"。多平台熟练度不达标，仅抖音单项撑起合格线，评3分。'},
+      {n:'3. 具备扎实的数据复盘能力，能够独立完成营销活动策划、落地执行、数据复盘及策略迭代',w:'16.7%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'有数据敏感度与迭代动作：视频播放量跌至日常20%时的归因路径清晰——"拆解完了之后，从这个2秒5秒，然后再去看它内容的一个重复度……包括看画面上的内容，一个封面是否涉及违规"；策略迭代有实证——"专门就是建一个账号，然后只发开头，大概七八秒左右……看哪个跑的好，我们就有可能会用到大号了"（开头A/B测试）、"当时刚换了一个新封面"撬动老视频；掌握同质化周期规律（"连着发两三条的话，它的数据就不会好，而且会很差"）。但体系化不足：被问"3秒、5秒的一个留存率大概是多少"时答"那份工作的时候，我还不是特别注意这个点"；前司KPI"就是看每个月能不能出爆款"，无完播/留存/封面的系统考核；案例数据表述含糊（"现在一般还是4.5到4.3左右……现在是5.25"），且无营销活动策划与数据复盘的完整闭环案例，评3分。'},
+      {n:'4. 具备优秀的沟通表达、统筹协调及落地执行能力，擅长跨部门协同配合；抗压能力强',w:'16.7%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'执行落地尚可：在"运营做主导"模式下独立负责2-3个矩阵账号，并新起小号"于老师和千金月"至四五万粉；团队有分工（提成"编导、摄像、IP、后期四个人去分"）。但沟通表达偏散——被要求拆解爆款视频时反问"还是挺多的，要要怎么给您找"，需面试官两次引导；回答35mm镜头现场题时表述反复绕圈；对2.8万赞视频先称"那个可能不是我"，个人贡献边界模糊。跨部门协同证据薄弱：仅提及与销售"挂钩"但无直接协同案例。抗压有间接支撑（第二家公司"基本上没有……黑白颠倒的"、逢年过节囤量加班一天），无高压项目实证，评3分。'},
+      {n:'5. 有消费电子、摄影器材、电商类目相关从业经验者优先',w:'16.7%',s:2,g:'部分不达标',sig:'red',d:'无相关类目经验：既往为泛娱乐MCN、电影解说（版权二创）、情感IP获客，均与消费电子/摄影器材/电商无关。产品知识自认断档（"这几年我干的也不是这个方向的东西"），不知晓APO（"我不是特别（了解）"）。电商关联为零——被问及猫粮电商经历时澄清"我没开过，刚才我随便举个例子"，且对岗位属性理解偏差（"我刚开始来的时候……以为是可能偏电商多一点"）。现场题（35mm F0.95三天出内容）第一反应"通过故事去植入……偏TVC一点"，被限定品牌官方账号后调整为"把能打的点打出来"+借希区柯克变焦热点结合，思路可迁移但深度不足、且默认多视频单卖点拆分，未见对目标人群的洞察，评2分。该项为优先项而非硬性要求，故不触发能力红线。'},
+      {n:'6. 具备良好的文案撰写能力、内容感知能力及商务沟通能力',w:'16.7%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'文案撰写是相对亮点：电影解说时期"把故事理清，然后在开头或者说结尾……做到精简，做到能吸引人"；情感IP时期"抠字眼抠的会比较细……逐字逐字去给他设计开头的那句话"并结合老师语速；爆款标题具复制基因（"男人敢对你不忠，你就让他一辈子抬不起头"，1.19万赞）。内容感知有方法论雏形："去看可能母婴赛道或者说是跟这个猫粮完全不相干的一些赛道，从那些视频里面去找一些吸引人的新的点"。但短板明显：商务沟通能力全程未考察、信息不足；日常关注账号仅"UGC泛娱乐的一些……包括剧情类的，然后有的是段子类的"，与3C器材内容调性距离较远，评3分。'}
+    ]
+  },
+  {
+    id:15,
+    name:'孙翰林',
+    realName:'孙翰林',
+    position:'淘宝运营（二手数码业务线）',
+    interviewer:'陈胤绮',
+    date:'2026-09-05',
+    duration:'约75分钟',
+    score:83,
+    grade:'pass',
+    gradeText:'通过',
+    waterLevel:'显著提升',
+    redLines:'none',
+    redLineText:'无红线触发。诚信红线：薪资预期、离职原因、业绩缺口（承认"慌里慌张接手"、7月gap）均如实陈述，未夸大；文化红线：接受24天工作制，出身百秋高强度结果导向环境，未表异议；能力红线：画像核心项最低3分，无≤2分项；态度红线：主动担事、直面客诉与业绩缺口，无逃避表现。',
+    advantages:[
+      '6年电商经验+近亿盘子天猫店独立操盘：百秋唯品会渠道（自担毛利与付费投入）→宝尊CK项目多渠道统筹→现奢品天猫店长（全年net目标8700万-9500万冲刺过亿），远超1-3年经验门槛，运营逻辑与经营意识成熟',
+      '数据敏感、真算得过账：费比管理（单品5%对比全年20%）主动拉付费测试转化、淘客赛马机制（渗透不达标立马换团长）、流量下滑复盘链路完整（链接异常→UV→分渠道→付费ROI→水货冲击），经销商时期"付费投入都是我们自己玩的"',
+      '主动性与经营心态突出："把这个项目当成自己的生意在干"；敢向品牌"大胆提需求"哪怕"两头挨骂"；6月提前洞察核心单品备货缺口并推动global追加，7月90多万gap拆解后在8月补齐反超'
+    ],
+    risks:[
+      {text:'类目跨度大：香水/服饰/奢品→二手3C数码相机，相机产品知识与成色/质保体系需从零积累，仅有消费者视角', level:'mid'},
+      {text:'角色跨度风险：从"中台支撑型店长"（设计/客服/仓储横向对接不归其管理）到"小老板式全盘操盘"（采购定价、供应链、售后发货全管），口头称"都归到我这边我觉得也是能ok的"但无实证', level:'mid'},
+      {text:'稳定性与预期管理：为对象回流淄博，薪资预期（税前1.1万）远低于上海水平（月均18-20K），需防入职后因绩效强挂钩、试用期无五险一金产生心理落差；其口头表述薪资"到手/税前"反复，需书面确认', level:'low'}
+    ],
+    cultureFit:'适配度较高。其一，候选人出身"非常卷"的百秋（无加班调休概念、"加班到10点或11点第二天依然9点到岗"），天然适应快节奏与结果导向；其二，百秋"超额业绩团队分成30%"的机制塑造了其"把项目当自己生意干、年底多拿分红"的经营心态，与大趣绩效与销售额/纯利强挂钩的激励逻辑同构；其三，24天工作制与试用期制度已当面告知，未表异议且主动询问调休分配方式。风险点：大公司分工背景可能对"一个人管全链路"的颗粒度不适配，需在试用期目标中显性验证。',
+    benchmark:'显著高于内部同岗位（淘宝运营）现有人员水平：6年代运营+品牌店长双背景、近亿盘子独立操盘、带3人小团队、P7定级，接近内部业务负责人梯队。与内部人员相比差异在于：内部人员胜在相机品类知识、采购供应链实操与全盘小老板经验，候选人胜在天猫平台精细化运营方法论、付费数据体系与品牌方谈判能力，属互补型水位提升。',
+    training:'1）入职前30天：相机产品知识集训（主流机型/镜头体系、二手成色分级、质保与售后口径），跟陈胤绮二手业务线熟悉采购定价与毛利结构；2）30-60天：独立负责一个淘宝二手店铺，目标写入试用期转正标准（GMV/毛利率/转化率量化）；3）60天后：逐步承接投系4-5个店铺的统筹管理，向S/M级别管理岗发展。画像缺口（品类知识、全盘操盘）均可在实战中补齐，方法论底子好，学习曲线预计较快。',
+    suggestedLevel:'P5（试用期定X6，按转正目标3个月左右转正）',
+    suggestedSalary:'试用期底薪9K-10K；转正后底薪约11K+绩效薪资（绩效与销售额/纯利挂钩），综合12K-15K。候选人自报价前1.1万，在预算范围内。',
+    negotiation:'筹码：回流淄博意愿强且明确"既然回来了就不要异地"、优先淄博定居买房，求职动机扎实；薪资预期比其上海水平（月均18-20K）大幅让步，看重的是长期发展与年底分红，谈判空间充足。风险：①候选人习惯"底薪+年终评级分红"结构，需提前书面讲清试用期无五险一金、转正后才有绩效薪资的规则，避免入职即落差；②需在offer中写明量化转正目标，把"全盘操盘适配度"变成可验证条款；③其口头"税前1.1万"表述有过反复，薪资口径务必书面确认。',
+    decision:'pass',
+    decisionText:'通过',
+    summary:'孙翰林是一位显著超出淘宝运营岗位画像要求的候选人：6年电商经验（百秋→宝尊CK→回百秋奢品天猫店长），近亿盘子独立操盘，运营逻辑清晰、数据敏感、真投过预算算得清账，主动性与抗压性均有实证（备货前瞻、向品牌大胆提需求、扛7月gap、妥善处置工商投诉级客诉），带3人团队、P7定级。主要缺口在品类（香水→二手相机）与角色（中台支撑→小老板全盘）双重跨度，以及试用期薪资结构的预期管理。建议录用并给到P5，用量化转正目标验证全盘操盘能力。',
+    finalAdvice:'建议录用，安排到二手业务线独立负责一个淘宝店铺，直接向陈胤绮汇报。\n录用前需书面确认三件事：①薪资口径（其口头"税前1.1万"表述反复过）与试用期无五险一金、转正后加绩效的规则；②试用期量化转正目标（建议：3个月内单店GMV/毛利率/转化率具体数值），把"小老板式全盘操盘"适配度变成可验证条款；③对24天工作制与无法定节假日的最终确认（面试中未直接追问个人态度）。\n录用后注意：前两周安排相机产品/成色/质保培训与店铺后台实操，安排现有二手店铺运营与其对标复盘，加速品类补课；关注其从"横向中台支撑"到"采购供应链全管"的适应过程，第一个月可安排一次采购定价实战演练。\n若不录用，唯一站得住的理由是品类跨度与全盘操盘经验不足、期望值偏管理岗，但以其薪资让步幅度与经营心态，性价比明显占优，不建议轻易放弃。',
+    interviewQuality:{
+      score:82,
+      gradeText:'良好',
+      coverage:[
+        {name:'1-3年以上运营经验与成功案例、运营逻辑', status:'full'},
+        {name:'数据敏感、付费推广、算账能力', status:'full'},
+        {name:'积极主动、认真仔细、执行力、加班接受度', status:'partial'},
+        {name:'抗压能力、不玻璃心', status:'partial'},
+        {name:'管理经验、独立操盘、新媒体经验', status:'full'},
+        {name:'数码相机产品与用户熟悉度（加分项）', status:'partial'}
+      ],
+      strengths:[
+        '追问质量高且具体："你在这个过程中做了哪些动作""你做的和之前店长有什么不一样""是市场自然增长还是你带来的提升"，直击归因与个人贡献边界',
+        '两道高质量情境题：多平台同品牌差异化打法（候选人答出唯品会深折扣/京东6:4/天猫新品维稳/抖音特供款）与流量销售下滑复盘逻辑，有效验证运营方法论',
+        '用公司真实二手店铺做考题（"那几个店铺有没有存在什么问题"），顺带验证候选人对目标业务的观察与落地思路，一题两用'
+      ],
+      weaknesses:[
+        {title:'业绩数据未核验', effect:'近亿目标、8月Top2、费比5%等关键业绩均为口述，未要求提供后台截图或数据佐证，定级定薪存在虚高风险（尽管表述细节自洽）'},
+        {title:'加班与工作制态度未直接确认', effect:'画像第3条"完不成可接受加班"未正面提问，24天工作制介绍后候选人也未表态，入职后有预期落差风险'},
+        {title:'全盘操盘角色适配仅口头确认', effect:'候选人一句"都归到我这边我觉得也是能ok的"未再深挖采购/供应链/售后经验，角色跨度风险未被充分检验'}
+      ],
+      questionQuality:{
+        behaviorRatio:'约50%',
+        behaviorClass:'ok',
+        probingDepth:'较深',
+        probingClass:'ok',
+        probingDesc:'对项目复盘连续追问（做了哪些动作、和前任差异、增长归因），对业绩进度（8700万卡点）追问努力路径；但薪资环节候选人"到手/税前"表述反复时未当场澄清到底，遗留口径隐患。',
+        candidateSpace:'充分',
+        spaceClass:'ok',
+        spaceDesc:'候选人自主展开项目细节、平台认知与个人职业选择，主动反问岗位职责、业务模式（佳能合作形式）、入职负责范围，双向交流充分，求职意愿真实。'
+      },
+      rhythm:{
+        timeAllocation:'前段（约25分钟）经历与离职原因+现项目复盘深挖，中段（约25分钟）平台认知+两道情境题+店铺考题，后段（约25分钟）公司业务介绍、职级薪酬考勤制度说明与候选人提问。',
+        candidateQuestion:'候选人主动追问岗位职责与进入路径（先负责哪一块）、佳能合作模式是服务还是代理、公司四块业务范围，问题务实聚焦，体现真实求职意向。'
+      },
+      suggestions:[
+        '发放offer前要求提供现店铺生意参谋关键数据截图（GMV走势、Top单品、费比）核验"8700万/Top2"等关键业绩',
+        '后续面试涉及婚恋对象工作调动的提问注意分寸（本次以"你对象是在张店吧"开场），建议聚焦候选人本人动机',
+        '对"完不成可接受加班"与24天工作制的个人态度做一次电话确认，补齐画像第3条的最后验证',
+        '薪资沟通统一要求候选人口径书面化（税前/到手、期望构成），避免口头反复导致offer争议'
+      ]
+    },
+    dimensions:[
+      {n:'1. 1-3年以上运营经验，具备一定电商运营的成功经验与案例，拥有清晰的运营逻辑和经营意识',w:'16.7%',s:5,g:'显著超出画像要求',sig:'green',d:'经验远超门槛："做电商的话已经有6年的一个时间了"，路径完整：百秋（唯品会渠道经销商模式，"全年的毛利包括相对应的价格、付费的投入都是我们自己玩的"）→宝尊CK项目（"从负责单一渠道变成统筹多家渠道这样的一个角色"）→回百秋子公司任奢品天猫店长。成功案例具体可查：身体线润肤露/沐浴露通过竞品调研+人群包测试+套盒组合，"在8月份已经卖到了店铺Top2"；现店铺"保守预估在8700万左右一个net是可以达成的，冲刺是想往9500做"。经营意识清晰："品牌不可能一直靠打折来做生意，那这样的品牌会越做越下滑""把这个项目当成自己的生意在干"。评5分。'},
+      {n:'2. 对于数据敏感，懂付费推广，能算明白账；投过钱、花过预算、知道怎么亏的、也知道怎么赚回来',w:'16.7%',s:5,g:'显著超出画像要求',sig:'green',d:'数据敏感实证充分："整体的费比可能就是在5%，这个相对来说就比较低了……整体全年的费比可能是在20%"，主动发现低费比机会品并指示"你先把那个品这半个月……计划的一些费比你往上拉，看看它整体的一个转化状况"，再用"大红盘拉了一个人群包去测"；淘客管理有赛马机制："拉了5个微信群跟淘客对接……三天作为一个排期，渗透如果不达标我立马就会换"。流量下滑复盘链路完整：链接异常→UV对比→分渠道（付费泛流量/精准流量、搜索免费流量）→产品送流活动结束→CPS淘客→付费计划ROI调整→水货/海淘冲击大盘。经销商时期"付费的投入都是我们自己玩的"，真实花过预算、算得清盈亏。评5分。'},
+      {n:'3. 做事积极主动，认真仔细，有责任心；执行力强，完不成可接受加班',w:'16.7%',s:4,g:'完全符合且有亮点',sig:'green',d:'主动性有大量实证："我会大胆的在会上跟我的对接人提……这个东西我提出来你可能会骂我，但是我现在……我要两头挨骂"；"你不可能业绩完不成就找品牌哭、要钱，要对比竞品找关键的一些点"；6月提前洞察核心单品"玫瑰公爵"备货缺口并推动与global追加供货；7月约90多万gap拆解后"刚刚好把7月的gap放到8月完成，超了一点点"。责任心："把这个项目当成自己的生意在干……想在年底的绩效上多拿点分红"。加班适应力强：出身百秋"没有加班没有调休这个概念……晚上不管加班到10点或者11点，大家还是第二天早上9点依然到岗"的高强度环境。扣1分原因：面试中未直接确认其对24天工作制及加班的本人态度。评4分。'},
+      {n:'4. 具备一定抗压能力，能抗事，不玻璃心，不逃避问题',w:'16.7%',s:4,g:'完全符合且有亮点',sig:'green',d:'直面高压："公司老板其实也是压力我的目标……我要两头挨骂"，仍坚持向品牌争取资源而非退缩；客诉危机处置成熟：定制香水发错货、顾客"想去工商投诉"、客服"拍不了板"时，主动协同客服解决，"仅退款+补10%补贴"，决策逻辑是"这个顾客维权意识很强……对店铺核心权重不敢去赌"，不逃避不硬扛；离职叙述理性不抱怨："不光我一个人……大量员工都做了离职这样的决定"，归因清晰（宝尊收购Gap后亏损、福利一刀砍）不甩锅不情绪化；面对唯品会渠道瓶颈主动求变而非躺平。评4分。'},
+      {n:'5. 有管理经验、独立操盘过重大项目、新媒体制作经验，能力出色者可适当放宽条件',w:'16.7%',s:4,g:'完全符合且有亮点',sig:'green',d:'管理经验：现团队"下面有付费、CRM的同事，包括一个运营的主管，加一个实习生"（实操3人），职级"公司给我定级定的是P7……资深运营研究员，但我现在其实也是在带团队做M相关的工作"。独立操盘重大项目：现奢品天猫店近亿盘子"慌里慌张接手"后半年内做出身体线增量与8月复盘成果；宝尊CK项目统筹多渠道两年。新媒体制作经验为短板：仅"去AI生成一些视频，或者在官网去发布一些光合视频"，及大学公众号商城/微商创业经历，无内容制作实操。管理+操盘两项扎实、新媒体一项薄弱，评4分。'},
+      {n:'6. 熟悉数码相机产品特性及目标用户需求（如摄影爱好者、Vlog创作者），可作为加分项',w:'16.7%',s:3,g:'符合要求(合格线)',sig:'yellow',d:'无相机类目从业经验，仅消费者视角："我对这个相机不是特别了解……之前想买那个富士X-T5"。但对公司二手店铺给出了可落地建议："导购上可能要再细化一些……顾客进来可能第一时间我想找客服……做二手这个东西，售前跟售后是要做得特别细"；付费思路具体："整一个富士的链接，标题就围绕富士X-T5、二手99新去打这个词……通过链接穿越带动富士相关其他旗舰机型比如X-H"，并点出二手用户核心痛点"要让顾客买得又有性价比又安心"。用户同理心与运营方法论可迁移，但专业产品积累为零，加分项评3分。'}
+    ]
+  }
+];
+
+/* ===== Render Report List ===== */
+function renderReportList(){
+  var list=document.getElementById('reportList');
+  var detail=document.getElementById('reportDetail');
+  detail.classList.remove('show');
+  list.style.display='block';
+  if(reports.length===0){
+    list.innerHTML='<div class="card" style="text-align:center;padding:40px"><p style="font-size:16px;color:#999">暂无评估报告</p><p style="font-size:13px;color:#bbb;margin-top:8px">完成评估后，报告会自动归档到这里</p></div>';
+    return;
+  }
+  var html='';
+  reports.forEach(function(r){
+    var scorePercent=Math.round(r.score);
+    var gradeClass=r.grade;
+    html+='<div class="report-card" onclick="showReportDetail('+r.id+')">';
+    html+='<div class="report-header">';
+    html+='<div><div class="report-name">'+r.name+'</div><div class="report-position">'+r.position+'</div></div>';
+    html+='<div class="report-badge badge-'+r.grade+'">'+r.gradeText+'</div>';
+    html+='</div>';
+    html+='<div class="report-meta">';
+    html+='<span>📅 '+r.date+'</span>';
+    html+='<span>⏱ '+r.duration+'</span>';
+    html+='<span>👤 '+r.interviewer+'</span>';
+    html+='</div>';
+    html+='<div class="report-score">';
+    html+='<div class="score-num">'+r.score+'</div><div class="score-max">/ 100分</div>';
+    html+='<div class="score-bar"><div class="score-fill '+gradeClass+'" style="width:'+scorePercent+'%"></div></div>';
+    html+='</div>';
+    html+='<div class="report-summary">'+r.summary+'</div>';
+    html+='<div class="report-risks">';
+    r.risks.forEach(function(risk){
+      html+='<span class="risk-tag risk-'+risk.level+'">'+risk.text.substring(0,30)+(risk.text.length>30?'...':'')+'</span>';
+    });
+    html+='</div>';
+    html+='</div>';
+  });
+  list.innerHTML=html;
+  document.getElementById('reportCount').textContent=reports.length;
+}
+
+/* ===== Show Report Detail ===== */
+function showReportDetail(id){
+  var r=reports.find(function(x){return x.id===id});
+  if(!r)return;
+  var list=document.getElementById('reportList');
+  var detail=document.getElementById('reportDetail');
+  list.style.display='none';
+  detail.classList.add('show');
+  var sigMap={green:'🟢',yellow:'🟡',red:'🔴'};
+  var html='<button class="back-btn" onclick="backToList()">← 返回报告列表</button>';
+  // Header
+  html+='<div class="detail-header">';
+  html+='<div style="display:flex;justify-content:space-between;align-items:flex-start">';
+  html+='<div><h2>'+r.name+'</h2><div class="report-position" style="margin-top:4px">'+r.position+'</div></div>';
+  html+='<div class="report-badge badge-'+r.grade+'">'+r.gradeText+'</div>';
+  html+='</div>';
+  html+='<div class="detail-info">';
+  html+='<span>📅 '+r.date+'</span>';
+  html+='<span>⏱ '+r.duration+'</span>';
+  html+='<span>👤 面试官：'+r.interviewer+'</span>';
+  html+='</div>';
+  html+='</div>';
+  // Total Score
+  html+='<div class="total-score-bar">';
+  html+='<div class="total-score-num">'+r.score+'</div><div class="total-score-max">/ 100分</div>';
+  html+='<div class="total-score-grade"><span class="report-badge badge-'+r.grade+'">'+r.gradeText+'</span></div>';
+  html+='</div>';
+  // Dimensions
+  html+='<div class="card detail-section"><h3>📊 多维度评分</h3>';
+  r.dimensions.forEach(function(d){
+    html+='<div class="dim-row">';
+    html+='<div class="dim-row-left"><div class="dim-row-name">'+d.n+'</div><div class="dim-row-weight">权重 '+d.w+'</div></div>';
+    var scoreColor=d.sig==='green'?'#27ae60':d.sig==='yellow'?'#f39c12':'#e74c3c';
+    html+='<div class="dim-row-score"><div class="dim-score-num" style="color:'+scoreColor+'">'+d.s+'分</div><div class="dim-score-grade">'+d.g+'</div><div>'+sigMap[d.sig]+'</div></div>';
+    html+='<div class="dim-row-body">'+d.d+'</div>';
+    html+='</div>';
+  });
+  html+='</div>';
+  // Red Lines
+  html+='<div class="card detail-section"><h3>🚫 红线检查</h3>';
+  html+='<div style="font-size:16px;color:'+(r.redLines==='none'?'#27ae60':'#e74c3c')+';font-weight:600">'+r.redLineText+'</div>';
+  html+='</div>';
+  // Water Level
+  html+='<div class="card detail-section"><h3>◆ 提升水位判断</h3><div style="font-size:18px;font-weight:600;color:#f39c12">'+r.waterLevel+'</div></div>';
+  // Advantages
+  html+='<div class="card detail-section"><h3>💬 核心优势</h3>';
+  r.advantages.forEach(function(a,i){html+='<p style="margin-bottom:10px;font-size:16px;color:#555;line-height:1.7"><strong style="color:#27ae60">'+(i+1)+'.</strong> '+a+'</p>'});
+  html+='</div>';
+  // Risks
+  html+='<div class="card detail-section"><h3>⚠ 主要风险</h3>';
+  r.risks.forEach(function(risk){
+    var levelText=risk.level==='high'?'高':risk.level==='mid'?'中':'低';
+    html+='<p style="margin-bottom:10px;font-size:16px;color:#555;line-height:1.7"><span class="risk-tag risk-'+risk.level+'">严重程度：'+levelText+'</span> '+risk.text+'</p>';
+  });
+  html+='</div>';
+  // Culture Fit
+  html+='<div class="card detail-section"><h3>🧬 文化基因适配度</h3><p style="font-size:16px;color:#555;line-height:1.8">'+r.cultureFit+'</p></div>';
+  // Benchmark
+  html+='<div class="card detail-section"><h3>🎯 候选人对标与培养建议</h3>';
+  html+='<p style="margin-bottom:8px;font-size:16px;color:#555"><strong>内部对标：</strong>'+r.benchmark+'</p>';
+  html+='<p style="margin-bottom:8px;font-size:16px;color:#555"><strong>培养路径：</strong>'+r.training+'</p>';
+  html+='<p style="margin-bottom:8px;font-size:16px;color:#555"><strong>建议定级：</strong>'+r.suggestedLevel+'</p>';
+  html+='<p style="margin-bottom:8px;font-size:16px;color:#555"><strong>建议薪资：</strong>'+r.suggestedSalary+'</p>';
+  html+='<p style="margin-bottom:8px;font-size:16px;color:#555"><strong>谈判筹码/风险：</strong>'+r.negotiation+'</p>';
+  html+='</div>';
+  // Decision
+  html+='<div class="card detail-section" style="border-left:4px solid '+(r.decision==='pass'?'#27ae60':r.decision==='pending'?'#f39c12':'#e74c3c')+'">';
+  html+='<h3>✅ 最终决策</h3>';
+  html+='<div style="font-size:26px;font-weight:700;margin-bottom:12px;color:'+(r.decision==='pass'?'#27ae60':r.decision==='pending'?'#f39c12':'#e74c3c')+'">'+r.decisionText+'</div>';
+  html+='<p style="font-size:16px;color:#555;line-height:1.8">'+r.summary+'</p>';
+  html+='</div>';
+  // Final Advice to Interviewer
+  if(r.finalAdvice){
+    html+='<div class="card detail-section" style="border-left:4px solid #4a6cf7;background:linear-gradient(135deg,#f8faff 0%,#fff 100%)">';
+    html+='<h3>📋 给面试官的最终建议</h3>';
+    html+='<p style="font-size:16px;color:#333;line-height:1.9">'+r.finalAdvice+'</p>';
+    html+='</div>';
+  }
+  // Interview Quality Self-Check — Screenshot Template
+  if(r.interviewQuality){
+    var iq=r.interviewQuality;
+    var gradeColor=iq.score>=85?'#27ae60':iq.score>=75?'#2ecc71':iq.score>=60?'#f39c12':'#e74c3c';
+    var gradeLetter=iq.score>=85?'A':iq.score>=75?'B':iq.score>=60?'C':'D';
+    var tagMap={full:['充分覆盖','✓'],partial:['信息不足','!'],none:['完全未涉及','✕']};
+    html+='<div class="card detail-section" style="border-left:4px solid #8e44ad;background:#fff">';
+    html+='<h3 style="color:#8e44ad">📝 面试质量评价（面试官自检）</h3>';
+    // Header
+    html+='<div class="iq-header">';
+    html+='<div class="iq-grade-circle" style="background:'+gradeColor+'">'+gradeLetter+'</div>';
+    html+='<div><div class="iq-grade-text" style="color:'+gradeColor+'">面试质量：'+iq.gradeText+'</div><div class="iq-grade-sub">面试官自检评估</div></div>';
+    html+='</div>';
+    // 1. Coverage
+    if(iq.coverage){
+      html+='<div class="iq-section">';
+      html+='<div class="iq-section-title"><span class="num">1</span>维度覆盖度</div>';
+      iq.coverage.forEach(function(c){
+        var tm=tagMap[c.status];
+        html+='<div class="iq-coverage-item">';
+        html+='<div class="iq-coverage-name">'+c.name+'</div>';
+        html+='<span class="iq-coverage-tag '+c.status+'">'+tm[1]+' '+tm[0]+'</span>';
+        html+='</div>';
+      });
+      html+='</div>';
+    }
+    // 2. Strengths
+    if(iq.strengths){
+      html+='<div class="iq-section">';
+      html+='<div class="iq-section-title"><span class="num">2</span>面试亮点</div>';
+      html+='<ol class="iq-ol">';
+      iq.strengths.forEach(function(s){html+='<li>'+s+'</li>'});
+      html+='</ol></div>';
+    }
+    // 3. Weaknesses
+    if(iq.weaknesses){
+      html+='<div class="iq-section">';
+      html+='<div class="iq-section-title"><span class="num">3</span>面试不足及影响</div>';
+      iq.weaknesses.forEach(function(w){
+        html+='<div class="iq-weakness-card">';
+        html+='<div class="iq-weakness-title">'+w.title+'</div>';
+        if(w.detail) html+='<div class="iq-weakness-detail">'+w.detail+'</div>';
+        if(w.effect) html+='<div class="iq-weakness-effect">影响：'+w.effect+'</div>';
+        html+='</div>';
+      });
+      html+='</div>';
+    }
+    // 4. Question Quality
+    if(iq.questionQuality){
+      html+='<div class="iq-section">';
+      html+='<div class="iq-section-title"><span class="num">4</span>问题质量</div>';
+      html+='<div class="iq-cards">';
+      html+='<div class="iq-card"><div class="iq-card-label">行为面试题占比</div><div class="iq-card-value '+iq.questionQuality.behaviorClass+'">'+iq.questionQuality.behaviorRatio+'</div></div>';
+      html+='<div class="iq-card"><div class="iq-card-label">追问深度</div><div class="iq-card-value '+iq.questionQuality.probingClass+'">'+iq.questionQuality.probingDepth+'</div><div class="iq-card-desc">'+iq.questionQuality.probingDesc+'</div></div>';
+      html+='<div class="iq-card"><div class="iq-card-label">候选人表达空间</div><div class="iq-card-value '+iq.questionQuality.spaceClass+'">'+iq.questionQuality.candidateSpace+'</div><div class="iq-card-desc">'+iq.questionQuality.spaceDesc+'</div></div>';
+      html+='</div></div>';
+    }
+    // 5. Rhythm
+    if(iq.rhythm){
+      html+='<div class="iq-section">';
+      html+='<div class="iq-section-title"><span class="num">5</span>面试节奏</div>';
+      html+='<div class="iq-rhythm-item"><span class="iq-rhythm-label">时间分配：</span>'+iq.rhythm.timeAllocation+'</div>';
+      html+='<div class="iq-rhythm-item"><span class="iq-rhythm-label">候选人提问环节：</span>'+iq.rhythm.candidateQuestion+'</div>';
+      html+='</div>';
+    }
+    // 6. Suggestions
+    if(iq.suggestions){
+      html+='<div class="iq-section">';
+      html+='<div class="iq-section-title"><span class="num">6</span>下次面试改进建议</div>';
+      html+='<ol class="iq-ol">';
+      iq.suggestions.forEach(function(s){html+='<li>'+s+'</li>'});
+      html+='</ol></div>';
+    }
+    html+='</div>';
+  }
+  detail.innerHTML=html;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function backToList(){
+  document.getElementById('reportDetail').classList.remove('show');
+  document.getElementById('reportList').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+var jobProfiles = {
+  "AI创新中心": [
+    {
+      job: "AIGC编剧",
+      profile: "1.本科及以上，编剧/影视文学/汉语言等相关专业优先，优秀者可放宽；\n2.1年以上短剧/网文创作经验，有抖音、红果、快手或TikTok、YouTube竖屏短剧上线作品优先；有AI辅助剧本创作经验优先；网感强的应届生可培养，海外留学加分；\n3.能熟练完成英文剧本润色与本土化改编，熟悉海外叙事逻辑；\n4.驾驭国内主流题材（豪门/逆袭/重生/甜宠/悬疑等）及海外爆款题材（复仇/狼人/奇幻/美式豪门等），掌握3秒钩子、高频反转、单集留悬念结构，可独立搭建大纲、人设、分集剧本；\n5.熟练使用Gemini、ChatGPT等AI大模型进行剧本优化与批量生成，了解AI剧本创作工作流；\n6.持续追踪海外短剧热点与合规规则，能判断剧本商业潜力与爆款潜质；\n7.文字打磨能力强，抗压、有复盘思维，尊重海外文化差异，具备合规意识。",
+      items: ["1.本科及以上，编剧/影视文学/汉语言等相关专业优先，优秀者可放宽；", "2.1年以上短剧/网文创作经验，有抖音、红果、快手或TikTok、YouTube竖屏短剧上线作品优先；有AI辅助剧本创作经验优先；网感强的应届生可培养，海外留学加分；", "3.能熟练完成英文剧本润色与本土化改编，熟悉海外叙事逻辑；", "4.驾驭国内主流题材（豪门/逆袭/重生/甜宠/悬疑等）及海外爆款题材（复仇/狼人/奇幻/美式豪门等），掌握3秒钩子、高频反转、单集留悬念结构，可独立搭建大纲、人设、分集剧本；", "5.熟练使用Gemini、ChatGPT等AI大模型进行剧本优化与批量生成，了解AI剧本创作工作流；", "6.持续追踪海外短剧热点与合规规则，能判断剧本商业潜力与爆款潜质；", "7.文字打磨能力强，抗压、有复盘思维，尊重海外文化差异，具备合规意识。"]
+    },
+  ],
+  "二手电商中心": [
+    {
+      job: "淘宝运营",
+      profile: "1、1-3年以上运营经验，具备一定电商运营的成功经验与案例，拥有清晰的运营逻辑和经营意识\n2、对于数据敏感，懂付费推广，能算明白账；投过钱、花过预算、知道怎么亏的、也知道怎么赚回来\n3、做事积极主动，认真仔细，有责任心；执行力强，完不成可接受加班\n4、具备一定抗压能力，能抗事，不玻璃心，不逃避问题\n5、有管理经验、独立操盘过重大项目、新媒体制作经验，能力出色者，可适当放宽条件\n6、熟悉数码相机产品特性及目标用户需求（如摄影爱好者、Vlog创作者），可作为加分项",
+      items: ["1、1-3年以上运营经验，具备一定电商运营的成功经验与案例，拥有清晰的运营逻辑和经营意识", "2、对于数据敏感，懂付费推广，能算明白账；投过钱、花过预算、知道怎么亏的、也知道怎么赚回来", "3、做事积极主动，认真仔细，有责任心；执行力强，完不成可接受加班", "4、具备一定抗压能力，能抗事，不玻璃心，不逃避问题", "5、有管理经验、独立操盘过重大项目、新媒体制作经验，能力出色者，可适当放宽条件", "6、熟悉数码相机产品特性及目标用户需求（如摄影爱好者、Vlog创作者），可作为加分项"]
+    },
+    {
+      job: "运营助理",
+      profile: "1、本科及以上学历优先，大专学历优秀者亦可考虑；具备良好的学习基础和发展潜力，有电商运营、店铺管理、数据分析等相关经验者优先。\n2、具备较强的抗压能力和责任意识，能够接受阶段性高强度工作要求，保持积极主动的工作状态。\n3、对电商行业和运营工作有兴趣，具备明确的成长目标。愿意从基础运营工作开始积累经验，希望持续提升专业能力，向优秀运营人才方向发展。\n4、学习能力强，能够快速理解业务流程和运营规则。具备主动学习意识，能够快速掌握商品管理、活动运营、数据分析等相关知识，并应用到实际工作中。\n5、执行力强，具备较好的沟通协调能力和团队协作意识。能够主动推进工作任务落地，及时反馈问题，与团队成员有效配合完成业务目标。\n6、具备较强的数据敏感度和业务逻辑能力。能够进行基础数据整理和分析，通过数据发现问题并提出优化建议；能够熟练使用Excel、PPT等办公软件。",
+      items: ["1、本科及以上学历优先，大专学历优秀者亦可考虑；具备良好的学习基础和发展潜力，有电商运营、店铺管理、数据分析等相关经验者优先。", "2、具备较强的抗压能力和责任意识，能够接受阶段性高强度工作要求，保持积极主动的工作状态。", "3、对电商行业和运营工作有兴趣，具备明确的成长目标。愿意从基础运营工作开始积累经验，希望持续提升专业能力，向优秀运营人才方向发展。", "4、学习能力强，能够快速理解业务流程和运营规则。具备主动学习意识，能够快速掌握商品管理、活动运营、数据分析等相关知识，并应用到实际工作中。", "5、执行力强，具备较好的沟通协调能力和团队协作意识。能够主动推进工作任务落地，及时反馈问题，与团队成员有效配合完成业务目标。", "6、具备较强的数据敏感度和业务逻辑能力。能够进行基础数据整理和分析，通过数据发现问题并提出优化建议；能够熟练使用Excel、PPT等办公软件。"]
+    },
+    {
+      job: "管培生",
+      profile: "1、本科及以上学历，研究生学历优先；学习能力优秀，具备较好的知识基础和发展潜力，高考成绩优异者优先。\n2、价值观匹配，能够适应快速迭代、高节奏的互联网业务环境。具备结果导向意识，能够接受数据驱动决策和目标管理模式；抗压能力强，具备长期稳定发展的意愿。\n3、目标感强，具备较强的成长欲望和事业驱动力。希望通过自身努力实现能力提升和职业发展，愿意主动承担挑战并追求更高目标。\n4、学习能力强，具备快速理解和掌握新知识、新业务的能力。能够主动学习、持续提升，接受从基础工作开始积累，并通过投入和实践快速成长。\n5、自我要求高，执行力和责任意识强。能够主动承担任务，对结果负责；遇到问题能够积极思考、主动沟通，并推动事情有效落地。\n6、具备较强的业务逻辑和数据分析能力。能够通过数据发现问题、分析业务现状，并结合市场和业务目标判断发展方向。\n7、具备团队协作能力和领导潜质，拥有项目组织、团队管理、资源协调等实践经验者优先；具备互联网、电商、快消、咨询等行业实习经历，或校级学生组织干部经历者优先。",
+      items: ["1、本科及以上学历，研究生学历优先；学习能力优秀，具备较好的知识基础和发展潜力，高考成绩优异者优先。", "2、价值观匹配，能够适应快速迭代、高节奏的互联网业务环境。具备结果导向意识，能够接受数据驱动决策和目标管理模式；抗压能力强，具备长期稳定发展的意愿。", "3、目标感强，具备较强的成长欲望和事业驱动力。希望通过自身努力实现能力提升和职业发展，愿意主动承担挑战并追求更高目标。", "4、学习能力强，具备快速理解和掌握新知识、新业务的能力。能够主动学习、持续提升，接受从基础工作开始积累，并通过投入和实践快速成长。", "5、自我要求高，执行力和责任意识强。能够主动承担任务，对结果负责；遇到问题能够积极思考、主动沟通，并推动事情有效落地。", "6、具备较强的业务逻辑和数据分析能力。能够通过数据发现问题、分析业务现状，并结合市场和业务目标判断发展方向。", "7、具备团队协作能力和领导潜质，拥有项目组织、团队管理、资源协调等实践经验者优先；具备互联网、电商、快消、咨询等行业实习经历，或校级学生组织干部经历者优先。"]
+    },
+  ],
+  "品牌代运营部": [
+    {
+      job: "渠道/批发专员",
+      profile: "1、大专及以上学历，国际贸易、市场营销、商务管理等相关专业优先\n2、具备较强的数据分析能力，对出货成本、毛利率、净利率、经销商利润结构等敏感\n3、具备市场分析能力，能够评估区域市场潜力及经销商经营状况\n4、良好的沟通协调能力，能够有效维护经销商关系及处理商务谈判\n5、责任心强，执行力强，具备团队协作精神及抗压能力\n6、有销售、批发或外贸相关实习/工作经验者优先",
+      items: ["1、大专及以上学历，国际贸易、市场营销、商务管理等相关专业优先", "2、具备较强的数据分析能力，对出货成本、毛利率、净利率、经销商利润结构等敏感", "3、具备市场分析能力，能够评估区域市场潜力及经销商经营状况", "4、良好的沟通协调能力，能够有效维护经销商关系及处理商务谈判", "5、责任心强，执行力强，具备团队协作精神及抗压能力", "6、有销售、批发或外贸相关实习/工作经验者优先"]
+    },
+    {
+      job: "项目管理岗",
+      profile: "1、本科及以上学历，1-3年供应链管理或产品项目管理相关经验\n2、熟悉供应链运营流程（计划、采购、生产、库存管理等），具备基本供需平衡思维\n3、逻辑清晰，具备较强的问题分析与推动解决能力\n4、沟通协调能力强，能够在多部门协作环境中推进项目落地\n5、结果导向，责任心强，具备较强抗压能力\n6、具备一定数据分析能力，熟练使用Excel、PPT等办公软件",
+      items: ["1、本科及以上学历，1-3年供应链管理或产品项目管理相关经验", "2、熟悉供应链运营流程（计划、采购、生产、库存管理等），具备基本供需平衡思维", "3、逻辑清晰，具备较强的问题分析与推动解决能力", "4、沟通协调能力强，能够在多部门协作环境中推进项目落地", "5、结果导向，责任心强，具备较强抗压能力", "6、具备一定数据分析能力，熟练使用Excel、PPT等办公软件"]
+    },
+    {
+      job: "新媒体运营-国内",
+      profile: "1、有摄影基础，本科及以上学历，市场营销、新媒体等相关专业优先\n2、拥有1年及以上国内新媒体、品牌营销、社媒推广相关工作经验，熟练掌握抖音、小红书、视频号等主流平台运营规则\n3、具备扎实的数据复盘能力，能够独立完成营销活动策划、落地执行、数据复盘及策略迭代\n4、具备优秀的沟通表达、统筹协调及落地执行能力，擅长跨部门协同配合；抗压能力强\n5、有消费电子、摄影器材、电商类目相关从业经验者优先\n6、具备良好的文案撰写能力、内容感知能力及商务沟通能力",
+      items: ["1、有摄影基础，本科及以上学历，市场营销、新媒体等相关专业优先", "2、拥有1年及以上国内新媒体、品牌营销、社媒推广相关工作经验，熟练掌握抖音、小红书、视频号等主流平台运营规则", "3、具备扎实的数据复盘能力，能够独立完成营销活动策划、落地执行、数据复盘及策略迭代", "4、具备优秀的沟通表达、统筹协调及落地执行能力，擅长跨部门协同配合；抗压能力强", "5、有消费电子、摄影器材、电商类目相关从业经验者优先", "6、具备良好的文案撰写能力、内容感知能力及商务沟通能力"]
+    },
+    {
+      job: "国内推广",
+      profile: "1、大专及以上，有摄影经验，市场营销、商务BD相关专业优先\n2、1年及以上国内电商、品牌营销、社媒推广经验，熟悉抖音、小红书、B站达人合作\n3、有较强的市场分析和客户管理能力，会数据复盘，能独立策划并落地营销活动\n4、沟通执行力强，抗压，擅长跨部门协作\n5、有消费电子、摄影器材、电商类目经验优先\n6、文案与沟通表达良好，具备出色的沟通能力和谈判技巧",
+      items: ["1、大专及以上，有摄影经验，市场营销、商务BD相关专业优先", "2、1年及以上国内电商、品牌营销、社媒推广经验，熟悉抖音、小红书、B站达人合作", "3、有较强的市场分析和客户管理能力，会数据复盘，能独立策划并落地营销活动", "4、沟通执行力强，抗压，擅长跨部门协作", "5、有消费电子、摄影器材、电商类目经验优先", "6、文案与沟通表达良好，具备出色的沟通能力和谈判技巧"]
+    },
+    {
+      job: "主播岗位",
+      profile: "1.年龄30岁以下\n2.表达能力强，不怯场，有镜头感\n3.普通话清晰，逻辑表达顺畅\n4.有直播经验\n5.有销售意识",
+      items: ["1.年龄30岁以下", "2.表达能力强，不怯场，有镜头感", "3.普通话清晰，逻辑表达顺畅", "4.有直播经验", "5.有销售意识"]
+    },
+  ],
+  "租赁电商中心": [
+    {
+      job: "直播搭建（技术）",
+      profile: "搭建技术人员：23-30岁，1年以上摄影相关从业经验\n1.懂摄影或有摄影从业经历\n2.具备一定的色彩及审美，后期调色能力\n3.具备服务意识，敬畏客户，沟通能力强\n4.年龄23岁以上，有上进心，有赚钱欲望\n5.对待工作责任心强，不排斥特殊情况需要早到或晚下班（有加班费）\n6.点子多，善于钻研发现提升工作方法及技巧\n7.有驾照，会开车，最好能有车，能接受短期外派国内一线城市工作",
+      items: ["1.懂摄影或有摄影从业经历", "2.具备一定的色彩及审美，后期调色能力", "3.具备服务意识，敬畏客户，沟通能力强", "4.年龄23岁以上，有上进心，有赚钱欲望", "5.对待工作责任心强，不排斥特殊情况需要早到或晚下班（有加班费）", "6.点子多，善于钻研发现提升工作方法及技巧", "7.有驾照，会开车，最好能有车，能接受短期外派国内一线城市工作"]
+    },
+    {
+      job: "直播搭建（化妆师）",
+      profile: "化妆师类人员：23-30岁，1年以上化妆经验，有主播妆、舞台妆、团播妆经验优先\n专业能力：熟练掌握底妆、眼妆、修容、定妆，擅长镜头妆、高清妆。能快速化多人妆容。会基础发型。懂色彩搭配\n工作要求：守时、靠谱，能接受晚班、倒班、弹性工作。性格开朗、沟通顺畅，有团队意识。细心、耐心，服务意识好",
+      items: []
+    },
+    {
+      job: "新媒体引流运营",
+      profile: "1、本科及以上学历，市场营销、新媒体、传播学等相关专业优先\n2、1-3年自媒体运营或客资板块付费经验，有成功获客及转化案例者优先；熟悉主流平台玩法（抖音、小红书、快手等）\n3、具备优秀的资源协调能力，能够指挥摄影师、剪辑师及美工产出素材；了解信息流广告投放逻辑\n4、学习能力强，能及时掌握新知识，适应平台变化\n5、网感好，对网络热点、流行趋势有敏锐洞察力\n6. 腾讯adq、快手磁力金牛等平台获客经验的优先",
+      items: ["1、本科及以上学历，市场营销、新媒体、传播学等相关专业优先", "2、1-3年自媒体运营或客资板块付费经验，有成功获客及转化案例者优先；熟悉主流平台玩法（抖音、小红书、快手等）", "3、具备优秀的资源协调能力，能够指挥摄影师、剪辑师及美工产出素材；了解信息流广告投放逻辑", "4、学习能力强，能及时掌握新知识，适应平台变化", "5、网感好，对网络热点、流行趋势有敏锐洞察力", "6. 腾讯adq、快手磁力金牛等平台获客经验的优先"]
+    },
+  ],
+  "跨境电商中心": [
+    {
+      job: "管理支持-CPBP供应链优化官-选品开发",
+      profile: "1、2年以上跨境电商产品开发经验，电子商务、国际贸易、市场营销等相关专业者优先\n2、熟悉跨境电商平台（Amazon、eBay、Coupang等）规则与运营逻辑\n3、熟练使用选品/关键词分析工具（如JS、Keepa、SellerSprite等）\n4、具备基础供应链知识，能独立完成供应商沟通、成本核算与品控\n5、对目标市场的消费趋势、文化差异、热门品类有敏锐洞察\n加分项：有美国或韩国市场独立开发成功案例；有留学经验；英语、韩语可作工作语言",
+      items: ["1、2年以上跨境电商产品开发经验，电子商务、国际贸易、市场营销等相关专业者优先", "2、熟悉跨境电商平台（Amazon、eBay、Coupang等）规则与运营逻辑", "3、熟练使用选品/关键词分析工具（如JS、Keepa、SellerSprite等）", "4、具备基础供应链知识，能独立完成供应商沟通、成本核算与品控", "5、对目标市场的消费趋势、文化差异、热门品类有敏锐洞察"]
+    },
+    {
+      job: "张东旭部-俄罗斯组",
+      profile: "语言能力：英语、俄语口语和书面语能力优先\n工作经验：3年以上WB、Yandex等俄罗斯电商平台运营经验、1年以上俄罗斯本土店运营经验\n学历：大专及以上\n负责WB/Yandex店铺日常管理，包括产品上下架、活动申报、客服、订单处理、评价及店铺安全维护；善于分析数据，调整营销策略；熟悉平台规则和政策",
+      items: []
+    },
+    {
+      job: "张东旭部-北美组开发岗",
+      profile: "学历：专科及以上\n经验：1年以上ebay、沃尔玛产品开发、运营、选品实操经验，精通AI选品或其它选品辅助工具\n1.负责ebay、沃尔玛平台市场产品开发选品，每周完成5-7款落地可交付上线产品\n2.独立完成市场调研、竞品分析、爆款挖掘、需求验证\n3.完成产品选型、定价测算、成本核算、供应商对接、样品确认\n4.把控产品合规、侵权风险、平台规则\n5.跟进产品上线后数据走向，持续优化选品方向",
+      items: ["1.负责ebay、沃尔玛平台市场产品开发选品，每周完成5-7款落地可交付上线产品", "2.独立完成市场调研、竞品分析、爆款挖掘、需求验证", "3.完成产品选型、定价测算、成本核算、供应商对接、样品确认", "4.把控产品合规、侵权风险、平台规则", "5.跟进产品上线后数据走向，持续优化选品方向"]
+    },
+    {
+      job: "张东旭部-欧洲组",
+      profile: "语言能力：英语、德语、法语等欧洲语言优先\n工作经验：2年以上Cdiscount、OTTO、Allegro、亚马逊欧洲站等运营经验\n学历：大专及以上\n负责欧洲电商平台店铺日常上下架、价格调整、库存更新；优化产品Listing，撰写翻译产品标题描述；制定本地化运营策略；监控核心数据；优化跨境物流解决方案",
+      items: []
+    },
+    {
+      job: "独立站部-运营组-代理商城组",
+      profile: "本科及以上学历，5年以上跨境电商DTC独立站运营管理经验，有品牌官网、消费电子类运营操盘经验者优先\n具备亿级营收规模项目操盘经验，精通独立站全链路运营（流量运营、商品规划、页面优化、用户转化、大促操盘、供应链协同）\n熟悉Google、Meta、SEO、CRM、内容营销等多渠道增长逻辑\n具备优秀的项目统筹与跨部门协同能力\n英语读写流利",
+      items: []
+    },
+    {
+      job: "独立站部-运营组-独立站精品运营",
+      profile: "本科及以上学历，5年以上跨境电商DTC独立站运营、管理经验，有产品全链路选品开发经验者优先\n具备规模项目操盘经验，精通独立站全链路运营\n熟悉Google、Meta、SEO、CRM、内容营销等多渠道增长逻辑\n具备优秀的项目统筹与跨部门协同能力\n英语读写流利",
+      items: []
+    },
+    {
+      job: "独立站部-支持组-shopify前端",
+      profile: "1、专科及以上学历\n2、至少有半年shopify开发实战经验\n3、熟练掌握HTML5、CSS3、JavaScript等前端基础技术，熟悉主流框架\n4、具备良好的代码规范意识和前端性能优化能力\n5、了解SEO原理及网站数据追踪相关知识\n6、具备较强的逻辑思维与问题分析能力，能独立推动任务落地",
+      items: ["1、专科及以上学历", "2、至少有半年shopify开发实战经验", "3、熟练掌握HTML5、CSS3、JavaScript等前端基础技术，熟悉主流框架", "4、具备良好的代码规范意识和前端性能优化能力", "5、了解SEO原理及网站数据追踪相关知识", "6、具备较强的逻辑思维与问题分析能力，能独立推动任务落地"]
+    },
+    {
+      job: "独立站部-支持组-社媒运营组-私域运营",
+      profile: "3年以上跨境电商私域运营经验\n1.制定并执行海外私域转化策略，优化从留资到成交的全链路转化路径\n2.管理海外社媒社群，执行个性化内容触达与互动策略\n3.优化转化SOP与话术：建立并迭代标准化客服流程、沟通话术库及质检机制\n4.数据驱动决策，监控分析转化漏斗数据，驱动策略和团队效能提升",
+      items: ["3年以上跨境电商私域运营经验", "1.制定并执行海外私域转化策略，优化从留资到成交的全链路转化路径", "2.管理海外社媒社群，执行个性化内容触达与互动策略", "3.优化转化SOP与话术：建立并迭代标准化客服流程、沟通话术库及质检机制", "4.数据驱动决策，监控分析转化漏斗数据，驱动策略和团队效能提升"]
+    },
+    {
+      job: "亚马逊部-品牌组",
+      profile: "1、3年以上Amazon工作经验，精通亚马逊平台规则\n2、本科学历及以上，有较强的学习能力\n3、对数据敏感，数据分析能力强\n4、有较强的沟通及组织协调能力\n5、具有清晰的运营思路技巧，有盈利思维/产品布局思维\n6、有英语口语和书面语能力优先\n优先条件：有精品运营经验；有从0-1运营白牌经验；有产品开发经验",
+      items: ["1、3年以上Amazon工作经验，精通亚马逊平台规则", "2、本科学历及以上，有较强的学习能力", "3、对数据敏感，数据分析能力强", "4、有较强的沟通及组织协调能力", "5、具有清晰的运营思路技巧，有盈利思维/产品布局思维", "6、有英语口语和书面语能力优先"]
+    },
+  ],
+  "本地化生活赋能服务": [
+    {
+      job: "Python程序员",
+      profile: "1.本科及以上，2年以上Python后端开发经验，1年以上AI应用项目实战经验\n2.熟练使用Dify或Coze进行智能体搭建、工作流设计、多模型调优与应用发布\n3.精通Python/FastAPI，能编写规范RESTful API，熟悉PostgreSQL/MySQL/MongoDB+Redis\n4.具备LangChain/LangGraph实际项目经验，能设计复杂AI工作流\n5.有RAG检索系统、AI辅助文档系统、模型部署等项目经验者优先\n6.具备端到端AI应用落地能力或有完整POC实践经验者优先",
+      items: ["1.本科及以上，2年以上Python后端开发经验，1年以上AI应用项目实战经验", "2.熟练使用Dify或Coze进行智能体搭建、工作流设计、多模型调优与应用发布", "3.精通Python/FastAPI，能编写规范RESTful API，熟悉PostgreSQL/MySQL/MongoDB+Redis", "4.具备LangChain/LangGraph实际项目经验，能设计复杂AI工作流", "5.有RAG检索系统、AI辅助文档系统、模型部署等项目经验者优先", "6.具备端到端AI应用落地能力或有完整POC实践经验者优先"]
+    },
+  ],
+  "全新电商中心": [
+    {
+      job: "运营-淘系（有经验）",
+      profile: "1.主观能动性强，做事积极主动，不粗心大意，有责任心\n2.抗压能力强，不玻璃心，不过于敏感，具有良好的沟通能力\n3.执行力强，安排的工作及时完成，完不成可接受加班\n4.对数据敏感，思维逻辑能力强，有商业思维，有赚钱欲望\n5.三观正，正能量，积极阳光，心态乐观\n6.拥有两年以上（拼多多、淘系及京东）等主流平台的电商运营实战经验，具备扎实的硬核操盘能力\n7.年龄30及以下",
+      items: ["1.主观能动性强，做事积极主动，不粗心大意，有责任心", "2.抗压能力强，不玻璃心，不过于敏感，具有良好的沟通能力", "3.执行力强，安排的工作及时完成，完不成可接受加班", "4.对数据敏感，思维逻辑能力强，有商业思维，有赚钱欲望", "5.三观正，正能量，积极阳光，心态乐观", "6.拥有两年以上（拼多多、淘系及京东）等主流平台的电商运营实战经验，具备扎实的硬核操盘能力", "7.年龄30及以下"]
+    },
+    {
+      job: "运营-淘系（新人）",
+      profile: "1.主观能动性强，做事积极主动，不粗心大意，有责任心\n2.抗压能力强，不玻璃心，不过于敏感，具有良好的沟通能力\n3.执行力强，安排的工作及时完成，完不成可接受加班\n4.对数据敏感，思维逻辑能力强，有商业思维，有赚钱欲望\n5.三观正，正能量，积极阳光，心态乐观\n6.有电商经验和相关专业的优先，无经验达到上面要求也可\n7.年龄26及以下",
+      items: ["1.主观能动性强，做事积极主动，不粗心大意，有责任心", "2.抗压能力强，不玻璃心，不过于敏感，具有良好的沟通能力", "3.执行力强，安排的工作及时完成，完不成可接受加班", "4.对数据敏感，思维逻辑能力强，有商业思维，有赚钱欲望", "5.三观正，正能量，积极阳光，心态乐观", "6.有电商经验和相关专业的优先，无经验达到上面要求也可", "7.年龄26及以下"]
+    },
+    {
+      job: "学校兼职",
+      profile: "①男女不限，最好是理工大等本科院校\n②有审美能力，因为需要优化主图等工作比较多\n③学习能力强，有逻辑思维，一件事不需要重复教\n④责任心要强，有抗挫力\n⑤要有一定的沟通能力，部门内部流畅沟通",
+      items: ["①男女不限，最好是理工大等本科院校", "②有审美能力，因为需要优化主图等工作比较多", "③学习能力强，有逻辑思维，一件事不需要重复教", "④责任心要强，有抗挫力", "⑤要有一定的沟通能力，部门内部流畅沟通"]
+    },
+  ],
+  "财务部门": [
+    {
+      job: "财务主管",
+      profile: "1、统招本科及以上学历，财会相关专业，10年以上大型制造业企业财务与会计管理工作经验\n2、中级以上技术职称\n3、良好的沟通、组织、协调能力\n工作职责：预算编制、管控及分析，资金管理及运用，税务管理与筹划，财务制度建设与完善；具有现代化企业财务管理意识、良好战略规划能力；熟知ERP系统建设及使用；熟知国家财经法律、法规及税务政策",
+      items: ["1、统招本科及以上学历，财会相关专业，10年以上大型制造业企业财务与会计管理工作经验", "2、中级以上技术职称", "3、良好的沟通、组织、协调能力"]
+    },
+    {
+      job: "财务专员",
+      profile: "岗位要求：\n1、全日制专科及以上学历，财务、会计、审计、税务等相关专业；有良好的英语基础\n2、熟悉国家会计法规、税法及财务报表编制要求，对会计核算/纳税申报有一定的经验，熟悉一般纳税人跟小规模纳税人的核算与计税规则\n3、核心能力：具备较强的逻辑思维能力，能够快速处理多平台、多店铺的财务数据\n4、核心能力：能熟练运用Excel等数据分析工具，能够用办公软件处理庞大的数据量，完成复杂的数据核对与分析\n5、熟悉ERP系统以及财务软件（用友/金蝶等）操作\n个人特质要求：\n1、具备良好的抗压能力，在日常工作中能有效控制自己的情绪，不因工作压力或问题产生负面情绪，保持积极心态\n2、有良好的沟通/协作能力，能与本部门以及业务部门保持良好有效的沟通\n3、具备较好的理解能力与执行力，对安排的工作能理解/去执行\n4、具备较好责任心，注重细节，对数据敏感，能够确保核算工作的准确性\n5、有解决问题的意识，面对问题不装作视而不见，没有解决方案的时候会向上求取资源支持",
+      items: ["1、全日制专科及以上学历，财务、会计、审计、税务等相关专业（硬性要求）", "2、有良好的英语基础", "3、熟悉国家会计法规、税法及财务报表编制要求（硬性要求）", "4、有会计核算/纳税申报实操经验，熟悉一般纳税人与小规模纳税人的核算与计税规则（硬性要求）", "5、具备较强的逻辑思维能力，能够快速处理多平台、多店铺的财务数据（核心能力）", "6、能熟练运用Excel等数据分析工具，能用办公软件处理庞大数据量，完成复杂的数据核对与分析（核心能力）", "7、熟悉ERP系统以及财务软件（用友/金蝶等）操作", "8、具备良好的抗压能力，能有效控制情绪，不因压力产生负面情绪，保持积极心态", "9、有良好的沟通/协作能力，能与本部门及业务部门保持良好有效沟通", "10、具备较好的理解能力与执行力，对安排的工作能理解并执行", "11、具备较好责任心，注重细节，对数据敏感，确保核算工作的准确性", "12、有解决问题的意识，面对问题不装作视而不见，没有解决方案时会向上求取资源支持"]
+    },
+  ],
+  "全域流量赋能中心": [
+    {
+      job: "GEO应用师",
+      profile: "1.本科及以上学历，有geo运营经验者优先，部分优秀人员可降低学历门槛\n2.熟悉主流AI搜索引擎和AI工具的使用特性\n3.具备SEO基础或内容运营经验者优先\n4.具备数据分析能力，能通过数据验证优化效果并持续迭代策略\n5.学习能力强，能快速跟进AI领域新技术、新平台的变化\n6.有AI产品应用或技术写作相关经验者优先\n岗位职责：负责品牌在AI搜索引擎（豆包、deepseek、千问、ChatGPT、Perplexity等）中的曝光优化",
+      items: ["1.本科及以上学历，有geo运营经验者优先，部分优秀人员可降低学历门槛", "2.熟悉主流AI搜索引擎和AI工具的使用特性", "3.具备SEO基础或内容运营经验者优先", "4.具备数据分析能力，能通过数据验证优化效果并持续迭代策略", "5.学习能力强，能快速跟进AI领域新技术、新平台的变化", "6.有AI产品应用或技术写作相关经验者优先"]
+    },
+  ],
+  "组织管理中心": [
+    {
+      job: "HRBP",
+      profile: "【岗位要求】\n1.本科及以上学历，人力资源、管理类相关专业优先\n2.有电商、互联网、零售、连锁或快节奏企业经验优先\n3.具备一定业务理解能力，能够主动了解业务部门的人员问题和管理痛点\n4.具备较强的沟通协调和项目推进能力，能够推动跨部门协作，跟进事项进度，并对结果负责\n5.有较强的主动性和责任心，不满足于只完成基础事务，能够主动发现问题、思考问题并提出优化建议\n6.抗压能力强，能够接受工作中方案反复修改、业务部门沟通阻力和阶段性项目压力\n【岗位职责】\n7.负责协助推进公司组织管理相关项目，包括人才盘点、人员分层管理、岗位等级管理、晋升淘汰机制等工作\n8.负责公司绩效、培训、人才发展相关工作的落地执行，包括新人培训、主管培训、管培生项目、员工成长机制等\n9.深入了解各业务部门人员情况，协助发现部门在人员管理、团队执行、绩效结果、人才培养等方面的问题，并提出改进建议\n10.参与公司内部制度、流程、标准的梳理与优化，能够将管理要求转化为清晰、可执行的方案、表格、流程和话术\n11.了解电商业务逻辑，能够发现业务管理中的问题，提效\n12.协助完成公司阶段性重点项目，如AI赋能落地、年会奖项机制、管理层定级、部门经营分析会优化等\n13.使用AI工具提升日常工作效率，包括方案撰写、数据分析、培训课件、会议纪要、制度梳理、流程优化等",
+      items: ["1.本科及以上学历，人力资源、管理类相关专业优先","2.有电商、互联网、零售、连锁或快节奏企业经验优先","3.具备一定业务理解能力，能够主动了解业务部门的人员问题和管理痛点","4.具备较强的沟通协调和项目推进能力，能够推动跨部门协作，跟进事项进度，并对结果负责","5.有较强的主动性和责任心，不满足于只完成基础事务，能够主动发现问题、思考问题并提出优化建议","6.抗压能力强，能够接受工作中方案反复修改、业务部门沟通阻力和阶段性项目压力","7.负责协助推进公司组织管理相关项目，包括人才盘点、人员分层管理、岗位等级管理、晋升淘汰机制等工作","8.负责公司绩效、培训、人才发展相关工作的落地执行，包括新人培训、主管培训、管培生项目、员工成长机制等","9.深入了解各业务部门人员情况，协助发现部门在人员管理、团队执行、绩效结果、人才培养等方面的问题，并提出改进建议","10.参与公司内部制度、流程、标准的梳理与优化，能够将管理要求转化为清晰、可执行的方案、表格、流程和话术","11.了解电商业务逻辑，能够发现业务管理中的问题，提效","12.协助完成公司阶段性重点项目，如AI赋能落地、年会奖项机制、管理层定级、部门经营分析会优化等","13.使用AI工具提升日常工作效率，包括方案撰写、数据分析、培训课件、会议纪要、制度梳理、流程优化等"]
+    },
+  ],
+};
+
+var jobOptions = [
+  {dept:"AI创新中心",job:"AIGC编剧",label:"AI创新中心 - AIGC编剧"},
+  {dept:"二手电商中心",job:"淘宝运营",label:"二手电商中心 - 淘宝运营"},
+  {dept:"二手电商中心",job:"运营助理",label:"二手电商中心 - 运营助理"},
+  {dept:"二手电商中心",job:"管培生",label:"二手电商中心 - 管培生"},
+  {dept:"品牌代运营部",job:"渠道/批发专员",label:"品牌代运营部 - 渠道/批发专员"},
+  {dept:"品牌代运营部",job:"项目管理岗",label:"品牌代运营部 - 项目管理岗"},
+  {dept:"品牌代运营部",job:"新媒体运营-国内",label:"品牌代运营部 - 新媒体运营-国内"},
+  {dept:"品牌代运营部",job:"国内推广",label:"品牌代运营部 - 国内推广"},
+  {dept:"品牌代运营部",job:"主播岗位",label:"品牌代运营部 - 主播岗位"},
+  {dept:"租赁电商中心",job:"直播搭建（技术）",label:"租赁电商中心 - 直播搭建（技术）"},
+  {dept:"租赁电商中心",job:"直播搭建（化妆师）",label:"租赁电商中心 - 直播搭建（化妆师）"},
+  {dept:"租赁电商中心",job:"新媒体引流运营",label:"租赁电商中心 - 新媒体引流运营"},
+  {dept:"跨境电商中心",job:"管理支持-CPBP供应链优化官-选品开发",label:"跨境电商中心 - 管理支持-CPBP供应链优化官-选品开发"},
+  {dept:"跨境电商中心",job:"张东旭部-俄罗斯组",label:"跨境电商中心 - 张东旭部-俄罗斯组"},
+  {dept:"跨境电商中心",job:"张东旭部-北美组开发岗",label:"跨境电商中心 - 张东旭部-北美组开发岗"},
+  {dept:"跨境电商中心",job:"张东旭部-欧洲组",label:"跨境电商中心 - 张东旭部-欧洲组"},
+  {dept:"跨境电商中心",job:"独立站部-运营组-代理商城组",label:"跨境电商中心 - 独立站部-运营组-代理商城组"},
+  {dept:"跨境电商中心",job:"独立站部-运营组-独立站精品运营",label:"跨境电商中心 - 独立站部-运营组-独立站精品运营"},
+  {dept:"跨境电商中心",job:"独立站部-支持组-shopify前端",label:"跨境电商中心 - 独立站部-支持组-shopify前端"},
+  {dept:"跨境电商中心",job:"独立站部-支持组-社媒运营组-私域运营",label:"跨境电商中心 - 独立站部-支持组-社媒运营组-私域运营"},
+  {dept:"跨境电商中心",job:"亚马逊部-品牌组",label:"跨境电商中心 - 亚马逊部-品牌组"},
+  {dept:"本地化生活赋能服务",job:"Python程序员",label:"本地化生活赋能服务 - Python程序员"},
+  {dept:"全新电商中心",job:"运营-淘系（有经验）",label:"全新电商中心 - 运营-淘系（有经验）"},
+  {dept:"全新电商中心",job:"运营-淘系（新人）",label:"全新电商中心 - 运营-淘系（新人）"},
+  {dept:"全新电商中心",job:"学校兼职",label:"全新电商中心 - 学校兼职"},
+  {dept:"财务部门",job:"财务主管",label:"财务部门 - 财务主管"},
+  {dept:"财务部门",job:"财务专员",label:"财务部门 - 财务专员"},
+  {dept:"全域流量赋能中心",job:"GEO应用师",label:"全域流量赋能中心 - GEO应用师"},
+  {dept:"组织管理中心",job:"HRBP",label:"组织管理中心 - HRBP"},
+];
+
+var totalJobProfiles = 29;
+
+
+/* ===== Framework: Render all job profiles ===== */
+function renderFramework(){
+  var container=document.getElementById('frameworkList');
+  var html='';
+  for(var dept in jobProfiles){
+    html+='<div class="framework-dept" style="margin-bottom:20px">';
+    html+='<div class="section-header">'+dept+'</div>';
+    jobProfiles[dept].forEach(function(profile){
+      var items=profile.items.length>0?profile.items:profile.profile.split('\n').filter(function(l){return l.trim();});
+      html+='<div class="card" style="margin-bottom:12px;border-left:3px solid #4a6cf7">';
+      html+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">';
+      html+='<span style="font-weight:600;font-size:16px;color:#1a1a2e">'+profile.job+'</span>';
+      html+='<span style="font-size:12px;color:#999">'+items.length+'项评估指标</span>';
+      html+='</div>';
+      html+='<ol style="font-size:13px;color:#555;line-height:2;padding-left:20px;max-height:200px;overflow-y:auto">';
+      items.forEach(function(item){html+='<li>'+item+'</li>';});
+      html+='</ol></div>';
+    });
+    html+='</div>';
+  }
+  container.innerHTML=html;
+  document.getElementById('jobCount').textContent=totalJobProfiles;
+}
+
+function filterFramework(){
+  var keyword=document.getElementById('frameworkSearch').value.toLowerCase();
+  var cards=document.querySelectorAll('.framework-dept');
+  cards.forEach(function(dept){
+    var visible=false;
+    var jobCards=dept.querySelectorAll('.card');
+    jobCards.forEach(function(card){
+      var text=card.textContent.toLowerCase();
+      if(!keyword||text.indexOf(keyword)>=0){card.style.display='block';visible=true;}
+      else{card.style.display='none';}
+    });
+    dept.style.display=visible?'block':'none';
+  });
+}
+
+// Initialize framework on page load
+document.addEventListener('DOMContentLoaded',function(){renderFramework();});
+</script>
+</body>
+</html>
